@@ -27,7 +27,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Check discovery and press matching
         run: |
-          swiftc Sillage/Discovery.swift Sillage/TasteProfile.swift Sillage/Catalog.swift Checks/Checks.swift -o "$RUNNER_TEMP/sillage-checks"
+          swiftc Sillage/Discovery.swift Sillage/TasteProfile.swift Sillage/Catalog.swift Sillage/SmartList.swift Checks/Checks.swift -o "$RUNNER_TEMP/sillage-checks"
           "$RUNNER_TEMP/sillage-checks"
           swift Checks/MakeIcon.swift
       - name: Check iPhone APIs

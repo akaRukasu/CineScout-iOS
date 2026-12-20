@@ -146,6 +146,7 @@ actor Catalog {
     static let shared = Catalog()
     private var cache = [String:[Record]]()
     private var calls = [Date]()
+    private var songSearch = [String:[MixTrack]]()
     private var tracksCache = [String: [Cut]]()
     private func reserve() throws {
         calls.removeAll { Date().timeIntervalSince($0) > 60 }
@@ -153,6 +154,7 @@ actor Catalog {
         calls.append(Date())
     }
     func tracks(_ album: Record, country: String) async throws -> [Cut] {
+        if country.uppercased() == "FR", let offline = MixLibrary.bundled.albumTracks[album.id] { return offline }
         let key = country + "|" + album.id
         if let saved = tracksCache[key] { return saved }
         try reserve()
@@ -180,6 +182,29 @@ actor Catalog {
         return body
     }
 
+    func songs(_ query: String, country: String) async throws -> [MixTrack] {
+        let cacheKey = country + "|" + query.key
+        if let result = songSearch[cacheKey] { return result }
+        try reserve()
+        let body = try await data("https://itunes.apple.com/search", ["entity":"song","media":"music","term":query,"limit":"60","country":country])
+        struct Answer: Decodable {
+            struct Row: Decodable {
+                let trackId: Int64?
+                let trackName, artistName, collectionName, artworkUrl100, primaryGenreName, releaseDate, trackViewUrl, trackExplicitness: String?
+                let trackTimeMillis: Int?
+            }
+            let results: [Row]
+        }
+        let songs = try JSONDecoder().decode(Answer.self, from: body).results.compactMap { row -> MixTrack? in
+            guard let id = row.trackId, let title = row.trackName, let artist = row.artistName else { return nil }
+            return MixTrack(id: String(id), title: title, artist: artist, album: row.collectionName ?? "",
+                            cover: Catalog.cover(row.artworkUrl100), genre: row.primaryGenreName ?? "",
+                            year: row.releaseDate.flatMap { Int($0.prefix(4)) }, seconds: (row.trackTimeMillis ?? 0) / 1000,
+                            explicit: row.trackExplicitness.map { $0 == "explicit" }, link: row.trackViewUrl.flatMap(URL.init(string:)))
+        }
+        songSearch[cacheKey] = songs
+        return songs
+    }
     func chart(country: String) async throws -> [Record] {
         let body = try await data("https://rss.marketingtools.apple.com/api/v2/" + country.lowercased() + "/music/most-played/100/albums.json")
         return try JSONDecoder().decode(Charts.self, from: body).feed.results.map(\.album)
