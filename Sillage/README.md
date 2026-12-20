@@ -1,8 +1,31 @@
-# Sillage 2.0 pour iPhone
+# Sillage 3.0 pour iPhone
 
 Sillage est une application indépendante de CinéScout. Elle fonctionne à partir d’iOS 17 et utilise les commandes Liquid Glass à partir d’iOS 26.
 
-## Nouveautés de la version 2
+## Composer ta première playlist
+
+1. Dans **Explorer → Playlists**, choisis un artiste ou tape son nom et valide. Ajoute un second artiste en le recherchant. Parmi les cartes de genres, sélectionne ceux qui t’intéressent. Retire un critère en touchant sa pastille.
+2. Compare le mélange, **Nouveaux horizons**, les titres récents et les artistes seuls. Seules les listes non vides et distinctes sont affichées. **Varier** propose un autre ordre. **Étendre** cherche chez Apple les cinq premiers termes sélectionnés et garde les titres supplémentaires sur cet iPhone. Pour rechercher les playlists du catalogue Apple Music, saisis un terme puis touche le bouton correspondant.
+3. Ouvre une liste, puis touche le marque-page pour la garder dans Sillage ou **Modifier les règles** pour la régler à ton goût. Dans **Playlists**, les boutons **Intelligente** et **Manuelle** créent des listes indépendantes. Les suggestions utilisent un index initial de 2 419 titres issus de 182 albums. Aucun fichier audio n’est livré avec Sillage.
+4. Dans **Explorer → Titres**, le bouton + ajoute un morceau à une liste manuelle ou à une playlist Apple compatible. Sur un album, ouvre **Titres de l’album** pour retrouver la même option.
+
+## Piloter les listes intelligentes
+
+- Associe plusieurs artistes ou genres. Chaque titre doit satisfaire toutes les catégories actives. Au sein d’une catégorie, une correspondance suffit. Décoche **Inclure des artistes proches** pour limiter les interprètes aux noms choisis. Le rapprochement utilise les scènes musicales, les résultats similaires déjà chargés et, pour les artistes hors des scènes, les genres disponibles.
+- Choisis tout le catalogue, les découvertes, les favoris notés 4 ou 5, les disques à écouter, ceux déjà écoutés ou ta bibliothèque Apple. Pour cette dernière source, charge les morceaux dans l’éditeur. Un album du journal doit avoir des titres disponibles dans l’index pour entrer dans une liste.
+- Combine des années, ambiances, genres, le nombre maximal de pistes et de morceaux par artiste, ainsi qu’un plafond de durée. **Exclure les paroles explicites** exclut aussi les titres sans classification. Les artistes masqués et les albums masqués sont exclus des listes intelligentes. La recherche directe et les listes manuelles restent consultables.
+- Vérifie les morceaux avec **Aperçu**. Le résultat peut être plus court que le plafond demandé. Les règles se recalculent à chaque évolution du profil et à la réouverture de l’app. La rotation journalière ou hebdomadaire renouvelle le tirage local. Aucune modification du compte Apple n’est exécutée en arrière-plan.
+- Pour conserver une sélection à l’identique, ouvre le menu **… → Dupliquer en liste manuelle**. Tu peux ensuite ajouter des titres, les déplacer avec **Réorganiser**, les retirer, renommer la liste, l’épingler ou la supprimer de Sillage.
+
+## Gérer Apple Music
+
+Depuis **Playlists → Apple Music**, charge les listes que l’app Musique rend accessibles. Ouvre une liste pour afficher les morceaux, en ajouter avec confirmation ou en faire une copie manuelle dans Sillage. Seuls les morceaux accessibles sont repris, sans les vidéos. Un morceau local indisponible chez Apple peut empêcher la lecture ou l’export.
+
+Une playlist locale s’exporte sur action explicite. Sillage conserve le lien renvoyé par Apple pour les listes qu’elle crée depuis cet écran. La mise à jour remplace le nom et les titres de la copie Apple après confirmation. Toute modification externe peut alors être écrasée. Pour la préserver, exporte une nouvelle liste. [Apple réserve l’édition complète à l’application créatrice](https://developer.apple.com/documentation/musickit/musiclibrary/edit(_:name:description:authordisplayname:items:)). Un titre peut aussi être [ajouté à une playlist existante](https://developer.apple.com/documentation/musickit/musiclibrary/add(_:to:)) si Apple l’autorise. Supprimer une liste de Sillage conserve la copie dans Musique.
+
+Les listes et les recherches de catalogue étendues sont enregistrées dans le dossier privé de l’application. Les règles restent propres à Sillage. La connexion à Apple Music, la lecture et les écritures nécessitent un appareil et un compte autorisés. Les captures utilisent des listes de démonstration distinctes des données personnelles.
+
+## Albums et journal
 
 - **Pour toi** regroupe la rotation du moment, les artistes proches, les découvertes hors des habitudes et la presse. Balaye les pochettes ou touche la flèche. « Renouveler » dépriorise les dix premiers albums. Les filtres combinent un degré de proximité, plusieurs genres ou ambiances, une période, la présence d’une critique et les artistes absents du profil.
 - **Explorer** permet de partir d’un artiste ou d’un album. Un artiste repère sert de point de départ même sans compte connecté, lorsque le catalogue local connaît son univers.
@@ -16,7 +39,7 @@ Sillage est une application indépendante de CinéScout. Elle fonctionne à part
 1. Ouvre **Pour toi**. Balaye une pochette pour changer de disque. Le bouton de lecture aléatoire renouvelle la sélection. Le marque-page place l’album dans **À écouter**, sur cet iPhone.
 2. Touche le profil en haut à droite, puis **Autoriser l’accès à ma musique**. Accepte la demande d’iOS si tu souhaites personnaliser les propositions. Sillage ne demande aucun mot de passe.
 3. Vérifie le mode affiché dans **Mes écoutes**. En mode **Apple Music**, l’application peut recevoir des écoutes récentes, des propositions du compte et des artistes similaires. Les compteurs indiquent les données effectivement reçues. En mode **Bibliothèque de l’iPhone**, elle utilise les morceaux que l’app Musique rend visibles sur l’appareil, leurs genres, le nombre et la date des écoutes disponibles. Le mode **Sans connexion** utilise les favoris, la presse et le catalogue public.
-4. Dans **Explorer**, saisis un nom ou sélectionne un artiste dans tes goûts. **Albums** lance une recherche classique. **Artistes proches** propose d’autres artistes et écarte les disques repérés dans tes écoutes. Quelques rapprochements musicaux sont intégrés, par exemple pour Massive Attack et Portishead. Si Apple Music ne trouve rien, tu peux activer la recherche complémentaire via Deezer puis la relancer.
+4. Dans **Explorer**, utilise **Albums** pour chercher un disque, ou **Trouver des artistes similaires** pour partir d’un artiste et écarter les albums déjà connus. Quelques rapprochements musicaux sont intégrés, par exemple pour Massive Attack et Portishead. Si Apple Music ne trouve rien, tu peux activer la recherche complémentaire via Deezer puis la relancer.
 5. Ouvre la fiche d’un album. **Ajouter à Apple Music** demande à Apple de l’enregistrer. L’app affiche la confirmation après la réponse d’Apple. Si l’ajout est refusé ou impossible à confirmer, **Ouvrir dans Apple Music** mène à la fiche du disque pour vérifier ta bibliothèque.
 
 ## D’où viennent les propositions ?
@@ -43,4 +66,4 @@ open Sillage.xcodeproj
 
 Dans Xcode, sélectionner l’équipe et l’identifiant d’app qui dispose de MusicKit pour une installation signée. Le projet utilise la [génération automatique du jeton MusicKit](https://developer.apple.com/documentation/musickit/using-automatic-token-generation-for-apple-music-api). Aucune clé privée n’est distribuée avec l’app.
 
-Le flux GitHub Actions **Sillage • Apple Music** vérifie le classement, la correspondance des chroniques, les API iPhone, le binaire et les ressources de l’IPA. Les captures optionnelles utilisent l’anthologie de démonstration sur simulateur, sans accès à un compte personnel.
+Le flux GitHub Actions **Sillage • Apple Music** vérifie le classement, la correspondance des chroniques, les API iPhone, le binaire et les ressources de l’IPA. Les contrôles couvrent également les règles de playlists, la rotation, les doublons, les avis, les exclusions, la conservation des données et la cohérence du catalogue. Les captures optionnelles sont produites sur simulateur, sans accès à un compte personnel.
