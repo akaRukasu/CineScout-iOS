@@ -51,6 +51,10 @@ struct AlbumView: View {
                             HStack {
                                 VStack(alignment: .leading, spacing: 5) {
                                     Text("PITCHFORK  ·  " + review.label.uppercased()).kicker()
+                                    if let rating = review.readerLabel {
+                                        Text(rating).font(.subheadline.weight(.medium)).foregroundStyle(.white)
+                                        Text("Avis relevés pour cette édition de Sillage").font(.caption).foregroundStyle(.secondary)
+                                    }
                                     Text("Lire la critique et les avis").font(.headline).foregroundStyle(.white)
                                 }
                                 Spacer()

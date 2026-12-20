@@ -58,7 +58,7 @@ struct SelectionView: View {
                         Text(note).font(.footnote).foregroundStyle(.secondary).padding(.horizontal)
                     }
                     let remaining = room.picks.filter { $0.id != selected?.id }
-                    Rail(title: "Pour aller plus loin", albums: Array(remaining.prefix(12).map(\.album)))
+                    Rail(title: "Pour aller plus loin", albums: Array(remaining.filter { $0.album.review == nil }.prefix(12).map(\.album)))
                     Rail(title: "Repérés par la presse", albums: Array(remaining.map(\.album).filter { $0.review != nil }.prefix(10)))
                     if room.updating { ProgressView("Mise à jour des sélections…").font(.caption) }
                 }.padding(.top, 12).padding(.bottom, 30)

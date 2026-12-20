@@ -95,10 +95,15 @@ struct ExternalToggle: View {
 struct PressView: View {
     @EnvironmentObject private var room: ListeningRoom
     @State private var category = 0
+    @State private var sortByReaders = false
     var records: [Record] {
         switch category {
         case 1: return room.byPress.filter { $0.review?.kind == .best || $0.review?.kind == .reissue }
-        case 2: return room.byPress.filter { $0.review?.score != nil }.sorted { ($0.review?.score ?? 0) > ($1.review?.score ?? 0) }
+        case 2:
+            func score(_ record: Record) -> Double {
+                (sortByReaders ? record.review?.readerScore : record.review?.score) ?? 0
+            }
+            return room.byPress.filter { $0.review?.score != nil }.sorted { score($0) > score($1) }
         default: return room.byPress
         }
     }
@@ -111,6 +116,12 @@ struct PressView: View {
                     Text("Distinctions").tag(1)
                     Text("Archives").tag(2)
                 }.pickerStyle(.segmented)
+                if category == 2 {
+                    Picker("Trier les archives", selection: $sortByReaders) {
+                        Text("Notes de la rédaction").tag(false)
+                        Text("Notes des lecteurs").tag(true)
+                    }.pickerStyle(.menu)
+                }
                 if let first = records.first {
                     Button { room.detail = first } label: {
                         HStack(alignment: .center, spacing: 18) {
@@ -119,6 +130,7 @@ struct PressView: View {
                                 if let review = first.review { Text(review.label.uppercased()).kicker() }
                                 Text(first.title).font(.system(.title2, design: .serif, weight: .bold)).lineLimit(3)
                                 Text(first.artist).font(.subheadline).foregroundStyle(.secondary)
+                                if let label = first.review?.readerLabel { Text(label).font(.caption2).foregroundStyle(.secondary) }
                             }
                             Spacer(minLength: 0)
                         }.contentShape(Rectangle())
@@ -150,7 +162,7 @@ struct PressView: View {
                         }.buttonStyle(.plain)
                     }
                 }
-                Text("Les notes sur 10 sont celles de la rédaction au moment de la critique. Une chronique sans note n’ajoute aucun point au classement.")
+                Text("Les notes Pitchfork viennent de la rédaction. Les avis des lecteurs correspondent au relevé des archives et peuvent évoluer. Une chronique sans note ni distinction n’ajoute aucun point au classement.")
                     .font(.footnote).foregroundStyle(.secondary)
             }.padding(.horizontal, 22).padding(.vertical, 16)
         }.roomSurface().refreshable { room.reload() }

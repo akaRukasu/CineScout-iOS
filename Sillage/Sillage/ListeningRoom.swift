@@ -73,7 +73,8 @@ final class ListeningRoom: ObservableObject {
         for album in favoriteAlbums {
             taste.listen(artist: album.artist, title: album.title, genre: album.genre, weight: 5)
         }
-        picks = Discovery.rank(pool, taste: taste, excluded: blocked, recent: Set(recent),
+        let local = taste.favorites.prefix(5).flatMap { Discovery.editorial(from: $0, records: base) }
+        picks = Discovery.rank(pool + local, taste: taste, excluded: blocked, recent: Set(recent),
                                freshArtists: onlyNew, genres: genres, seed: seed)
     }
     func shuffle() {
@@ -148,7 +149,7 @@ final class ListeningRoom: ObservableObject {
             syncing = false
             prefs.set(state.state == .account || state.state == .device, forKey: "sync")
             rank()
-            if changed { reload() }
+            if changed { chart = []; press = []; rank(); reload() }
         }
     }
     func disconnect() {
@@ -161,7 +162,7 @@ final class ListeningRoom: ObservableObject {
         clearSearch()
         neighbors.removeAll()
         rank()
-        if changed { reload() }
+        if changed { chart = []; press = []; rank(); reload() }
     }
     func add(_ album: Record) async throws {
         guard adding == nil else { throw AppleIssue.unconfirmed }
@@ -201,10 +202,17 @@ final class ListeningRoom: ObservableObject {
             do {
                 let found: [Record]
                 if similar {
+                    let local = Discovery.editorial(from: input, records: base)
                     if snapshot.state == .account, let apple = try? await AppleAccess.neighbors(input) {
-                        found = apple
+                        found = apple + local
                     } else if useDeezer, !Task.isCancelled {
-                        found = try await Catalog.shared.related(input, country: publicCountry)
+                        do { found = try await Catalog.shared.related(input, country: publicCountry) + local }
+                        catch {
+                            guard !local.isEmpty else { throw error }
+                            found = local
+                        }
+                    } else if !local.isEmpty {
+                        found = local
                     } else {
                         guard token == generation else { return }
                         searchMessage = "Pour explorer les artistes proches, connecte Apple Music ou active la recherche via Deezer ci-dessous."

@@ -190,6 +190,7 @@ struct RecordLine: View {
                     Text(album.artist).font(.subheadline).foregroundStyle(.secondary).lineLimit(1)
                     if showPress, let review = album.review {
                         Text("Pitchfork  ·  " + review.label).font(.caption.bold()).foregroundStyle(Color.honey)
+                        if let rating = review.readerLabel { Text(rating).font(.caption2).foregroundStyle(.secondary) }
                     } else if room.known(album) {
                         Label("Déjà connu", systemImage: "checkmark.circle").font(.caption).foregroundStyle(Color.honey)
                     } else {

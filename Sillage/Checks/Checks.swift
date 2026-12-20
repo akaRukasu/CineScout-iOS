@@ -7,6 +7,18 @@ enum Checks {
         precondition(records.count == 12 && Set(records.map(\.id)).count == 12)
         precondition(records.allSatisfy { $0.review?.score != nil && $0.art?.scheme == "https" && $0.url?.host == "music.apple.com" })
         let first = records[0]
+        precondition(records.allSatisfy { $0.review?.readerLabel != nil })
+        var feedback = first.review!
+        let baseline = feedback.weight
+        feedback.readerScore = 10
+        precondition(feedback.weight > baseline)
+        let many = feedback.weight
+        feedback.readers = 1
+        precondition(feedback.weight < many)
+        let related = Discovery.editorial(from: "Massive Attack", records: records)
+        precondition(related.contains { $0.artist == "Portishead" && $0.relatedTo == "Massive Attack" })
+        precondition(!Discovery.editorial(from: first.artist, records: records).contains { $0.artist == first.artist })
+        precondition(Discovery.editorial(from: "Inconnu", records: records).isEmpty)
         precondition("Björk".key == "bjork" && "R&B/Soul".genreKey == "soul")
         var taste = Taste()
         taste.listen(artist: first.artist, title: first.title + " (Deluxe Edition)", genre: first.genre, weight: 5)

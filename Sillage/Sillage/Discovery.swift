@@ -40,12 +40,24 @@ struct Review: Codable, Hashable {
     let link: URL
     let kind: Kind
     var score: Double? = nil
+    var readerScore: Double? = nil
+    var readers: Int? = nil
+    var readerLabel: String? {
+        guard let readerScore, let readers, readers > 0 else { return nil }
+        let value = String(format: "%.1f", readerScore).replacingOccurrences(of: ".", with: ",")
+        return "Lecteurs  ·  \(value)/10  ·  \(readers) avis"
+    }
     var label: String {
         if let score { return String(format: "%.1f", score).replacingOccurrences(of: ".", with: ",") + "/10" }
         return kind.title
     }
     var weight: Double {
-        if let score { return max(-12, (score - 7) * 8) }
+        if let score {
+            let count = Double(max(0, readers ?? 0))
+            let confidence = count / (count + 25)
+            let blended = score + ((readerScore ?? score) - score) * 0.35 * confidence
+            return max(-12, (blended - 7) * 8)
+        }
         switch kind {
         case .best: return 19
         case .reissue: return 15
@@ -111,6 +123,31 @@ struct Suggestion: Identifiable {
 }
 
 enum Discovery {
+    // Associations éditoriales locales. Aucun nom issu de la bibliothèque ne quitte l’app.
+    private static let circles = [
+        ["Tame Impala", "Beach House", "MGMT", "Melody’s Echo Chamber", "Pond", "Unknown Mortal Orchestra", "Mac DeMarco"],
+        ["Portishead", "The xx", "Massive Attack", "Tricky", "Morcheeba", "Hooverphonic", "London Grammar"],
+        ["Radiohead", "Björk", "Portishead", "Thom Yorke", "The Smile", "James Blake", "Sigur Rós", "Archive"],
+        ["Kendrick Lamar", "Frank Ocean", "Tyler, The Creator", "Vince Staples", "Earl Sweatshirt", "Childish Gambino", "J. Cole"],
+        ["FKA twigs", "Björk", "Arca", "SOPHIE", "Sevdaliza", "Caroline Polachek", "Rosalía", "Kelela"],
+        ["SZA", "Frank Ocean", "FKA twigs", "Solange", "The Weeknd", "Jorja Smith", "Kali Uchis", "Daniel Caesar"],
+        ["Daft Punk", "Tame Impala", "Justice", "Air", "Parcels", "Breakbot", "Phoenix", "L’Impératrice", "Kavinsky"],
+        ["Four Tet", "The xx", "Jamie xx", "Caribou", "Floating Points", "Bonobo", "Bicep", "Burial"],
+        ["Beach House", "The xx", "Slowdive", "Cocteau Twins", "Cigarettes After Sex", "Mazzy Star", "Men I Trust"],
+        ["Four Tet", "Björk", "Aphex Twin", "Jon Hopkins", "Boards of Canada", "Autechre", "Nicolas Jaar"]
+    ].map { Set($0.map(\.key)) }
+
+    static func editorial(from artist: String, records: [Record]) -> [Record] {
+        let key = artist.key
+        let matches = circles.filter { $0.contains(key) }.reduce(into: Set<String>()) { $0.formUnion($1) }
+        return records.compactMap { album in
+            guard album.artist.key != key, matches.contains(album.artist.key) else { return nil }
+            var choice = album
+            choice.relatedTo = artist
+            return choice
+        }
+    }
+
     static func merge(_ items: [Record]) -> [Record] {
         var unique = [Record]()
         var indexes = [String:Int]()
