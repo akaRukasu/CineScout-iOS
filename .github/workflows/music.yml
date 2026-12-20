@@ -1,0 +1,80 @@
+name: Sillage • Apple Music
+on:
+  workflow_dispatch:
+    inputs:
+      runner:
+        description: macOS runner
+        type: choice
+        default: macos-26
+        options:
+          - macos-15
+          - macos-15-intel
+          - macos-26
+      visual_check:
+        description: Capture iOS 26 simulator screenshots
+        type: boolean
+        default: false
+jobs:
+  build:
+    runs-on: ${{ inputs.runner || 'macos-15' }}
+    timeout-minutes: 20
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_26.3.app/Contents/Developer
+    defaults:
+      run:
+        working-directory: Sillage
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check discovery and press matching
+        run: |
+          swiftc Sillage/Discovery.swift Sillage/Catalog.swift Checks/Checks.swift -o "$RUNNER_TEMP/sillage-checks"
+          "$RUNNER_TEMP/sillage-checks"
+          swift Checks/MakeIcon.swift
+      - name: Check iPhone APIs
+        run: |
+          xcrun --sdk iphoneos swiftc -typecheck -parse-as-library -target arm64-apple-ios17.0 -sdk "$(xcrun --sdk iphoneos --show-sdk-path)" Sillage/*.swift
+      - name: Install XcodeGen
+        run: brew install xcodegen
+      - name: Generate project
+        run: xcodegen generate
+      - name: Build for device (unsigned)
+        run: |
+          xcodebuild -project Sillage.xcodeproj -scheme Sillage -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath build CODE_SIGNING_ALLOWED=NO build
+      - name: Package unsigned IPA
+        run: |
+          mkdir -p Payload
+          cp -R build/Build/Products/Release-iphoneos/Sillage.app Payload/
+          zip -qr Sillage-unsigned.ipa Payload
+      - name: Verify IPA
+        run: |
+          set -euo pipefail
+          unzip -tq Sillage-unsigned.ipa
+          app=Payload/Sillage.app
+          test "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$app/Info.plist")" = com.akarukasu.sillage
+          test "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleSupportedPlatforms:0' "$app/Info.plist")" = iPhoneOS
+          sdk="$(/usr/libexec/PlistBuddy -c 'Print :DTSDKName' "$app/Info.plist")"
+          [[ "$sdk" == iphoneos26.* ]]
+          test -n "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleVersion' "$app/Info.plist")"
+          test -n "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$app/Info.plist")"
+          /usr/libexec/PlistBuddy -c 'Print :CFBundleIcons:CFBundlePrimaryIcon:CFBundleIconName' "$app/Info.plist"
+          /usr/libexec/PlistBuddy -c 'Print :NSAppleMusicUsageDescription' "$app/Info.plist"
+          test -s "$app/Anthologie.json"
+          xcrun lipo "$app/Sillage" -verify_arch arm64
+          shasum -a 256 Sillage-unsigned.ipa | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Sillage-unsigned-IPA
+          path: Sillage/Sillage-unsigned.ipa
+          if-no-files-found: error
+      - name: Capture Liquid Glass on iOS 26
+        if: github.event_name == 'workflow_dispatch' && inputs.visual_check
+        run: bash Checks/capture.sh "$RUNNER_TEMP/sillage-screenshots"
+      - uses: actions/upload-artifact@v4
+        if: always() && github.event_name == 'workflow_dispatch' && inputs.visual_check
+        with:
+          name: Sillage-Liquid-Glass-iOS-26
+          path: |
+            ${{ runner.temp }}/sillage-screenshots/*.png
+            ${{ runner.temp }}/sillage-screenshots/*.log
+            ${{ runner.temp }}/sillage-screenshots/*.ips
+          if-no-files-found: error
