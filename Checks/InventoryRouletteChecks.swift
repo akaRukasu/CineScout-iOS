@@ -132,13 +132,26 @@ struct InventoryRouletteChecks {
         }
         precondition(singles.filter { $0 == .classics }.count == 200)
         precondition(singles.filter { $0 == .millennium || $0 == .contemporary }.count == 600)
-        precondition(Roulette.reelPosition(elapsed: 0) == 0)
-        precondition(Roulette.reelPosition(elapsed: 3.2) == 18)
-        precondition(Roulette.reelPosition(elapsed: 6) == 18)
-        precondition(Roulette.reelPosition(elapsed: 1) > 0 && Roulette.reelPosition(elapsed: 1) < 18)
-        let startSpeed = Roulette.reelPosition(elapsed: 0.2) - Roulette.reelPosition(elapsed: 0.1)
-        let endSpeed = Roulette.reelPosition(elapsed: 3.1) - Roulette.reelPosition(elapsed: 3)
-        precondition(startSpeed > endSpeed)
+        precondition(result.filter { ($0.year ?? 2000) < 1980 }.count <= 1)
+        for size in [3, 5, 10] {
+            let plan = Roulette.eraSchedule(count: size)
+            precondition(plan.count == size)
+            precondition(plan.filter { $0 == .millennium || $0 == .contemporary }.count > size / 2)
+        }
+
+        for index in 0..<Roulette.Spin.sectorCount {
+            let spin = Roulette.Spin(winningIndex: index)
+            let duration = Roulette.Spin.duration
+            let stop = spin.angle(elapsed: duration)
+            let winnerAngle = stop + Double(index) * Roulette.Spin.step
+            precondition(abs(winnerAngle.truncatingRemainder(dividingBy: 360)) < 0.0001)
+            precondition(spin.angle(elapsed: -0.5) == 0 && spin.angle(elapsed: 20) == stop)
+            let samples = (0...380).map { spin.angle(elapsed: Double($0) / 100) }
+            let distances = zip(samples, samples.dropFirst()).map { $1 - $0 }
+            precondition(distances.allSatisfy { $0 >= 0 && $0 < 12 })
+            precondition(distances[0] < distances[60] && distances[60] > distances[230])
+            precondition(distances[230] > distances[379] && stop >= 1080)
+        }
     }
 
     private static func decode<T: Decodable>(_ json: String) throws -> T {

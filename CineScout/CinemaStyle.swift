@@ -38,46 +38,48 @@ struct CinemaScore: View {
 }
 
 struct RouletteEntryCard: View {
-    var artwork: [TMItem]
+    @Environment(\.dynamicTypeSize) private var dynamicType
 
     var body: some View {
-        HStack(spacing: 14) {
-            VStack(alignment: .leading, spacing: 9) {
-                Label("Roulette", systemImage: "die.face.5.fill").font(.title2.bold())
-                Text("Jusqu’à 10 titres à découvrir.")
-                    .font(.subheadline).foregroundStyle(.white.opacity(0.76))
-                Image(systemName: "arrow.right")
-                    .font(.body.bold())
-                    .frame(width: 42, height: 36)
-                    .background(.white.opacity(0.12), in: Capsule())
-                    .accessibilityHidden(true)
+        VStack(alignment: .leading, spacing: 6) {
+            HStack(spacing: 8) {
+                Text("Roulette").font(.title2.bold())
+                Image(systemName: "arrow.up.right").font(.subheadline.bold()).accessibilityHidden(true)
             }
-            .frame(maxWidth: .infinity, alignment: .leading)
-            ZStack {
-                ForEach(Array(artwork.prefix(3).enumerated()), id: \.offset) { index, item in
-                    Poster(path: item.poster_path, cornerRadius: 10)
-                        .frame(width: 66)
-                        .rotationEffect(.degrees(Double(index - 1) * 14))
-                        .offset(x: CGFloat(index - 1) * 25, y: index == 1 ? -5 : 4)
-                        .shadow(color: .black.opacity(0.3), radius: 12, y: 7)
-                }
-                if artwork.isEmpty {
-                    Image(systemName: "die.face.5.fill")
-                        .font(.system(size: 58))
-                        .foregroundStyle(.white.opacity(0.7))
-                }
-            }
-            .frame(width: 110, height: 122)
-            .accessibilityHidden(true)
+            Text("De 1 à 10 titres au hasard").font(.subheadline.weight(.medium))
+                .foregroundStyle(.white.opacity(0.82))
         }
         .foregroundStyle(.white)
-        .padding(20)
-        .background {
-            LinearGradient(colors: [CinemaPalette.violet.opacity(0.8), Color(red: 0.21, green: 0.12, blue: 0.39)],
-                           startPoint: .topLeading, endPoint: .bottomTrailing)
+        .padding(.leading, 22)
+        .padding(.trailing, dynamicType.isAccessibilitySize ? 22 : 134)
+        .padding(.vertical, 22)
+        .frame(maxWidth: .infinity, minHeight: 116, alignment: .leading)
+        .background(alignment: .trailing) {
+            if !dynamicType.isAccessibilitySize {
+                RouletteDisc(candidates: [], artwork: [:])
+                    .frame(width: 174, height: 174)
+                    .rotationEffect(.degrees(-14))
+                    .shadow(color: .black.opacity(0.6), radius: 14, y: 7)
+                    .offset(x: 48, y: 11)
+            }
         }
-        .clipShape(.rect(cornerRadius: 28))
-        .overlay { RoundedRectangle(cornerRadius: 28).strokeBorder(.white.opacity(0.12)) }
+        .background {
+            ZStack {
+                LinearGradient(colors: [Color(red: 0.18, green: 0.10, blue: 0.36),
+                                        Color(red: 0.32, green: 0.19, blue: 0.65), CinemaPalette.ink],
+                               startPoint: .bottomLeading, endPoint: .topTrailing)
+                RadialGradient(colors: [Color.pink.opacity(0.46), .clear],
+                               center: .bottomTrailing, startRadius: 2, endRadius: 215)
+                ForEach(0..<4, id: \.self) { ring in
+                    Circle().strokeBorder(.white.opacity(0.12), lineWidth: 0.8)
+                        .frame(width: CGFloat(206 + 29 * ring), height: CGFloat(206 + 29 * ring))
+                        .offset(x: 14, y: 16)
+                        .frame(maxWidth: .infinity, alignment: .trailing)
+                }
+            }
+        }
+        .clipShape(.rect(cornerRadius: 26))
+        .overlay { RoundedRectangle(cornerRadius: 26).strokeBorder(.white.opacity(0.18)) }
         .accessibilityElement(children: .combine)
     }
 }

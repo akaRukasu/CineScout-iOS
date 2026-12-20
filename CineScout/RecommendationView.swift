@@ -27,45 +27,29 @@ struct RecommendationLinks: View {
     let openSettings: () -> Void
 
     var body: some View {
-        if dynamicType.isAccessibilitySize {
-            VStack(spacing: 10) { destinations }
-        } else {
-            ScrollView(.horizontal) {
-                HStack(spacing: 12) { destinations }
-                    .scrollTargetLayout()
-            }
-            .scrollIndicators(.hidden)
-            .scrollTargetBehavior(.viewAligned)
-        }
-    }
-
-    private var destinations: some View {
-        ForEach(RecommendationSection.allCases) { section in
-            NavigationLink {
-                RecommendationView(section: section, openSettings: openSettings)
-            } label: {
-                VStack(alignment: .leading, spacing: 16) {
-                    Image(systemName: section.symbol)
-                        .font(.title2.weight(.light)).accessibilityHidden(true)
-                    VStack(alignment: .leading, spacing: 5) {
-                        Text(section.title).font(.headline)
-                        Text(subtitle(section)).font(.caption).foregroundStyle(.white.opacity(0.7))
+        let layout = dynamicType.isAccessibilitySize
+            ? AnyLayout(VStackLayout(spacing: 10))
+            : AnyLayout(HStackLayout(alignment: .top, spacing: 6))
+        layout {
+            ForEach(RecommendationSection.allCases) { section in
+                NavigationLink {
+                    RecommendationView(section: section, openSettings: openSettings)
+                } label: {
+                    VStack(spacing: 8) {
+                        Image(systemName: section.symbol)
+                            .font(.system(size: 22, weight: .semibold))
+                            .foregroundStyle(tint(section))
+                            .frame(width: 52, height: 48)
+                            .background(tint(section).opacity(0.13), in: .rect(cornerRadius: 17))
+                            .accessibilityHidden(true)
+                        Text(section.title).font(.footnote.weight(.semibold))
+                            .multilineTextAlignment(.center).minimumScaleFactor(0.85)
                     }
+                    .frame(maxWidth: .infinity)
+                    .contentShape(Rectangle())
                 }
-                .foregroundStyle(.white)
-                .frame(width: dynamicType.isAccessibilitySize ? nil : 154, alignment: .leading)
-                .frame(maxWidth: dynamicType.isAccessibilitySize ? .infinity : nil, alignment: .leading)
-                .padding(18)
-                .background {
-                    LinearGradient(colors: [tint(section).opacity(0.8), tint(section).opacity(0.24)],
-                                   startPoint: .topLeading, endPoint: .bottomTrailing)
-                        .background(CinemaPalette.ink)
-                }
-                .clipShape(.rect(cornerRadius: 23))
-                .overlay { RoundedRectangle(cornerRadius: 23).strokeBorder(.white.opacity(0.12)) }
+                .buttonStyle(.plain)
             }
-            .buttonStyle(.plain)
-            .accessibilityElement(children: .combine)
         }
     }
 
@@ -74,14 +58,6 @@ struct RecommendationLinks: View {
         case .cinema: CinemaPalette.coral
         case .streaming: Color.teal
         case .classics: CinemaPalette.violet
-        }
-    }
-
-    private func subtitle(_ section: RecommendationSection) -> String {
-        switch section {
-        case .cinema: "Les sorties en France"
-        case .streaming: "Choisis ta plateforme"
-        case .classics: "Des œuvres et des regards"
         }
     }
 }

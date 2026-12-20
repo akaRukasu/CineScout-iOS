@@ -10,8 +10,7 @@ struct RouletteView: View {
     @State private var genres = Set<RouletteGenre>()
     @State private var count = 3
     @State private var results: [TMItem] = []
-    @State private var reelCandidates: [TMItem] = []
-    @State private var winner: TMItem?
+    @State private var wheelCandidates: [TMItem] = []
     @State private var phase = RoulettePhase.idle
     @State private var note: String?
     @State private var showsReset = false
@@ -24,17 +23,19 @@ struct RouletteView: View {
 
     private var canDraw: Bool { Roulette.canDraw(formats: formats, genres: genres) }
     private var recentYear: Int { Calendar.current.component(.year, from: .now) - 4 }
+    private var visibleTitles: [TMItem] { results.filter(model.canSuggest) }
     private var stageCandidates: [TMItem] {
-        reelCandidates.isEmpty ? Array(model.discoveries.filter(model.canSuggest).prefix(18)) : reelCandidates
+        let pool = wheelCandidates.isEmpty ? model.discoveries : wheelCandidates
+        return Array(pool.filter(model.canSuggest).prefix(Roulette.Spin.sectorCount))
     }
 
     private var status: String {
         if isCheckingLibrary { return "Vérification de tes médiathèques" }
         switch phase {
-        case .spinning: return "Les affiches défilent…"
-        case .settling: return "Le tirage ralentit…"
-        case .revealed: return results.count == 1 ? "Ta découverte" : "Tes découvertes"
-        case .idle: return "À toi de lancer le tirage"
+        case .preparing: return "Recherche de titres inédits…"
+        case .spinning: return reduceMotion ? "Tirage en cours…" : "La roue tourne…"
+        case .revealed: return "Ton tirage"
+        case .idle: return count == 1 ? "1 titre à découvrir" : "\(count) titres à découvrir"
         }
     }
 
@@ -44,14 +45,16 @@ struct RouletteView: View {
                 .safeAreaInset(edge: .bottom, spacing: 0) {
                     drawControl {
                         withAnimation(reduceMotion ? nil : .smooth) { proxy.scrollTo("reel", anchor: .top) }
-                        winner = nil
-                        phase = .spinning(.now)
+                        phase = .preparing
+                        results = []
+                        wheelCandidates = []
                         drawID = UUID()
                     }
                 }
         }
         .background { CinemaBackground() }
         .navigationTitle("Roulette")
+        .toolbar(.hidden, for: .tabBar)
         .navigationBarTitleDisplayMode(.inline)
         .task(id: drawID) {
             if let drawID { await draw(drawID) }
@@ -70,7 +73,7 @@ struct RouletteView: View {
     private var rouletteScroll: some View {
         ScrollView {
             LazyVStack(alignment: .leading, spacing: 22) {
-                RouletteStage(candidates: stageCandidates, winner: winner, phase: phase, status: status)
+                RouletteStage(candidates: stageCandidates, winner: visibleTitles.first, phase: phase, status: status)
                     .id("reel")
 
                 if let note {
@@ -78,60 +81,12 @@ struct RouletteView: View {
                         .font(.subheadline).foregroundStyle(.secondary).padding(.horizontal, 4)
                 }
 
-                if !results.isEmpty && drawID == nil {
-                    Text(results.count == 1 ? "Ta prochaine découverte" : "Tes prochaines découvertes")
-                        .font(.title2.bold()).accessibilityAddTraits(.isHeader)
-                    ForEach(results.filter { !model.owns($0) }, id: \.key) { item in
-                        NavigationLink { DetailView(item: item) } label: {
-                            RouletteResultCard(item: item)
-                        }
-                        .buttonStyle(.plain)
-                        .transition(.opacity.combined(with: .move(edge: .bottom)))
-                    }
+                if phase == .revealed {
+                    RouletteResults(titles: visibleTitles)
                 }
 
-                VStack(alignment: .leading, spacing: 16) {
-                    Text("Combien de découvertes ?").font(.headline)
-                    Picker("Nombre de choix", selection: $count) {
-                        ForEach([1, 3, 5, 10], id: \.self) { count in Text("\(count)").tag(count) }
-                    }
-                    .pickerStyle(.segmented)
-
-                    Divider()
-                    Text("Quels formats ?").font(.headline)
-                    LazyVGrid(columns: [GridItem(.adaptive(minimum: 135), alignment: .leading)], alignment: .leading, spacing: 8) {
-                        ForEach(RouletteFormat.allCases) { format in
-                            selectionButton(format.label, selected: formats.contains(format)) {
-                                if formats.contains(format) { formats.remove(format) }
-                                else { formats.insert(format) }
-                            }
-                        }
-                    }
-
-                    Divider()
-                    DisclosureGroup {
-                        LazyVGrid(columns: [GridItem(.adaptive(minimum: 120), alignment: .leading)], alignment: .leading, spacing: 8) {
-                            selectionButton("Tous les genres", selected: genres.isEmpty) { genres.removeAll() }
-                            ForEach(RouletteGenre.allCases) { genre in
-                                selectionButton(genre.label, selected: genres.contains(genre)) {
-                                    if genres.contains(genre) { genres.remove(genre) }
-                                    else { genres.insert(genre) }
-                                }
-                            }
-                        }
-                        .padding(.top, 12)
-                    } label: {
-                        VStack(alignment: .leading, spacing: 4) {
-                            Text("Quels genres ?").font(.headline).foregroundStyle(.primary)
-                            Text(genres.isEmpty ? "Tous les genres" :
-                                    RouletteGenre.allCases.filter { genres.contains($0) }.map(\.label).joined(separator: " · "))
-                                .font(.subheadline).foregroundStyle(.secondary)
-                        }
-                    }
-                }
-                .padding(20)
-                .background(Color(uiColor: .secondarySystemGroupedBackground), in: .rect(cornerRadius: 26))
-                .disabled(drawID != nil)
+                RouletteChoices(formats: $formats, genres: $genres, count: $count)
+                    .disabled(drawID != nil)
 
                 HStack(alignment: .top, spacing: 12) {
                     Image(systemName: "calendar").foregroundStyle(CinemaPalette.violet)
@@ -156,24 +111,6 @@ struct RouletteView: View {
         }
     }
 
-    private func selectionButton(_ label: String, selected: Bool, action: @escaping () -> Void) -> some View {
-        Button(action: action) {
-            HStack(spacing: 7) {
-                Image(systemName: selected ? "checkmark.circle.fill" : "circle")
-                    .foregroundStyle(selected ? CinemaPalette.violet : Color.secondary)
-                Text(label).foregroundStyle(.primary)
-            }
-            .font(.subheadline.weight(.medium))
-            .frame(maxWidth: .infinity, minHeight: 30, alignment: .leading)
-            .padding(.horizontal, 10)
-            .padding(.vertical, 6)
-            .background(selected ? CinemaPalette.violet.opacity(0.12) : Color(uiColor: .tertiarySystemFill),
-                        in: .rect(cornerRadius: 14))
-        }
-        .buttonStyle(.plain)
-        .accessibilityAddTraits(selected ? .isSelected : [])
-    }
-
     private func drawControl(start: @escaping () -> Void) -> some View {
         VStack(spacing: 6) {
             if !model.hasJellyfinSession || model.tmdbKey.isEmpty {
@@ -187,7 +124,9 @@ struct RouletteView: View {
                     .font(.caption).foregroundStyle(.secondary).multilineTextAlignment(.center)
             } else {
                 Button(action: start) {
-                    Label(drawID == nil ? "Faire tourner la roulette" : "Tirage en cours", systemImage: "arrow.triangle.2.circlepath")
+                    Label(drawID != nil ? "Tirage en cours…" : phase == .revealed ? "Relancer la roue" : "Faire tourner la roue",
+                          systemImage: "arrow.triangle.2.circlepath")
+                        .font(.headline)
                         .foregroundStyle(colorScheme == .dark ? Color.black : Color.white)
                         .frame(maxWidth: .infinity, minHeight: 27)
                 }
@@ -206,7 +145,11 @@ struct RouletteView: View {
         .padding(.vertical, 12)
         .frame(maxWidth: 760)
         .frame(maxWidth: .infinity)
-        .background(.regularMaterial)
+        .background {
+            LinearGradient(colors: [.clear, Color(uiColor: .systemBackground).opacity(0.94)],
+                           startPoint: .top, endPoint: .center)
+                .ignoresSafeArea(edges: .bottom)
+        }
     }
 
     private func draw(_ id: UUID) async {
@@ -221,7 +164,8 @@ struct RouletteView: View {
                 isCheckingLibrary = false
                 if phase != .revealed {
                     phase = .idle
-                    winner = nil
+                    results = []
+                    wheelCandidates = []
                 }
             }
         }
@@ -234,7 +178,7 @@ struct RouletteView: View {
             }
             let revision = model.inventoryRevision
             isCheckingLibrary = false
-            let excluded = history.union(results.map(\.key))
+            let excluded = history
             let draw = try await model.drawCandidates(formats: wantedFormats, genres: wantedGenres,
                                                       excluding: excluded, count: quantity)
             try Task.checkCancellation()
@@ -243,22 +187,23 @@ struct RouletteView: View {
                 return
             }
 
-            reelCandidates = draw.candidates
-            winner = draw.titles.first
-            phase = .settling(.now)
-            try await Task.sleep(for: .seconds(reduceMotion ? 0.25 : 3.3))
+            wheelCandidates = draw.candidates
+            results = draw.titles
+            // Give the new artwork a brief head start before the wheel accelerates.
+            if !reduceMotion { try await Task.sleep(for: .milliseconds(350)) }
+            phase = .spinning(.now)
+            try await Task.sleep(for: .seconds(reduceMotion ? 0.25 : Roulette.Spin.duration + 0.18))
             try Task.checkCancellation()
             guard model.inventoryRevision == revision, model.lastVerifiedSync != nil else {
                 note = "La bibliothèque a changé pendant le tirage. Relance la roulette."
                 return
             }
             withAnimation(reduceMotion ? nil : .spring(duration: 0.45)) {
-                results = draw.titles
                 phase = .revealed
             }
             historyData = (try? JSONEncoder().encode(history.union(draw.titles.map(\.key)))) ?? historyData
             if draw.titles.count < quantity {
-                note = "\(draw.titles.count) suggestion(s) trouvée(s) avec ces filtres et cet équilibre d’époques."
+                note = "Le catalogue ne contient pas assez de nouveaux titres pour compléter ce tirage avec ces filtres."
             }
         } catch {
             if !Task.isCancelled { note = error.localizedDescription }
@@ -307,6 +252,7 @@ extension LibraryModel {
         var preview: [TMItem] = []
         let now = Date.now
         let schedule = Roulette.eraSchedule(count: count)
+        var discarded = Set<String>()
         for spread in [4, 16] {
             let queries = Roulette.queries(formats: formats, genres: genres)
             let allCandidates = try await withThrowingTaskGroup(of: [TMItem].self) { group in
@@ -334,15 +280,21 @@ extension LibraryModel {
                 if requiresExternalIDCheck(candidate) {
                     let endpoint = TMDbCatalog.endpoint("\(candidate.kind)/\(candidate.id)/external_ids")
                     let external: TMDbExternalIDs = try await catalog(endpoint)
-                    if owns(candidate, externalIDs: external) { continue }
+                    if owns(candidate, externalIDs: external) {
+                        discarded.insert(candidate.key)
+                        continue
+                    }
                 }
                 results.append(candidate)
             }
             if results.count >= count { break }
         }
         var previewIDs = Set<String>()
-        let reel = (results + preview.shuffled()).filter { previewIDs.insert($0.key).inserted }
-        return RouletteDraw(titles: results, candidates: Array(reel.prefix(18)))
+        let pool = (results + preview.shuffled()).filter {
+            !discarded.contains($0.key) && previewIDs.insert($0.key).inserted
+        }
+        let wheel = pool.prefix(Roulette.Spin.sectorCount).shuffled()
+        return RouletteDraw(titles: results, candidates: wheel)
     }
 
     private func drawPage(_ query: Roulette.Query, spread: Int) async throws -> [TMItem] {

@@ -134,9 +134,25 @@ enum Roulette {
         return allocations.flatMap { Array(repeating: $0.era, count: $0.number) }.shuffled()
     }
 
-    static func reelPosition(elapsed: TimeInterval, duration: TimeInterval = 3.2) -> Double {
-        let fraction = min(1, max(0, elapsed / duration))
-        return 18 * (1 - pow(1 - fraction, 3))
+    // Each sector has a fixed angle. The pointer stays at twelve o’clock.
+    struct Spin {
+        static let sectorCount = 10
+        static let duration: TimeInterval = 3.8
+        static let step = 360.0 / Double(sectorCount)
+        let winningIndex: Int
+
+        var destination: Double { 4 * 360 - Double(winningIndex) * Self.step }
+
+        func angle(elapsed: TimeInterval) -> Double {
+            let time = min(1, max(0, elapsed / Self.duration))
+            // Integrate a linear acceleration and a quadratic slowdown with matching velocity.
+            let ramp = 0.18
+            let speed = 1 / (ramp / 2 + (1 - ramp) / 3)
+            let progress = time < ramp
+                ? speed * time * time / (2 * ramp)
+                : 1 - speed * pow(1 - time, 3) / (3 * pow(1 - ramp, 2))
+            return destination * progress
+        }
     }
 
     struct Query: Hashable {
@@ -217,9 +233,13 @@ enum Roulette {
         let target = schedule.dropFirst(chosen.count).first
         let oldCount = chosen.filter { era(for: $0, now: now) == .classics }.count
         let recentCount = chosen.filter { era(for: $0, now: now) == .recent }.count
+        let hasEarlyClassic = chosen.contains { ($0.year ?? 2000) < 1980 }
         let available = candidates.filter {
             let era = era(for: $0, now: now)
-            if era == .classics { return oldCount < max(1, schedule.count / 5) }
+            if era == .classics {
+                if hasEarlyClassic && ($0.year ?? 2000) < 1980 { return false }
+                return oldCount < max(1, schedule.count / 5)
+            }
             if era == .recent { return recentCount < max(1, schedule.count / 3) }
             return era != nil
         }

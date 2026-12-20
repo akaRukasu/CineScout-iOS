@@ -3,9 +3,9 @@ import SwiftUI
 struct DiscoverView: View {
     @EnvironmentObject private var model: LibraryModel
     @Environment(\.dynamicTypeSize) private var dynamicType
-    @Environment(\.colorScheme) private var colorScheme
     let openSettings: () -> Void
     @State private var showsFilters = false
+    @State private var page = 0
 
     private var suggestions: [TMItem] {
         model.discoveries.filter { $0.kind == model.mediaType && model.canSuggest($0) }
@@ -13,117 +13,203 @@ struct DiscoverView: View {
 
     var body: some View {
         NavigationStack {
-            discoveryWithControls
-                .background { CinemaBackground() }
-                .navigationTitle("Découvrir")
-                .navigationBarTitleDisplayMode(.inline)
-                .toolbarColorScheme(colorScheme, for: .navigationBar)
-                .toolbarBackground(.visible, for: .navigationBar)
-                .onChange(of: model.mediaType) { _, _ in
-                    model.genre = ""
-                    Task { await model.discover() }
-                }
-                .sheet(isPresented: $showsFilters) { DiscoveryFilters(model: model) }
-                .refreshable { await model.discover() }
-        }
-    }
+            GeometryReader { proxy in
+                let titles = suggestions
+                let featured = Array(titles.prefix(5))
+                ScrollView {
+                    LazyVStack(alignment: .leading, spacing: 0) {
+                        if !featured.isEmpty {
+                            spotlight(featured, top: proxy.safeAreaInsets.top, width: proxy.size.width)
+                        } else {
+                            catalogueBar
+                                .padding(.top, proxy.safeAreaInsets.top + 6)
+                                .padding(.bottom, 16)
+                                .background(CinemaPalette.ink)
+                        }
 
-    @ViewBuilder private var discoveryWithControls: some View {
-        if #available(iOS 26.0, *) {
-            catalogue.safeAreaBar(edge: .top, spacing: 0) { catalogueBar }
-        } else {
-            catalogue.safeAreaInset(edge: .top, spacing: 0) {
-                catalogueBar.background(.regularMaterial)
+                        VStack(alignment: .leading, spacing: 20) {
+                            NavigationLink {
+                                RouletteView(openSettings: openSettings)
+                            } label: {
+                                RouletteEntryCard()
+                            }
+                            .buttonStyle(.plain)
+                            RecommendationLinks(openSettings: openSettings)
+                            catalogueFeedback
+                            if titles.count > 1 {
+                                Text("À explorer").font(.title2.bold()).accessibilityAddTraits(.isHeader)
+                                LazyVGrid(columns: [GridItem(.adaptive(minimum: 142), spacing: 16, alignment: .top)], spacing: 22) {
+                                    ForEach(titles.dropFirst(), id: \.key, content: movieCard)
+                                }
+                            }
+                            if model.hasMore && !model.tmdbKey.isEmpty {
+                                Button(model.busy ? "Chargement…" : "Afficher plus de titres") {
+                                    Task { await model.discover(more: true) }
+                                }
+                                .glassButtonStyle()
+                                .disabled(model.busy)
+                                .frame(maxWidth: .infinity)
+                            }
+                        }
+                        .padding(.horizontal, 16)
+                        .padding(.vertical, 18)
+                        .frame(maxWidth: 900)
+                        .frame(maxWidth: .infinity)
+                    }
+                }
+                .ignoresSafeArea(.container, edges: .top)
+                .refreshable { await model.discover() }
+                .onChange(of: featured.map(\.key)) { _, _ in page = 0 }
             }
+            .background { CinemaBackground() }
+            .navigationTitle("Découvrir")
+            .toolbar(.hidden, for: .navigationBar)
+            .onChange(of: model.mediaType) { _, _ in
+                model.genre = ""
+                Task { await model.discover() }
+            }
+            .sheet(isPresented: $showsFilters) { DiscoveryFilters(model: model) }
         }
     }
 
     private var catalogueBar: some View {
-        GlassControlGroup(spacing: 8) {
-            HStack(spacing: 8) {
-                if dynamicType.isAccessibilitySize {
-                    Picker("Catalogue", selection: $model.mediaType) {
-                        Text("Films").tag("movie")
-                        Text("Séries").tag("tv")
-                    }
-                    .pickerStyle(.menu)
-                    .glassButtonStyle()
-                    .disabled(model.busy)
-                } else {
-                    scopeButton("Films", kind: "movie")
-                    scopeButton("Séries", kind: "tv")
+        HStack(spacing: 10) {
+            HStack(spacing: 5) {
+                Image(systemName: "movieclapper.fill")
+                    .font(.title3.bold()).foregroundStyle(CinemaPalette.gold)
+                if !dynamicType.isAccessibilitySize {
+                    Text("CinéScout").font(.title3.weight(.heavy)).tracking(-0.75)
+                        .lineLimit(1).minimumScaleFactor(0.75)
                 }
-                Spacer(minLength: 4)
-                Button("Filtres", systemImage: "slider.horizontal.3") { showsFilters = true }
-                    .labelStyle(.iconOnly)
+            }
+            .foregroundStyle(.white)
+            .accessibilityElement(children: .ignore).accessibilityLabel("CinéScout")
+            Spacer(minLength: 0)
+            GlassControlGroup(spacing: 8) {
+                HStack(spacing: 8) {
+                    Menu {
+                        Picker("Catalogue", selection: $model.mediaType) {
+                            Text("Films").tag("movie")
+                            Text("Séries").tag("tv")
+                        }
+                    } label: {
+                        HStack(spacing: 6) {
+                            Text(model.mediaType == "movie" ? "Films" : "Séries")
+                            Image(systemName: "chevron.down").font(.caption2.bold())
+                        }
+                        .font(.subheadline.bold()).lineLimit(1)
+                    }
                     .buttonBorderShape(.capsule)
                     .glassButtonStyle()
-                    .disabled(model.busy || model.tmdbKey.isEmpty)
-            }
-            .controlSize(.large)
-            .padding(.horizontal, 16)
-            .padding(.top, 6)
-            .padding(.bottom, 10)
-        }
-        .frame(maxWidth: 900)
-    }
-
-    private func scopeButton(_ title: String, kind: String) -> some View {
-        let selected = model.mediaType == kind
-        let foreground = selected ? (colorScheme == .dark ? Color.black : Color.white) : Color.primary
-        return Button {
-            model.mediaType = kind
-        } label: {
-            Text(title).foregroundStyle(foreground)
-        }
-        .buttonBorderShape(.capsule)
-        .glassButtonStyle(prominent: selected)
-        .accessibilityAddTraits(selected ? .isSelected : [])
-        .disabled(model.busy)
-    }
-
-    private var catalogue: some View {
-        ScrollView {
-            LazyVStack(alignment: .leading, spacing: 22) {
-                if let featured = suggestions.first {
-                    Text(model.personalized && model.genre.isEmpty && model.hasTasteProfile
-                         ? "Pour toi" : "À la une")
-                        .font(.title2.bold())
-                        .accessibilityAddTraits(.isHeader)
-                    featuredCard(featured)
-                }
-
-                NavigationLink {
-                    RouletteView(openSettings: openSettings)
-                } label: {
-                    RouletteEntryCard(artwork: Array(suggestions.prefix(3)))
-                }
-                .buttonStyle(.plain)
-
-                RecommendationLinks(openSettings: openSettings)
-
-                catalogueFeedback
-
-                if suggestions.count > 1 {
-                    Text("À explorer").font(.title2.bold()).accessibilityAddTraits(.isHeader)
-                    LazyVGrid(columns: [GridItem(.adaptive(minimum: 142), spacing: 16, alignment: .top)], spacing: 22) {
-                        ForEach(suggestions.dropFirst(), id: \.key, content: movieCard)
-                    }
-                }
-
-                if model.hasMore && !model.tmdbKey.isEmpty {
-                    Button(model.busy ? "Chargement…" : "Afficher plus de titres") {
-                        Task { await model.discover(more: true) }
-                    }
-                    .glassButtonStyle()
                     .disabled(model.busy)
-                    .frame(maxWidth: .infinity)
+                    Button("Filtres", systemImage: "slider.horizontal.3") { showsFilters = true }
+                        .labelStyle(.iconOnly)
+                        .buttonBorderShape(.circle)
+                        .glassButtonStyle()
+                        .disabled(model.busy || model.tmdbKey.isEmpty)
                 }
+                .controlSize(.large)
             }
-            .padding(16)
-            .frame(maxWidth: 900)
-            .frame(maxWidth: .infinity)
         }
+        .tint(.white)
+        .environment(\.colorScheme, .dark)
+        .padding(.horizontal, 18)
+    }
+
+    private func spotlight(_ featured: [TMItem], top: CGFloat, width: CGFloat) -> some View {
+        let height = min(525, max(414, width * 1.10)) + top + (dynamicType.isAccessibilitySize ? 156 : 0)
+        return TabView(selection: $page) {
+            ForEach(Array(featured.enumerated()), id: \.element.key) { index, item in
+                featuredCard(item, total: featured.count, index: index)
+                    .tag(index)
+            }
+        }
+        .tabViewStyle(.page(indexDisplayMode: .never))
+        .frame(height: height)
+        .background(CinemaPalette.ink)
+        .overlay(alignment: .top) {
+            catalogueBar.padding(.top, top + 5)
+        }
+    }
+
+    private func featuredCard(_ item: TMItem, total: Int, index: Int) -> some View {
+        ZStack(alignment: .bottomLeading) {
+            GeometryReader { proxy in
+                Poster(path: item.backdrop_path ?? item.poster_path, landscape: item.backdrop_path != nil,
+                       cornerRadius: 0, ratio: proxy.size.width / max(1, proxy.size.height))
+                    .frame(width: proxy.size.width, height: proxy.size.height)
+            }
+            LinearGradient(stops: [
+                .init(color: .black.opacity(0.74), location: 0),
+                .init(color: .black.opacity(0.025), location: 0.34),
+                .init(color: .clear, location: 0.43),
+                .init(color: CinemaPalette.ink.opacity(0.75), location: 0.75),
+                .init(color: CinemaPalette.ink, location: 1)
+            ], startPoint: .top, endPoint: .bottom)
+            VStack(alignment: .leading, spacing: 9) {
+                HStack(spacing: 7) {
+                    Capsule().fill(CinemaPalette.gold).frame(width: 19, height: 2)
+                    Text(model.personalized && model.genre.isEmpty && model.hasTasteProfile ? "POUR TOI" : "À LA UNE")
+                        .font(.caption2.bold()).tracking(1.7)
+                }
+                .foregroundStyle(CinemaPalette.gold)
+                Text(item.display).font(.system(.largeTitle, design: .default, weight: .heavy))
+                    .tracking(-0.8).lineLimit(2).minimumScaleFactor(0.7)
+                    .accessibilityAddTraits(.isHeader)
+                HStack(spacing: 8) {
+                    if let score = item.vote_average, score > 0 {
+                        Image(systemName: "star.fill").font(.caption).foregroundStyle(CinemaPalette.gold)
+                        Text(score.formatted(.number.precision(.fractionLength(1))))
+                            .fontWeight(.bold).foregroundStyle(CinemaPalette.gold)
+                            .accessibilityLabel("Note TMDb \(score.formatted(.number.precision(.fractionLength(1)))) sur 10")
+                    }
+                    Text([item.year.map(String.init), item.kindLabel, genreName(item)]
+                        .compactMap { $0 }.joined(separator: "  ·  ")).lineLimit(2)
+                }
+                .font(.subheadline.weight(.medium))
+                .foregroundStyle(.white.opacity(0.86))
+                HStack(spacing: 8) {
+                    GlassControlGroup(spacing: 8) {
+                        HStack(spacing: 8) {
+                            NavigationLink { DetailView(item: item) } label: {
+                                Label("Voir la fiche", systemImage: "info.circle")
+                                    .font(.subheadline.bold()).foregroundStyle(.black)
+                            }
+                            .tint(.white)
+                            .buttonBorderShape(.capsule)
+                            .glassButtonStyle(prominent: true)
+                            .controlSize(.large)
+                            bookmark(for: item)
+                        }
+                    }
+                    Spacer(minLength: 0)
+                    if total > 1 && !dynamicType.isAccessibilitySize {
+                        HStack(spacing: 5) {
+                            ForEach(0..<total, id: \.self) { position in
+                                Capsule().fill(.white.opacity(position == index ? 1 : 0.4))
+                                    .frame(width: position == index ? 18 : 5, height: 5)
+                            }
+                        }
+                        .accessibilityLabel("Titre \(index + 1) sur \(total)")
+                    }
+                }
+                .padding(.top, 8)
+            }
+            .padding(.horizontal, 22)
+            .padding(.bottom, 20)
+        }
+        .foregroundStyle(.white)
+        .environment(\.colorScheme, .dark)
+        .clipped()
+    }
+
+    private func genreName(_ item: TMItem) -> String? {
+        let kind: StreamingMedia = item.kind == "tv" ? .tv : .movie
+        guard let genre = item.genre_ids?.first else { return nil }
+        if genre == 16 { return "Animation" }
+        if genre == 10759 { return "Action et aventure" }
+        if genre == 10765 { return "SF et fantastique" }
+        return RouletteGenre.allCases.first { $0.code(for: kind) == genre }?.label
     }
 
     @ViewBuilder private var catalogueFeedback: some View {
@@ -151,49 +237,6 @@ struct DiscoverView: View {
                                        description: Text("Essaie d’autres filtres ou affiche plus de titres."))
             }
         }
-    }
-
-    private func featuredCard(_ item: TMItem) -> some View {
-        ZStack(alignment: .bottomLeading) {
-            Poster(path: item.backdrop_path ?? item.poster_path, landscape: true, cornerRadius: 0, ratio: 1.02)
-                .overlay {
-                    LinearGradient(stops: [.init(color: .black.opacity(0.06), location: 0),
-                                           .init(color: .black.opacity(0.15), location: 0.34),
-                                           .init(color: .black.opacity(0.95), location: 1)],
-                                   startPoint: .top, endPoint: .bottom)
-                }
-            VStack(alignment: .leading, spacing: 11) {
-                Text(item.display).font(.largeTitle.bold()).lineLimit(3)
-                    .accessibilityAddTraits(.isHeader)
-                HStack(spacing: 9) {
-                    CinemaScore(item: item)
-                    Text([item.kindLabel, item.year.map(String.init)].compactMap { $0 }.joined(separator: " · "))
-                        .font(.subheadline.weight(.medium)).foregroundStyle(.white.opacity(0.85))
-                }
-                if let overview = item.overview, !overview.isEmpty {
-                    Text(overview).font(.subheadline).foregroundStyle(.white.opacity(0.78)).lineLimit(2)
-                }
-                GlassControlGroup {
-                    HStack(spacing: 10) {
-                        NavigationLink { DetailView(item: item) } label: {
-                            Label("Découvrir le titre", systemImage: "arrow.right")
-                                .font(.subheadline.bold())
-                        }
-                        .controlSize(.large)
-                        .tint(.white)
-                        .glassButtonStyle()
-                        Spacer(minLength: 4)
-                        bookmark(for: item)
-                    }
-                }
-                .padding(.top, 3)
-            }
-            .foregroundStyle(.white)
-            .padding(22)
-            .environment(\.colorScheme, .dark)
-        }
-        .clipShape(.rect(cornerRadius: 30))
-        .overlay { RoundedRectangle(cornerRadius: 30).strokeBorder(.white.opacity(0.1)) }
     }
 
     private func movieCard(_ item: TMItem) -> some View {

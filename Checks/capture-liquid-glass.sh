@@ -67,13 +67,20 @@ xcrun simctl launch "$device" com.akarukasu.cinescout --roulette-motion
 sleep 8
 capture Roulette-prete.png
 
-xcrun simctl io "$device" recordVideo --codec=h264 "$screenshots/Roulette-animation.mp4" &
+xcrun simctl io "$device" recordVideo --codec=h264 "$screenshots/Roulette-animation.mp4" > "$preview_root/recording.log" 2>&1 &
 recorder=$!
+# Wait for the recorder itself, including on heavily loaded simulator hosts.
+for attempt in {1..15}; do
+  if grep -q "Recording started" "$preview_root/recording.log"; then break; fi
+  sleep 1
+done
 sleep 1
 touch "$app_container/Documents/roulette-start"
-sleep 2
+sleep 1
 capture Roulette-animation.png
-sleep 5
+sleep 4
 capture Roulette-resultats.png
 kill -INT "$recorder"
 wait "$recorder"
+cat "$preview_root/recording.log"
+if cmp -s "$screenshots/Roulette-prete.png" "$screenshots/Roulette-resultats.png"; then exit 1; fi

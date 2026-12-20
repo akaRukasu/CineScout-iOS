@@ -2,16 +2,9 @@ import SwiftUI
 
 enum RoulettePhase: Equatable {
     case idle
+    case preparing
     case spinning(Date)
-    case settling(Date)
     case revealed
-
-    var isMoving: Bool {
-        switch self {
-        case .spinning, .settling: true
-        case .idle, .revealed: false
-        }
-    }
 }
 
 struct RouletteStage: View {
@@ -19,138 +12,108 @@ struct RouletteStage: View {
     let candidates: [TMItem]
     let winner: TMItem?
     let phase: RoulettePhase
-    var status = "Prêt pour le tirage"
+    let status: String
     @State private var artwork: [String: UIImage] = [:]
 
-    private var artworkPaths: [String] {
-        var paths = Set<String>()
-        return ([winner].compactMap { $0 } + candidates).compactMap(\.poster_path)
-            .filter { paths.insert($0).inserted }.prefix(18).map { $0 }
+    private var paths: [String] {
+        Array(Set(candidates.prefix(Roulette.Spin.sectorCount).compactMap(\.poster_path))).sorted()
+    }
+
+    private var spin: Roulette.Spin {
+        let index = candidates.firstIndex { $0.key == winner?.key } ?? 0
+        return Roulette.Spin(winningIndex: index)
+    }
+
+    private var running: Bool {
+        if case .spinning = phase { return !reduceMotion }
+        return false
     }
 
     var body: some View {
-        VStack(spacing: 0) {
-            TimelineView(.animation(minimumInterval: 1.0 / 30, paused: !phase.isMoving || reduceMotion)) { context in
-                reels(at: context.date)
-            }
-            .frame(height: 240)
-            .overlay(alignment: .top) {
-                Image(systemName: "arrowtriangle.down.fill")
-                    .font(.system(size: 17))
-                    .foregroundStyle(CinemaPalette.gold)
-                    .padding(.top, 5)
-                    .accessibilityHidden(true)
-            }
-
-            VStack(spacing: 6) {
-                Text(phase == .revealed ? winner?.display ?? status : status)
-                    .font(.title3.bold()).lineLimit(2).multilineTextAlignment(.center)
-                    .contentTransition(.opacity)
-                if phase == .revealed, let winner {
-                    Text([winner.kindLabel, winner.year.map(String.init)].compactMap { $0 }.joined(separator: " · "))
-                        .font(.subheadline).foregroundStyle(.white.opacity(0.65))
-                } else {
-                    Text("Films · séries · animation").font(.subheadline).foregroundStyle(.white.opacity(0.65))
-                }
-            }
-            .foregroundStyle(.white)
-            .padding(.horizontal, 20)
-            .padding(.bottom, 22)
-            .frame(maxWidth: .infinity)
-            .accessibilityElement(children: .combine)
-        }
-        .background {
-            ZStack {
-                CinemaPalette.ink
-                Ellipse().fill(CinemaPalette.violet.opacity(0.45))
-                    .frame(width: 270, height: 160).blur(radius: 55).offset(x: -80, y: -55)
-                Ellipse().fill(CinemaPalette.coral.opacity(0.23))
-                    .frame(width: 190, height: 150).blur(radius: 55).offset(x: 140, y: 15)
-            }
-            .clipped()
-        }
-        .clipShape(.rect(cornerRadius: 30))
-        .overlay {
-            RoundedRectangle(cornerRadius: 30)
-                .strokeBorder(LinearGradient(colors: [.white.opacity(0.25), .white.opacity(0.03)],
-                                             startPoint: .topLeading, endPoint: .bottomTrailing))
-        }
-        .task(id: artworkPaths) { await loadArtwork() }
-        .sensoryFeedback(.success, trigger: phase == .revealed)
-    }
-
-    private func position(at date: Date) -> Double {
-        guard !reduceMotion else { return winner == nil ? 0 : 18 }
-        switch phase {
-        case .idle: return 0
-        case .spinning(let start): return max(0, date.timeIntervalSince(start)) * 7
-        case .settling(let start): return Roulette.reelPosition(elapsed: date.timeIntervalSince(start))
-        case .revealed: return 18
-        }
-    }
-
-    private func reels(at date: Date) -> some View {
-        let position = position(at: date)
-        let nearest = Int(position.rounded())
-        return GeometryReader { geometry in
-            ZStack {
-                ForEach((nearest - 3)...(nearest + 3), id: \.self) { index in
-                    let distance = Double(index) - position
-                    face(at: index)
-                        .frame(width: 118, height: 174)
-                        .clipShape(.rect(cornerRadius: 15))
-                        .overlay { RoundedRectangle(cornerRadius: 15).strokeBorder(.white.opacity(0.15)) }
-                        .scaleEffect(1 - min(0.18, abs(distance) * 0.075))
-                        .rotation3DEffect(.degrees(-distance * 9), axis: (x: 0, y: 1, z: 0), perspective: 0.5)
-                        .opacity(max(0.2, 1 - abs(distance) * 0.18))
-                        .offset(x: CGFloat(distance) * 136)
-                }
-            }
-            .frame(width: geometry.size.width, height: geometry.size.height)
-        }
-        .overlay {
-            RoundedRectangle(cornerRadius: 20).strokeBorder(CinemaPalette.gold.opacity(0.8), lineWidth: 1.5)
-                .frame(width: 130, height: 188)
-                .shadow(color: CinemaPalette.gold.opacity(0.2), radius: 12)
-                .allowsHitTesting(false)
-        }
-        .mask {
-            LinearGradient(stops: [.init(color: .clear, location: 0), .init(color: .black, location: 0.13),
-                                   .init(color: .black, location: 0.87), .init(color: .clear, location: 1)],
-                           startPoint: .leading, endPoint: .trailing)
-        }
-        .accessibilityHidden(true)
-    }
-
-    @ViewBuilder private func face(at index: Int) -> some View {
-        let isFinalSlot = index == 18 && winner != nil
-        let item = isFinalSlot ? winner : candidates.isEmpty ? nil
-            : candidates[((index % candidates.count) + candidates.count) % candidates.count]
-        if let path = item?.poster_path, let image = artwork[path] {
-            Image(uiImage: image).resizable().scaledToFill().frame(width: 118, height: 174).clipped()
-        } else {
-            let symbols = ["film.fill", "tv.fill", "sparkles.tv.fill", "theatermasks.fill", "play.rectangle.fill"]
-            let colors = [CinemaPalette.violet, CinemaPalette.coral, Color.teal, Color.indigo, CinemaPalette.gold]
-            let value = ((index % symbols.count) + symbols.count) % symbols.count
-            ZStack {
-                LinearGradient(colors: [colors[value].opacity(0.65), CinemaPalette.ink],
-                               startPoint: .topLeading, endPoint: .bottomTrailing)
-                VStack(spacing: 14) {
-                    Image(systemName: symbols[value]).font(.system(size: 34, weight: .light))
-                    if let item {
-                        Text(item.display).font(.caption.bold()).lineLimit(3).multilineTextAlignment(.center)
+        VStack(spacing: 10) {
+            GeometryReader { proxy in
+                let diameter = proxy.size.width
+                let disc = RouletteDisc(candidates: candidates, artwork: artwork)
+                let motion = spin
+                ZStack {
+                    Circle().fill(CinemaPalette.violet.opacity(0.28))
+                        .blur(radius: 32)
+                    TimelineView(.animation(minimumInterval: 1.0 / 60, paused: !running)) { context in
+                        disc.rotationEffect(.degrees(angle(at: context.date, motion: motion)))
+                            .transaction { $0.animation = nil }
                     }
-                }.foregroundStyle(.white).padding(12)
+                    .shadow(color: .black.opacity(0.32), radius: 14, y: 8)
+                    if phase == .revealed, let winner {
+                        Circle().fill(.black.opacity(0.52))
+                        winningPoster(winner, diameter: diameter)
+                            .transition(reduceMotion ? .opacity : .scale(scale: 0.65).combined(with: .opacity))
+                    }
+                }
+                .overlay(alignment: .top) {
+                    if phase != .revealed {
+                        WheelPointer()
+                            .frame(width: diameter * 0.096, height: diameter * 0.108)
+                            .offset(y: -diameter * 0.032)
+                    }
+                }
+                .accessibilityHidden(true)
             }
+            .aspectRatio(1, contentMode: .fit)
+            .frame(maxWidth: 350)
+            .padding(.top, 12)
+            .padding(.horizontal, 12)
+
+            if phase == .revealed, let winner {
+                VStack(spacing: 6) {
+                    Text(winner.display).font(.title2.bold()).multilineTextAlignment(.center)
+                    HStack(spacing: 8) {
+                        CinemaScore(item: winner)
+                        Text([winner.kindLabel, winner.year.map(String.init)].compactMap { $0 }.joined(separator: " · "))
+                            .font(.subheadline.weight(.medium)).foregroundStyle(.secondary)
+                    }
+                }
+                .accessibilityElement(children: .combine)
+            } else {
+                HStack(spacing: 8) {
+                    if phase == .preparing { ProgressView().controlSize(.small) }
+                    Text(status).font(.subheadline.weight(.medium)).multilineTextAlignment(.center)
+                }
+                .foregroundStyle(.secondary)
+                .padding(.top, 4)
+            }
+        }
+        .frame(maxWidth: .infinity)
+        .task(id: paths) { await loadArtwork(paths) }
+        .sensoryFeedback(.success, trigger: phase) { _, new in new == .revealed }
+    }
+
+    private func angle(at now: Date, motion: Roulette.Spin) -> Double {
+        switch phase {
+        case .idle, .preparing: return 0
+        case .spinning(let start): return reduceMotion ? 0 : motion.angle(elapsed: now.timeIntervalSince(start))
+        case .revealed: return motion.destination
         }
     }
 
-    private func loadArtwork() async {
-        let retainedPaths = Set(artworkPaths)
-        artwork = artwork.filter { retainedPaths.contains($0.key) }
-        let paths = artworkPaths.filter { artwork[$0] == nil }
+    private func winningPoster(_ item: TMItem, diameter: CGFloat) -> some View {
+        let width = diameter * 0.49
+        return Group {
+            if let path = item.poster_path, let image = artwork[path] {
+                Image(uiImage: image).resizable().scaledToFill()
+            } else {
+                Poster(path: item.poster_path, cornerRadius: 0)
+            }
+        }
+        .frame(width: width, height: width * 1.5)
+        .clipShape(.rect(cornerRadius: 18))
+        .overlay { RoundedRectangle(cornerRadius: 18).strokeBorder(WheelMetal.gold, lineWidth: 2) }
+        .shadow(color: .black.opacity(0.6), radius: 16, y: 12)
+    }
+
+    private func loadArtwork(_ paths: [String]) async {
+        artwork = artwork.filter { paths.contains($0.key) }
         await withTaskGroup(of: (String, Data?).self) { group in
-            for path in paths {
+            for path in paths where artwork[path] == nil {
                 group.addTask {
                     guard let url = URL(string: "https://image.tmdb.org/t/p/w342" + path) else { return (path, nil) }
                     let data = try? await URLSession.shared.data(from: url).0
@@ -162,5 +125,109 @@ struct RouletteStage: View {
                 if let data, let image = UIImage(data: data) { artwork[path] = image }
             }
         }
+    }
+}
+
+private enum WheelMetal {
+    static let gold = LinearGradient(
+        colors: [Color(red: 1, green: 0.96, blue: 0.78), CinemaPalette.gold,
+                 Color(red: 0.79, green: 0.45, blue: 0.18), Color(red: 1, green: 0.89, blue: 0.64)],
+        startPoint: .topLeading, endPoint: .bottomTrailing
+    )
+}
+
+private struct WheelPointer: View {
+    var body: some View {
+        Image(systemName: "arrowtriangle.down.fill")
+            .resizable().scaledToFit().foregroundStyle(WheelMetal.gold)
+            .shadow(color: .black.opacity(0.8), radius: 3, y: 3)
+            .shadow(color: CinemaPalette.gold.opacity(0.45), radius: 8)
+    }
+}
+
+// One poster fills each sector of the disc. Only the disc rotates.
+private struct FilmSector: Shape {
+    func path(in rect: CGRect) -> Path {
+        let half = Roulette.Spin.step / 2 - 0.5
+        let center = CGPoint(x: rect.midX, y: rect.midY)
+        var path = Path()
+        path.move(to: center)
+        path.addArc(center: center, radius: rect.width / 2, startAngle: .degrees(-90 - half),
+                    endAngle: .degrees(-90 + half), clockwise: false)
+        path.closeSubpath()
+        return path
+    }
+}
+
+struct RouletteDisc: View {
+    let candidates: [TMItem]
+    let artwork: [String: UIImage]
+    private static let tones: [Color] = [
+        .indigo, .teal, .purple, .orange, .blue, .pink, .indigo, .cyan, .purple, .red
+    ]
+    private static let symbols = ["film.fill", "tv.fill", "sparkles", "theatermasks.fill", "ticket.fill"]
+
+    var body: some View {
+        GeometryReader { geometry in
+            let side = geometry.size.width
+            let field = side * 0.90
+            ZStack {
+                Circle().fill(Color(red: 0.13, green: 0.11, blue: 0.21))
+                Circle().strokeBorder(WheelMetal.gold, lineWidth: side * 0.009)
+                Circle().inset(by: side * 0.043).strokeBorder(WheelMetal.gold, lineWidth: side * 0.005)
+                ForEach(0..<Roulette.Spin.sectorCount, id: \.self) { index in
+                    sector(index, size: field)
+                        .rotationEffect(.degrees(Double(index) * Roulette.Spin.step))
+                }
+                ForEach(0..<40, id: \.self) { index in
+                    Circle()
+                        .fill(index.isMultiple(of: 4) ? Color.white : CinemaPalette.gold)
+                        .frame(width: side * (index.isMultiple(of: 4) ? 0.016 : 0.009))
+                        .offset(y: -side * 0.474)
+                        .rotationEffect(.degrees(Double(index) * 9))
+                }
+                hub(side: side)
+            }
+            .frame(width: side, height: side)
+        }
+        .aspectRatio(1, contentMode: .fit)
+        .accessibilityHidden(true)
+    }
+
+    private func sector(_ index: Int, size: CGFloat) -> some View {
+        let item = index < candidates.count ? candidates[index] : nil
+        let tone = Self.tones[index]
+        return ZStack(alignment: .top) {
+            LinearGradient(colors: [tone, tone.opacity(0.5), CinemaPalette.ink],
+                           startPoint: .top, endPoint: .center)
+            if let path = item?.poster_path, let image = artwork[path] {
+                Image(uiImage: image).resizable().scaledToFill()
+                    .frame(width: size * 0.31, height: size * 0.46)
+                    .clipped()
+            } else {
+                Image(systemName: Self.symbols[index % Self.symbols.count])
+                    .font(.system(size: size * 0.069, weight: .medium))
+                    .foregroundStyle(.white.opacity(0.88))
+                    .padding(.top, size * 0.103)
+            }
+            LinearGradient(colors: [.white.opacity(0.09), .clear, .black.opacity(0.68)],
+                           startPoint: .top, endPoint: .center)
+        }
+        .frame(width: size, height: size)
+        .clipShape(FilmSector())
+        .overlay { FilmSector().stroke(.white.opacity(0.25), lineWidth: 0.65) }
+    }
+
+    private func hub(side: CGFloat) -> some View {
+        ZStack {
+            Circle().fill(CinemaPalette.ink)
+            Circle().strokeBorder(WheelMetal.gold, lineWidth: side * 0.009)
+            Circle().inset(by: side * 0.021).stroke(.white.opacity(0.20), lineWidth: 1)
+            Image(systemName: "film.stack.fill")
+                .font(.system(size: side * 0.105, weight: .medium))
+                .foregroundStyle(WheelMetal.gold)
+        }
+        .frame(width: side * 0.27, height: side * 0.27)
+        .shadow(color: .black.opacity(0.46), radius: 7, y: 3)
     }
 }
