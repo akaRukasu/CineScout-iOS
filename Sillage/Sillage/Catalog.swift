@@ -108,7 +108,7 @@ enum CatalogIssue: LocalizedError {
     }
 }
 
-struct Cut: Decodable, Identifiable, Hashable {
+struct Cut: Codable, Identifiable, Hashable {
     let trackId: Int64
     let trackName: String
     let artistName: String
@@ -116,7 +116,9 @@ struct Cut: Decodable, Identifiable, Hashable {
     let trackNumber: Int?
     let discNumber: Int?
     let trackTimeMillis: Int?
-    let trackViewUrl: String?
+    var trackViewUrl: String? = nil
+    var trackExplicitness: String? = nil
+    var primaryGenreName: String? = nil
     var id: String { String(trackId) }
     var duration: String {
         guard let ms = trackTimeMillis else { return "—" }
