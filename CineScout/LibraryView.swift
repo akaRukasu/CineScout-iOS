@@ -89,6 +89,7 @@ struct LibraryView: View {
             .navigationTitle("Bibliothèque")
             .refreshable { await model.refresh() }
             .toolbar {
+                Button("Réglages", systemImage: "gearshape", action: openSettings)
                 if model.hasJellyfinSession {
                     Button("Actualiser", systemImage: "arrow.clockwise") { Task { await model.refresh() } }
                         .disabled(model.syncing)

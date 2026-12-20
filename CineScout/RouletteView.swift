@@ -6,7 +6,8 @@ struct RouletteView: View {
     let openSettings: () -> Void
     @AppStorage("rouletteHistory") private var historyData = Data()
     @State private var formats = Set(RouletteFormat.allCases)
-    @State private var genres = Set<RouletteGenre>()
+    @State private var genres = Set<CatalogGenre>()
+    @State private var rule = GenreRule.any
     @State private var count = 3
     @State private var results: [TMItem] = []
     @State private var wheelCandidates: [TMItem] = []
@@ -20,7 +21,7 @@ struct RouletteView: View {
         (try? JSONDecoder().decode(Set<String>.self, from: historyData)) ?? []
     }
 
-    private var canDraw: Bool { Roulette.canDraw(formats: formats, genres: genres) }
+    private var canDraw: Bool { Roulette.canDraw(formats: formats, genres: genres, rule: rule) }
     private var recentYear: Int { Calendar.current.component(.year, from: .now) - 4 }
     private var visibleTitles: [TMItem] { results.filter(model.canSuggest) }
     private var stageCandidates: [TMItem] {
@@ -55,7 +56,6 @@ struct RouletteView: View {
         }
         .background { CinemaBackground() }
         .navigationTitle("Roulette")
-        .toolbar(.hidden, for: .tabBar)
         .navigationBarTitleDisplayMode(.inline)
         .task(id: drawID) {
             if let drawID { await draw(drawID) }
@@ -86,7 +86,7 @@ struct RouletteView: View {
                     RouletteResults(titles: visibleTitles)
                 }
 
-                RouletteChoices(formats: $formats, genres: $genres, count: $count)
+                RouletteChoices(formats: $formats, genres: $genres, rule: $rule, count: $count)
                     .disabled(drawID != nil)
 
                 HStack(alignment: .top, spacing: 12) {
@@ -116,6 +116,7 @@ struct RouletteView: View {
         let quantity = count
         let wantedFormats = formats
         let wantedGenres = genres
+        let wantedRule = rule
         isCheckingLibrary = true
         note = nil
         defer {
@@ -139,7 +140,7 @@ struct RouletteView: View {
             let revision = model.inventoryRevision
             isCheckingLibrary = false
             let excluded = history
-            let draw = try await model.drawCandidates(formats: wantedFormats, genres: wantedGenres,
+            let draw = try await model.drawCandidates(formats: wantedFormats, genres: wantedGenres, rule: wantedRule,
                                                       excluding: excluded, count: quantity)
             try Task.checkCancellation()
             guard !draw.titles.isEmpty else {
@@ -256,7 +257,7 @@ struct RouletteDraw {
 }
 
 extension LibraryModel {
-    func drawCandidates(formats: Set<RouletteFormat>, genres: Set<RouletteGenre>,
+    func drawCandidates(formats: Set<RouletteFormat>, genres: Set<CatalogGenre>, rule: GenreRule,
                         excluding history: Set<String>, count: Int) async throws -> RouletteDraw {
         var results: [TMItem] = []
         var considered = history
@@ -265,7 +266,7 @@ extension LibraryModel {
         let schedule = Roulette.eraSchedule(count: count)
         var discarded = Set<String>()
         for spread in [4, 16] {
-            let queries = Roulette.queries(formats: formats, genres: genres)
+            let queries = Roulette.queries(formats: formats, genres: genres, rule: rule, now: now)
             let allCandidates = try await withThrowingTaskGroup(of: [TMItem].self) { group in
                 // Limit concurrent catalog requests to four.
                 for index in 0..<min(queries.count, 4) {
@@ -280,7 +281,7 @@ extension LibraryModel {
                 for try await page in group { candidates += page }
                 return candidates
             }
-            var ranked = Roulette.rank(allCandidates.filter { !owns($0) }, excluding: considered)
+            var ranked = Roulette.rank(allCandidates.filter(canSuggest), excluding: considered)
             for era in Roulette.Era.allCases {
                 preview += ranked.filter { Roulette.era(for: $0, now: now) == era }.prefix(4)
             }

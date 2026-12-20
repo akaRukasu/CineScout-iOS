@@ -2,7 +2,8 @@ import SwiftUI
 
 struct RouletteChoices: View {
     @Binding var formats: Set<RouletteFormat>
-    @Binding var genres: Set<RouletteGenre>
+    @Binding var genres: Set<CatalogGenre>
+    @Binding var rule: GenreRule
     @Binding var count: Int
     @State private var editing: Filter?
 
@@ -19,8 +20,8 @@ struct RouletteChoices: View {
     }
 
     private var genreText: String {
-        genres.isEmpty ? "Tous les genres" : RouletteGenre.allCases.filter(genres.contains)
-            .map(\.label).joined(separator: ", ")
+        genres.isEmpty ? "Tous les genres" : CatalogGenre.allCases.filter(genres.contains)
+            .map(\.label).joined(separator: rule == .any ? " ou " : " et ")
     }
 
     var body: some View {
@@ -55,11 +56,16 @@ struct RouletteChoices: View {
                             }
                         }
                     case .genres:
+                        Picker("Correspondance", selection: $rule) {
+                            ForEach(GenreRule.allCases) { mode in Text(mode.label).tag(mode) }
+                        }.pickerStyle(.segmented)
                         option("Tous les genres", selected: genres.isEmpty) { genres.removeAll() }
-                        ForEach(RouletteGenre.allCases) { genre in
+                        ForEach(CatalogGenre.allCases.filter { $0 != .animation }) { genre in
+                            let supported = formats.contains { format in format.kinds.contains { genre.code(for: $0) != nil } }
                             option(genre.label, selected: genres.contains(genre)) {
                                 if !genres.insert(genre).inserted { genres.remove(genre) }
                             }
+                            .disabled(!supported && !genres.contains(genre))
                         }
                     }
                 }

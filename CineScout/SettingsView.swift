@@ -3,11 +3,28 @@ import SwiftUI
 struct SettingsView: View {
     @EnvironmentObject private var model: LibraryModel
     @EnvironmentObject private var torrents: TorrentChecks
+    @Environment(\.dismiss) private var closeSettings
     let openDiscover: () -> Void
 
     var body: some View {
         NavigationStack {
             List {
+                Section("Découvertes") {
+                    Toggle("Selon mes goûts", isOn: $model.personalized)
+                        .onChange(of: model.personalized) { _, _ in Task { await model.loadPicks() } }
+                    NavigationLink {
+                        List {
+                            if model.hidden.isEmpty { Text("Aucun titre masqué.") }
+                            ForEach(model.hidden, id: \.key) { item in
+                                HStack {
+                                    CatalogTitleRow(item: item)
+                                    Spacer()
+                                    Button("Réafficher") { model.setHidden(item, false) }.buttonStyle(.borderless)
+                                }
+                            }
+                        }.navigationTitle("Titres masqués")
+                    } label: { LabeledContent("Titres masqués", value: String(model.hidden.count)) }
+                }
                 Section("Catalogue et bibliothèque") {
                     NavigationLink { JellyfinSettingsView() } label: {
                         HStack(spacing: 14) {
@@ -33,6 +50,7 @@ struct SettingsView: View {
                 }
             }
             .navigationTitle("Réglages")
+            .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Fermer") { closeSettings() } } }
         }
     }
 
@@ -125,7 +143,7 @@ private struct TMDbSettingsView: View {
                     model.saveSettings()
                     dismiss()
                     openDiscover()
-                    Task { await model.discover() }
+                    Task { await model.loadPicks() }
                 } label: {
                     Label("Enregistrer et découvrir", systemImage: "sparkles")
                 }

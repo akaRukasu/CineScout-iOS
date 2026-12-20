@@ -3,6 +3,7 @@ import SwiftUI
 struct CatalogSearchView: View {
     @EnvironmentObject private var model: LibraryModel
     let openSettings: () -> Void
+    @Environment(\.dismiss) private var dismiss
     @State private var query = ""
     @State private var scope = CatalogSearchScope.all
     @State private var retry = 0
@@ -47,6 +48,7 @@ struct CatalogSearchView: View {
             }
             .listStyle(.insetGrouped)
             .navigationTitle("Rechercher")
+            .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Fermer") { dismiss() } } }
             .searchable(text: $query, prompt: "Titre français ou original")
             .task(id: input) { await startSearch(input) }
         }

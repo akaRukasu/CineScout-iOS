@@ -37,22 +37,26 @@ final class LibraryModel: ObservableObject {
     @Published var username = UserDefaults.standard.string(forKey: "username") ?? ""
     @Published var connected = false
     @Published var library: [Media] = []
-    @Published var discoveries: [TMItem] = []
     @Published var message = ""
     @Published private(set) var discoveryMessage = ""
     @Published var busy = false
-    @Published var mediaType = "movie"
-    @Published var genre = ""
-    @Published var minYear = ""
-    @Published var minRating = 0.0
-    @Published var maxYear = ""
-    @Published var originalLanguage = ""
-    @Published var sort = "popularity.desc"
-    @Published var personalized = true
+    @Published var homeLoading = false
+    @Published var shelves: [DiscoveryShelf] = []
+    @Published private(set) var currentPreferences: DiscoveryEngine.Preferences = [:]
+    @Published private(set) var activeSeed: TMItem?
+    @Published private(set) var inspiration: TMItem?
+    @Published var personalized = UserDefaults.standard.object(forKey: "personalizePicks") as? Bool ?? true {
+        didSet {
+            UserDefaults.standard.set(personalized, forKey: "personalizePicks")
+            rebuildShelves()
+        }
+    }
+    @Published private(set) var hidden = (try? JSONDecoder().decode([TMItem].self, from: UserDefaults.standard.data(forKey: "hiddenTitles") ?? Data())) ?? []
+    private var sources: [DiscoverySource: [TMItem]] = [:]
+    private var recentPicks = Set(UserDefaults.standard.stringArray(forKey: "recentPicks") ?? [])
+    private var homeRequest = UUID()
+    private var homePage = 1
     @Published private(set) var wishlist = (try? JSONDecoder().decode([TMItem].self, from: UserDefaults.standard.data(forKey: "wishlist") ?? Data())) ?? []
-    @Published private(set) var hasMore = false
-    private var nextDiscovery: URLComponents?
-    private var discoveryToken = ""
     @Published private(set) var syncing = false
     @Published private(set) var synchronizedLibraries: [JellyfinInventory.Library] = []
     @Published private(set) var lastVerifiedSync: Date?
@@ -91,11 +95,10 @@ final class LibraryModel: ObservableObject {
     private var jellyfinAuthorization: String {
         "MediaBrowser Client=\"CineScout\", Device=\"iPhone\", DeviceId=\"\(deviceID)\", Version=\"1.0\""
     }
-    var hasTasteProfile: Bool { !preferredGenres(for: mediaType).isEmpty }
 
     func owns(_ item: TMItem) -> Bool { ownership.contains(item) }
 
-    func canSuggest(_ item: TMItem) -> Bool { !owns(item) }
+    func canSuggest(_ item: TMItem) -> Bool { !owns(item) && !hidden.contains { $0.key == item.key } }
 
     func requiresExternalIDCheck(_ item: TMItem) -> Bool {
         ownership.hasExternalIDs(kind: item.kind)
@@ -120,7 +123,10 @@ final class LibraryModel: ObservableObject {
             "drama": 18, "drame": 18, "crime": 80, "documentary": 99, "documentaire": 99,
             "mystery": 9648, "mystere": 9648, "western": 37,
             "science fiction": kind == "tv" ? 10765 : 878, "fantasy": kind == "tv" ? 10765 : 14,
-            "horreur": 27, "horror": 27, "thriller": 53, "romance": 10749
+            "horreur": 27, "horror": 27, "thriller": 53, "romance": 10749,
+            "histoire": 36, "history": 36, "musique": 10402, "music": 10402, "policier": 80,
+            "guerre": kind == "tv" ? 10768 : 10752, "war": kind == "tv" ? 10768 : 10752,
+            "fantastique": kind == "tv" ? 10765 : 14, "telefilm": 10770, "jeunesse": 10762
         ]
         var counts: [Int: Int] = [:]
         for item in library where item.mediaType == (kind == "tv" ? "Series" : "Movie") {
@@ -219,6 +225,7 @@ final class LibraryModel: ObservableObject {
                 }
                 inventoryRevision = UUID()
                 lastVerifiedSync = .now
+                if !sources.isEmpty { rebuildShelves() }
                 connected = true
                 message = ""
             } catch {
@@ -235,56 +242,88 @@ final class LibraryModel: ObservableObject {
         await task.value
     }
 
-    func discover(more: Bool = false) async {
-        guard !busy else { return }
-        let key = more ? discoveryToken : tmdbKey.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !key.isEmpty else { discoveryMessage = "Ajoute ton jeton TMDb dans Réglages."; return }
-        discoveryMessage = ""
-        var parts: URLComponents
-        if more {
-            guard let nextDiscovery else { return }
-            parts = nextDiscovery
-        } else {
-            guard let endpoint = URLComponents(string: "https://api.themoviedb.org/3/discover/\(mediaType)") else { return }
-            parts = endpoint
-            let from = Int(minYear)
-            let until = Int(maxYear)
-            if (!minYear.isEmpty && !(from.map { (1874...2100).contains($0) } ?? false)) ||
-                (!maxYear.isEmpty && !(until.map { (1874...2100).contains($0) } ?? false)) ||
-                (from ?? 1874) > (until ?? 2100) {
-                discoveryMessage = "Vérifie les années de début et de fin."
-                return
-            }
-            let date = mediaType == "movie" ? "primary_release_date" : "first_air_date"
-            let selection = genre.isEmpty && personalized ? preferredGenres(for: mediaType).map(String.init).joined(separator: "|") : genre
-            var query: [URLQueryItem] = [
-                .init(name: "language", value: "fr-FR"),
-                .init(name: "sort_by", value: sort),
-                .init(name: "vote_average.gte", value: String(minRating)),
-                .init(name: "vote_count.gte", value: minRating > 0 ? "20" : "0"),
-                .init(name: "include_adult", value: "false")
-            ]
-            if let from { query.append(.init(name: "\(date).gte", value: "\(from)-01-01")) }
-            if let until { query.append(.init(name: "\(date).lte", value: "\(until)-12-31")) }
-            if !selection.isEmpty { query.append(.init(name: "with_genres", value: selection)) }
-            if !originalLanguage.isEmpty { query.append(.init(name: "with_original_language", value: originalLanguage)) }
-            parts.queryItems = query + [.init(name: "page", value: "1")]
+    var discoveries: [TMItem] {
+        shelves.flatMap(\.items).filter(canSuggest)
+    }
+
+    var preferences: DiscoveryEngine.Preferences {
+        guard personalized else { return [:] }
+        return ["movie": preferredGenres(for: "movie"), "tv": preferredGenres(for: "tv")]
+    }
+
+    func rebuildShelves() {
+        let eligible = sources.mapValues { $0.filter(canSuggest) }
+        let profile = preferences
+        currentPreferences = profile
+        shelves = DiscoveryEngine.shelves(eligible, preferences: profile, recent: recentPicks,
+                                          excluding: Set(wishlist.map(\.key)))
+    }
+
+    func setHidden(_ item: TMItem, _ value: Bool) {
+        hidden.removeAll { $0.key == item.key }
+        if value { hidden.insert(item, at: 0) }
+        if let data = try? JSONEncoder().encode(hidden) { UserDefaults.standard.set(data, forKey: "hiddenTitles") }
+        rebuildShelves()
+    }
+
+    func loadPicks(refresh: Bool = false) async {
+        let key = tmdbKey
+        guard !key.isEmpty else { return }
+        let id = UUID()
+        homeRequest = id
+        homeLoading = true
+        defer { if homeRequest == id { homeLoading = false } }
+        let nextPage = refresh ? homePage % 5 + 1 : 1
+        let now = Date.now
+        let seed = inspiration ?? (personalized ? wishlist.first : nil)
+        let requests = DiscoverySource.allCases.compactMap { source -> (DiscoverySource, URLComponents)? in
+            let page = source == .related ? 1 : nextPage
+            guard let url = source.endpoint(page: page, seed: seed, now: now) else { return nil }
+            return (source, url)
         }
-        busy = true
-        defer { busy = false }
-        do {
-            let page: TMPage = try await fetchTMDb(parts, key: key)
-            if !more { discoveries = [] }
-            var seen = Set(discoveries.map(\.key))
-            discoveries.append(contentsOf: page.results.filter { seen.insert($0.key).inserted })
-            let number = Int(parts.queryItems?.first(where: { $0.name == "page" })?.value ?? "") ?? 1
-            hasMore = number < min(page.total_pages, 500)
-            parts.queryItems?.removeAll { $0.name == "page" }
-            parts.queryItems?.append(.init(name: "page", value: String(number + 1)))
-            nextDiscovery = hasMore ? parts : nil
-            discoveryToken = key
-            discoveryMessage = ""
-        } catch { discoveryMessage = error.localizedDescription }
+        var fresh: [DiscoverySource: [TMItem]] = [:]
+        var errorText: String?
+        await withTaskGroup(of: (DiscoverySource, [TMItem]?, String?).self) { group in
+            for (source, url) in requests {
+                group.addTask {
+                    do {
+                        var response: TMPage = try await self.catalog(url)
+                        if response.results.isEmpty, nextPage > 1, source != .related,
+                           let first = source.endpoint(page: 1, seed: seed, now: now) {
+                            response = try await self.catalog(first)
+                        }
+                        return (source, response.results, nil)
+                    } catch { return (source, nil, error.localizedDescription) }
+                }
+            }
+            for await (source, items, error) in group {
+                if let items { fresh[source] = items }
+                if let error { errorText = error }
+            }
+        }
+        guard !Task.isCancelled, homeRequest == id, key == tmdbKey else { return }
+        if fresh.isEmpty {
+            discoveryMessage = errorText ?? "Aucune sélection disponible."
+            return
+        }
+        if refresh {
+            let recent = shelves.flatMap { $0.items.prefix(4).map(\.key) }
+            let previous = UserDefaults.standard.stringArray(forKey: "recentPicks") ?? []
+            var seen = Set<String>()
+            let updated = Array((recent + previous).filter { seen.insert($0).inserted }.prefix(100))
+            recentPicks = Set(updated)
+            UserDefaults.standard.set(updated, forKey: "recentPicks")
+        }
+        homePage = nextPage
+        activeSeed = seed
+        sources = fresh
+        discoveryMessage = errorText == nil ? "" : "Certaines sélections sont indisponibles pour le moment."
+        rebuildShelves()
+    }
+
+    func suggestSimilar(to item: TMItem?) async {
+        inspiration = item
+        await loadPicks()
     }
 
     func metadata(for item: TMItem) async throws -> TitleMetadata {
@@ -332,6 +371,7 @@ final class LibraryModel: ObservableObject {
         } else {
             wishlist.insert(item, at: 0)
         }
+        if !sources.isEmpty { rebuildShelves() }
         if let data = try? JSONEncoder().encode(wishlist) { UserDefaults.standard.set(data, forKey: "wishlist") }
     }
 
@@ -342,42 +382,45 @@ final class LibraryModel: ObservableObject {
         connected = false
         library = []
         clearOwnership()
+        rebuildShelves()
     }
 }
 
 struct RootView: View {
-    enum Tab: Hashable { case discover, library, wishlist, settings, search }
+    enum Tab: Hashable { case discover, explore, roulette, wishlist, library }
+    private enum Panel: String, Identifiable {
+        case settings, search
+        var id: String { rawValue }
+    }
     @EnvironmentObject var model: LibraryModel
     @State private var tab = Tab.discover
+    @State private var panel: Panel?
     @Environment(\.colorScheme) private var colorScheme
 
     var body: some View {
-        Group {
-            if #available(iOS 26.0, *) {
-                tabs.tabBarMinimizeBehavior(.onScrollDown)
-            } else {
-                tabs
-            }
-        }
-        .toolbarColorScheme(colorScheme, for: .tabBar)
-        .task {
-            await model.refresh()
-            if !model.tmdbKey.isEmpty && model.discoveries.isEmpty { await model.discover() }
-        }
-    }
-
-    private var tabs: some View {
         TabView(selection: $tab) {
-            DiscoverView { tab = .settings }
-                .tabItem { Label("Découvrir", systemImage: "sparkles") }.tag(Tab.discover)
-            LibraryView { tab = .settings }
-                .tabItem { Label("Jellyfin", systemImage: "rectangle.stack") }.tag(Tab.library)
+            DiscoverView(openSettings: { panel = .settings }, openSearch: { panel = .search },
+                         openExplore: { tab = .explore })
+                .tabItem { Label("Sélection", systemImage: "sparkles") }.tag(Tab.discover)
+            ExplorerView(openSettings: { panel = .settings }, openSearch: { panel = .search })
+                .tabItem { Label("Explorer", systemImage: "square.grid.2x2") }.tag(Tab.explore)
+            NavigationStack { RouletteView(openSettings: { panel = .settings }) }
+                .tabItem { Label("Roulette", systemImage: "circle.hexagongrid.fill") }.tag(Tab.roulette)
             WishlistView { tab = .discover }
                 .tabItem { Label("Envies", systemImage: "bookmark") }.tag(Tab.wishlist)
-            SettingsView { tab = .discover }
-                .tabItem { Label("Réglages", systemImage: "gearshape") }.tag(Tab.settings)
-            CatalogSearchView { tab = .settings }
-                .tabItem { Label("Rechercher", systemImage: "magnifyingglass") }.tag(Tab.search)
+            LibraryView { panel = .settings }
+                .tabItem { Label("Jellyfin", systemImage: "rectangle.stack") }.tag(Tab.library)
+        }
+        .toolbarColorScheme(colorScheme, for: .tabBar)
+        .sheet(item: $panel) { item in
+            switch item {
+            case .settings: SettingsView { panel = nil; tab = .discover }
+            case .search: CatalogSearchView { panel = .settings }
+            }
+        }
+        .task {
+            await model.refresh()
+            if !model.tmdbKey.isEmpty && model.shelves.isEmpty { await model.loadPicks() }
         }
     }
 }

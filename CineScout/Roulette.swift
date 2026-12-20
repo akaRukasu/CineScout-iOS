@@ -35,50 +35,6 @@ enum RouletteFormat: String, CaseIterable, Identifiable, Hashable {
     }
 }
 
-enum RouletteGenre: String, CaseIterable, Identifiable, Hashable {
-    case action, adventure, comedy, crime, documentary, drama, family, fantasy, horror, mystery, romance, scienceFiction, thriller, western
-
-    var id: Self { self }
-
-    var label: String {
-        switch self {
-        case .action: "Action"
-        case .adventure: "Aventure"
-        case .comedy: "Comédie"
-        case .crime: "Policier"
-        case .documentary: "Documentaire"
-        case .drama: "Drame"
-        case .family: "Famille"
-        case .fantasy: "Fantastique"
-        case .horror: "Horreur"
-        case .mystery: "Mystère"
-        case .romance: "Romance"
-        case .scienceFiction: "Science-fiction"
-        case .thriller: "Thriller"
-        case .western: "Western"
-        }
-    }
-
-    func code(for kind: StreamingMedia) -> Int? {
-        switch self {
-        case .action: kind == .movie ? 28 : 10759
-        case .adventure: kind == .movie ? 12 : 10759
-        case .comedy: 35
-        case .crime: 80
-        case .documentary: 99
-        case .drama: 18
-        case .family: 10751
-        case .fantasy: kind == .movie ? 14 : 10765
-        case .horror: kind == .movie ? 27 : nil
-        case .mystery: 9648
-        case .romance: kind == .movie ? 10749 : nil
-        case .scienceFiction: kind == .movie ? 878 : 10765
-        case .thriller: kind == .movie ? 53 : nil
-        case .western: 37
-        }
-    }
-}
-
 enum Roulette {
     static let minimumScore = 6.8
     static let movieVotes = 50
@@ -158,7 +114,8 @@ enum Roulette {
     struct Query: Hashable {
         let kind: StreamingMedia
         let format: RouletteFormat
-        let genre: Int?
+        let genres: Set<Int>
+        var rule = GenreRule.any
         let years: ClosedRange<Int>
 
         func endpoint(page: Int, now: Date = .now) -> URLComponents {
@@ -175,9 +132,10 @@ enum Roulette {
             ]
             if format == .film || format == .series {
                 items.append(.init(name: "without_genres", value: "16"))
-                if let genre { items.append(.init(name: "with_genres", value: String(genre))) }
+                if !genres.isEmpty { items.append(.init(name: "with_genres", value: rule.encode(genres))) }
             } else {
-                let required = [16] + [genre].compactMap { $0 }
+                // TMDb cannot express 16 AND (a OR b). Apply the disjunction locally.
+                let required = [16] + (rule == .all || genres.count == 1 ? genres.sorted() : [])
                 items.append(.init(name: "with_genres", value: required.map(String.init).joined(separator: ",")))
                 if format == .anime { items.append(.init(name: "with_original_language", value: "ja")) }
             }
@@ -189,29 +147,32 @@ enum Roulette {
                   (item.vote_average ?? 0) >= Roulette.minimumScore,
                   (item.vote_count ?? 0) >= (kind == .movie ? Roulette.movieVotes : Roulette.seriesVotes),
                   let year = item.year, years.contains(year) else { return false }
-            return genre.map { item.genre_ids?.contains($0) == true } ?? true
+            return rule.accepts(genres, of: item)
         }
     }
 
-    static func queries(formats: Set<RouletteFormat>, genres: Set<RouletteGenre>, now: Date = .now) -> [Query] {
-        let eras = Era.allCases.map { $0.years(now: now) }
+    static func queries(formats: Set<RouletteFormat>, genres: Set<CatalogGenre>,
+                        rule: GenreRule = .any, now: Date = .now) -> [Query] {
         var queries = Set<Query>()
         for format in formats {
             for kind in format.kinds {
-                let eligible = Set(genres.compactMap { $0.code(for: kind) }).shuffled()
-                guard genres.isEmpty || !eligible.isEmpty else { continue }
-                for (index, years) in eras.enumerated() {
-                    let genre = eligible.isEmpty ? nil : eligible[index % eligible.count]
-                    queries.insert(Query(kind: kind, format: format, genre: genre, years: years))
+                let codes = genres.compactMap { $0.code(for: kind) }
+                guard genres.isEmpty || !codes.isEmpty else { continue }
+                if rule == .all && codes.count != genres.count { continue }
+                for era in Era.allCases {
+                    queries.insert(Query(kind: kind, format: format, genres: Set(codes), rule: rule, years: era.years(now: now)))
                 }
             }
         }
         return queries.shuffled()
     }
 
-    static func canDraw(formats: Set<RouletteFormat>, genres: Set<RouletteGenre>) -> Bool {
+    static func canDraw(formats: Set<RouletteFormat>, genres: Set<CatalogGenre>, rule: GenreRule = .any) -> Bool {
         formats.contains { format in
-            genres.isEmpty || format.kinds.contains { kind in genres.contains { $0.code(for: kind) != nil } }
+            format.kinds.contains { kind in
+                genres.isEmpty || (rule == .any ? genres.contains { $0.code(for: kind) != nil }
+                                    : genres.allSatisfy { $0.code(for: kind) != nil })
+            }
         }
     }
 

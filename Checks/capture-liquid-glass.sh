@@ -52,7 +52,7 @@ xcrun simctl launch "$device" com.akarukasu.cinescout
 sleep 8
 capture Decouvrir-sombre.png
 
-for screen in detail catalog-search classics roulette; do
+for screen in filters detail catalog-search classics roulette; do
   xcrun simctl terminate "$device" com.akarukasu.cinescout
   xcrun simctl launch "$device" com.akarukasu.cinescout "--$screen"
   sleep 8

@@ -11,7 +11,7 @@ struct LiquidGlassPreview: App {
       {"id":157336,"title":"Interstellar","genre_ids":[878,12,18],"release_date":"2014-11-05","vote_average":8.5,
        "backdrop_path":"/xJHokMbljvjADYdit5fK5VQsXEG.jpg","poster_path":"/gEU2QniE6E77NI6lCU6MxlNBvIx.jpg",
        "overview":"Une équipe d’explorateurs franchit un trou de ver pour chercher un nouveau foyer à l’humanité."},
-      {"id":693134,"title":"Dune : Deuxième partie","release_date":"2024-02-28","vote_average":8.2,
+      {"id":693134,"title":"Dune : Deuxième partie","genre_ids":[878,12],"vote_count":6420,"release_date":"2024-02-28","vote_average":8.2,
        "poster_path":"/1pdfLvkbY9ohJlCjQH2CZjjYVvJ.jpg"},
       {"id":27205,"title":"Inception","release_date":"2010-07-21","vote_average":8.4,
        "poster_path":"/9gk7adHYeDvHkCSEqAvQNLV5Uge.jpg"},
@@ -34,7 +34,11 @@ struct LiquidGlassPreview: App {
 
     init() {
         let fixture = LibraryModel()
-        fixture.discoveries = Self.titles
+        fixture.shelves = [
+            DiscoveryShelf(id: .selection, items: [Self.titles[1], Self.titles[2], Self.titles[0]]),
+            DiscoveryShelf(id: .streaming, items: Array(Self.titles.dropFirst(3).prefix(4))),
+            DiscoveryShelf(id: .older, items: Array(Self.titles.suffix(3)))
+        ]
         fixture.tmdbKey = showsDetail || ProcessInfo.processInfo.arguments.contains("--classics")
             ? "" : "simulator-fixture"
         _model = StateObject(wrappedValue: fixture)
@@ -45,6 +49,8 @@ struct LiquidGlassPreview: App {
             Group {
                 if ProcessInfo.processInfo.arguments.contains("--roulette-motion") {
                     RouletteMotionPreview(titles: Self.titles)
+                } else if ProcessInfo.processInfo.arguments.contains("--filters") {
+                    FilterPanel(initial: BrowseFilters(included: [28, 12, 878], excluded: [27], rule: .all)) { _ in }
                 } else if ProcessInfo.processInfo.arguments.contains("--roulette") {
                     NavigationStack { RouletteView(openSettings: {}) }
                 } else if ProcessInfo.processInfo.arguments.contains("--catalog-search") {
@@ -78,7 +84,7 @@ private struct RouletteMotionPreview: View {
                         RouletteResults(titles: selection)
                     }
                     RouletteChoices(formats: .constant(Set(RouletteFormat.allCases)),
-                                    genres: .constant([]), count: .constant(3))
+                                    genres: .constant([]), rule: .constant(.any), count: .constant(3))
                         .disabled(phase != .idle && phase != .revealed)
                 }
                 .padding(16)

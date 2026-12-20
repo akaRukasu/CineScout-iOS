@@ -52,6 +52,34 @@ struct DiscoveryChecks {
         precondition(TMDbCatalog.offers(for: result.items[1]).path == "/3/tv/20/watch/providers")
         precondition(Set(EditorialPick.selection.map(\.id)).count == EditorialPick.selection.count)
         precondition(EditorialPick.selection.allSatisfy { $0.item.year == $0.year && $0.article.scheme == "https" })
+        precondition(CatalogGenre.choices(.movie).count == 19 && CatalogGenre.choices(.tv).count == 16)
+        var filters = BrowseFilters(included: [28, 878], excluded: [27], rule: .all, minYear: "1990", maxYear: "2025",
+                                    maxRuntime: 105, streaming: true, providers: [337, 8])
+        let params = query(filters.endpoint(page: 2))
+        precondition(params["with_genres"] == "28,878" && params["without_genres"] == "27")
+        precondition(params["watch_region"] == "FR" && params["with_watch_providers"] == "8|337")
+        precondition(params["with_runtime.lte"] == "105" && params["primary_release_date.gte"] == "1990-01-01")
+        let sample = try JSONDecoder().decode([TMItem].self, from: Data("""
+        [{"id":1,"title":"Mix","release_date":"2001-02-01","genre_ids":[28,878],"vote_count":300,"vote_average":7.6},
+         {"id":2,"title":"A","release_date":"2002-01-01","genre_ids":[28],"vote_count":1,"vote_average":10},
+         {"id":3,"title":"B","release_date":"2012-01-01","genre_ids":[28,878,27],"vote_count":700,"vote_average":8.4},
+         {"id":4,"title":"C","release_date":"2020-01-01","genre_ids":[18],"vote_count":400,"vote_average":7.7}]
+        """.utf8))
+        precondition(sample.filter(filters.matches).map(\.id) == [1])
+        filters.rule = .any
+        precondition(sample.filter(filters.matches).map(\.id) == [1, 2])
+        precondition(query(filters.endpoint(page: 1))["with_genres"] == "28|878")
+        filters.toggle(28, excluding: true)
+        precondition(!filters.included.contains(28) && filters.excluded.contains(28))
+        filters.minYear = "2026"
+        precondition(!filters.validYears)
+        let rows = DiscoveryEngine.shelves([.movies: sample, .streamingMovies: sample], preferences: ["movie": [878]],
+                                           recent: [], excluding: ["movie:3"])
+        let ids = rows.flatMap { $0.items.map(\.id) }
+        precondition(ids.first == 1 && ids.count == 3 && Set(ids) == [1, 2, 4])
+        let reroll = DiscoveryEngine.ranked(sample, limit: 1, preferences: ["movie": [878]], recent: ["movie:1"],
+                                            excluding: ["movie:3"])
+        precondition(reroll.first?.id == 4)
         print("Catalog search, anime filtering, French theatrical releases, legal streaming and editorial picks passed.")
     }
 

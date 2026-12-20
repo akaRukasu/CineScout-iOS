@@ -62,9 +62,9 @@ struct InventoryRouletteChecks {
         ]
         """)
         let formats: Set<RouletteFormat> = [.film, .series, .anime, .animatedFilm]
-        let classics = Roulette.Query(kind: .movie, format: .film, genre: 28, years: 1900...1999)
+        let classics = Roulette.Query(kind: .movie, format: .film, genres: [28], years: 1900...1999)
         precondition(titles.filter(classics.matches).map(\.id) == [1, 2])
-        let anime = Roulette.Query(kind: .movie, format: .anime, genre: 14, years: 2015...2099)
+        let anime = Roulette.Query(kind: .movie, format: .anime, genres: [14], years: 2015...2099)
         precondition(titles.filter(anime.matches).map(\.id) == [4])
         let endpoint = anime.endpoint(page: 3)
         let args = Dictionary(uniqueKeysWithValues: endpoint.queryItems!.map { ($0.name, $0.value ?? "") })
@@ -73,7 +73,15 @@ struct InventoryRouletteChecks {
         precondition(args["primary_release_date.gte"] == "2015-01-01" && args["page"] == "3")
         let queries = Roulette.queries(formats: formats, genres: [.action, .fantasy])
         precondition(Set(queries.map(\.years)).count == 4 && Set(queries.map(\.format)) == formats)
-        precondition(queries.allSatisfy { $0.genre != nil })
+        precondition(queries.allSatisfy { $0.genres.count == 2 })
+        let mixed = Roulette.queries(formats: [.film], genres: [.action, .crime], rule: .all)
+        precondition(mixed.count == 4 && mixed.allSatisfy { $0.genres == [28, 80] })
+        precondition(!mixed.contains { $0.matches(titles[0]) })
+        precondition(!Roulette.canDraw(formats: [.series], genres: [.western, .horror], rule: .all))
+        precondition(Roulette.canDraw(formats: [.series], genres: [.western, .horror], rule: .any))
+        let animated = Roulette.Query(kind: .movie, format: .anime, genres: [14, 12], years: 2000...2099)
+        precondition(animated.matches(titles[3]))
+        precondition(animated.endpoint(page: 1).queryItems?.first { $0.name == "with_genres" }?.value == "16")
         precondition(!Roulette.canDraw(formats: [.series], genres: [.thriller]))
 
         let candidates = Array(titles.prefix(4))

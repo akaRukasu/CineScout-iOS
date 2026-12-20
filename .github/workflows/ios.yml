@@ -34,11 +34,11 @@ jobs:
           "$RUNNER_TEMP/cinescout-catalog-checks"
       - name: Check catalog search and recommendations
         run: |
-          swiftc CineScout/MediaIdentity.swift CineScout/ReleaseDate.swift CineScout/TMDbCatalog.swift CineScout/EditorialPicks.swift Checks/DiscoveryChecks.swift -o "$RUNNER_TEMP/cinescout-discovery-checks"
+          swiftc CineScout/MediaIdentity.swift CineScout/ReleaseDate.swift CineScout/TMDbCatalog.swift CineScout/DiscoveryFilters.swift CineScout/DiscoveryEngine.swift CineScout/EditorialPicks.swift Checks/DiscoveryChecks.swift -o "$RUNNER_TEMP/cinescout-discovery-checks"
           "$RUNNER_TEMP/cinescout-discovery-checks"
       - name: Check full Jellyfin inventory and roulette
         run: |
-          swiftc CineScout/MediaIdentity.swift CineScout/ReleaseDate.swift CineScout/TMDbCatalog.swift CineScout/JellyfinInventory.swift CineScout/Roulette.swift Checks/InventoryRouletteChecks.swift -o "$RUNNER_TEMP/cinescout-roulette-checks"
+          swiftc CineScout/MediaIdentity.swift CineScout/ReleaseDate.swift CineScout/TMDbCatalog.swift CineScout/DiscoveryFilters.swift CineScout/DiscoveryEngine.swift CineScout/JellyfinInventory.swift CineScout/Roulette.swift Checks/InventoryRouletteChecks.swift -o "$RUNNER_TEMP/cinescout-roulette-checks"
           "$RUNNER_TEMP/cinescout-roulette-checks"
       - name: Install XcodeGen
         run: brew install xcodegen
