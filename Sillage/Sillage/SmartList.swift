@@ -165,7 +165,11 @@ struct StudioIndex {
     var matched = [String:Set<String>]()
     var blockedNames = Set<String>()
 
-    init(map: ListeningMap) { self.map = map }
+    private let baseline: [IndexedSong]
+    init(map: ListeningMap, songs: [MixTrack]? = nil) {
+        self.map = map
+        baseline = songs?.map(IndexedSong.init) ?? Self.core
+    }
 
     mutating func update(profile: PersonalTaste, picks: [Suggestion], hidden: Set<String>,
                          known: Set<String>, more: [MixTrack], local: [MixTrack], neighbors: [Record]) {
@@ -181,7 +185,7 @@ struct StudioIndex {
         ranked = Dictionary(picks.enumerated().map { ($0.element.album.key, 16 / (1 + Double($0.offset) / 10)) }, uniquingKeysWith: max)
         sourceGenres = [:]; matched = [:]; blockedNames = []
         var checked = Set<String>()
-        for item in Self.core + extra {
+        for item in baseline + extra {
             sourceGenres[item.artist, default: []].insert(item.genre)
             if !ban.names.isEmpty {
                 for name in [item.track.artist, item.track.albumArtist] where checked.insert(name).inserted && ban.matches(name) {
@@ -208,7 +212,7 @@ struct StudioIndex {
         let genreKeys = Set(rule.genres.map(\.genreKey))
         let salt = UInt64(truncatingIfNeeded: rule.variation &+ rule.period.bucket(date))
         var groups = [String:[(Double, IndexedSong)]]()
-        let input = Self.core + extra
+        let input = baseline + extra
         for item in input where available(item) {
             let t = item.track
             let a = item.artist, key = item.album

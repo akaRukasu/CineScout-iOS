@@ -73,7 +73,7 @@ enum Checks {
         print("PASS • \(candidates.count) albums, \(guides.count) scenes, bans, artist credits, star feedback, journal, track list, filters")
         let bank = MixLibrary(url: URL(fileURLWithPath: "Sillage/Titres.json"), records: candidates)
         precondition(bank.tracks.count == 2419 && bank.albumTracks.count == 182)
-        var studio = StudioIndex(map: map)
+        var studio = StudioIndex(map: map, songs: bank.tracks)
         studio.update(profile: PersonalTaste(ban: ArtistBan(["Portishead"])), picks: before, hidden: [], known: [], more: [], local: [], neighbors: [])
         var rule = MixRule(artists: ["Massive Attack"], count: 25, cap: 2)
         let date = Date(timeIntervalSince1970: 1766000000)
