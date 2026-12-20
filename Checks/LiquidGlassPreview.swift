@@ -83,6 +83,10 @@ private struct RouletteMotionPreview: View {
                 }
                 .padding(16)
             }
+            .safeAreaInset(edge: .bottom, spacing: 0) {
+                RouletteActionBar(hasSession: true, hasCatalog: true, canDraw: true, hasFormats: true,
+                                  phase: phase, openSettings: {}, start: {})
+            }
             .background { CinemaBackground() }
             .navigationTitle("Roulette")
             .navigationBarTitleDisplayMode(.inline)

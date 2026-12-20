@@ -3,7 +3,6 @@ import SwiftUI
 struct RouletteView: View {
     @EnvironmentObject private var model: LibraryModel
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    @Environment(\.colorScheme) private var colorScheme
     let openSettings: () -> Void
     @AppStorage("rouletteHistory") private var historyData = Data()
     @State private var formats = Set(RouletteFormat.allCases)
@@ -43,7 +42,9 @@ struct RouletteView: View {
         ScrollViewReader { proxy in
             rouletteScroll
                 .safeAreaInset(edge: .bottom, spacing: 0) {
-                    drawControl {
+                    RouletteActionBar(hasSession: model.hasJellyfinSession, hasCatalog: !model.tmdbKey.isEmpty,
+                                      canDraw: canDraw, hasFormats: !formats.isEmpty, phase: phase,
+                                      openSettings: openSettings) {
                         withAnimation(reduceMotion ? nil : .smooth) { proxy.scrollTo("reel", anchor: .top) }
                         phase = .preparing
                         results = []
@@ -111,47 +112,6 @@ struct RouletteView: View {
         }
     }
 
-    private func drawControl(start: @escaping () -> Void) -> some View {
-        VStack(spacing: 6) {
-            if !model.hasJellyfinSession || model.tmdbKey.isEmpty {
-                Button(action: openSettings) {
-                    Label("Connecter mes services", systemImage: "link")
-                        .foregroundStyle(colorScheme == .dark ? Color.black : Color.white)
-                }
-                .controlSize(.large).glassButtonStyle(prominent: true)
-                Text(model.hasJellyfinSession ? "TMDb permet de rechercher les titres." :
-                        "Jellyfin permet d’exclure tes contenus déjà présents.")
-                    .font(.caption).foregroundStyle(.secondary).multilineTextAlignment(.center)
-            } else {
-                Button(action: start) {
-                    Label(drawID != nil ? "Tirage en cours…" : phase == .revealed ? "Relancer la roue" : "Faire tourner la roue",
-                          systemImage: "arrow.triangle.2.circlepath")
-                        .font(.headline)
-                        .foregroundStyle(colorScheme == .dark ? Color.black : Color.white)
-                        .frame(maxWidth: .infinity, minHeight: 27)
-                }
-                .buttonBorderShape(.capsule)
-                .controlSize(.large)
-                .glassButtonStyle(prominent: true)
-                .disabled(drawID != nil || !canDraw)
-                if !canDraw {
-                    Text(formats.isEmpty ? "Choisis au moins un format." :
-                         "Ces genres ne sont pas disponibles pour les formats choisis.")
-                        .font(.caption).foregroundStyle(.secondary)
-                }
-            }
-        }
-        .padding(.horizontal, 20)
-        .padding(.vertical, 12)
-        .frame(maxWidth: 760)
-        .frame(maxWidth: .infinity)
-        .background {
-            LinearGradient(colors: [.clear, Color(uiColor: .systemBackground).opacity(0.94)],
-                           startPoint: .top, endPoint: .center)
-                .ignoresSafeArea(edges: .bottom)
-        }
-    }
-
     private func draw(_ id: UUID) async {
         let quantity = count
         let wantedFormats = formats
@@ -208,6 +168,57 @@ struct RouletteView: View {
         } catch {
             if !Task.isCancelled { note = error.localizedDescription }
         }
+    }
+}
+
+struct RouletteActionBar: View {
+    @Environment(\.colorScheme) private var colorScheme
+    let hasSession: Bool
+    let hasCatalog: Bool
+    let canDraw: Bool
+    let hasFormats: Bool
+    let phase: RoulettePhase
+    let openSettings: () -> Void
+    let start: () -> Void
+
+    private var running: Bool { phase != .idle && phase != .revealed }
+
+    var body: some View {
+        VStack(spacing: 6) {
+            if !hasSession || !hasCatalog {
+                Button(action: openSettings) {
+                    Label("Connecter mes services", systemImage: "link")
+                        .foregroundStyle(colorScheme == .dark ? Color.black : Color.white)
+                }
+                .controlSize(.large).glassButtonStyle(prominent: true)
+                Text(hasSession ? "TMDb permet de rechercher les titres." :
+                        "Jellyfin permet d’exclure tes contenus déjà présents.")
+                    .font(.caption).foregroundStyle(.secondary).multilineTextAlignment(.center)
+            } else {
+                Button(action: start) {
+                    Label(running ? "Tirage en cours…" : phase == .revealed ? "Relancer la roue" : "Faire tourner la roue",
+                          systemImage: "arrow.triangle.2.circlepath")
+                        .font(.headline)
+                        .foregroundStyle(colorScheme == .dark ? Color.black : Color.white)
+                        .frame(maxWidth: .infinity, minHeight: 27)
+                }
+                .buttonBorderShape(.capsule)
+                .controlSize(.large)
+                .glassButtonStyle(prominent: true)
+                .disabled(running || !canDraw)
+                if !canDraw {
+                    Text(!hasFormats ? "Choisis au moins un format." :
+                         "Ces genres ne sont pas disponibles pour les formats choisis.")
+                        .font(.caption).foregroundStyle(.secondary)
+                }
+            }
+        }
+        .padding(.horizontal, 20)
+        .padding(.vertical, 12)
+        .frame(maxWidth: 760)
+        .frame(maxWidth: .infinity)
+        .background(Color(uiColor: .systemBackground), ignoresSafeAreaEdges: .bottom)
+        .overlay(alignment: .top) { Divider() }
     }
 }
 

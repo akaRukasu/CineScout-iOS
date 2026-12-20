@@ -74,11 +74,9 @@ for attempt in {1..15}; do
   if grep -q "Recording started" "$preview_root/recording.log"; then break; fi
   sleep 1
 done
-sleep 1
 touch "$app_container/Documents/roulette-start"
-sleep 1
-capture Roulette-animation.png
-sleep 4
+# Keep simctl's screenshot work off the animation's critical path.
+sleep 6
 capture Roulette-resultats.png
 kill -INT "$recorder"
 wait "$recorder"

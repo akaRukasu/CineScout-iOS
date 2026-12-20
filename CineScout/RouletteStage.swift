@@ -33,7 +33,7 @@ struct RouletteStage: View {
         VStack(spacing: 10) {
             GeometryReader { proxy in
                 let diameter = proxy.size.width
-                let disc = RouletteDisc(candidates: candidates, artwork: artwork)
+                let disc = RouletteDisc(candidates: candidates, artwork: artwork).drawingGroup()
                 let motion = spin
                 ZStack {
                     Circle().fill(CinemaPalette.violet.opacity(0.28))
