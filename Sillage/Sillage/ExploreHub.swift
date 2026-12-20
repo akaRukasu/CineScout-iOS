@@ -95,7 +95,7 @@ struct ExploreHub: View {
             if !query.key.isEmpty {
                 VStack(alignment:.leading,spacing:9) {
                     Button { pickArtist(query) } label: {
-                        Label("Créer autour de « " + query + " »",systemImage:"waveform.badge.plus")
+                        Label("Créer autour de « " + query + " »",systemImage:"waveform")
                     }.disabled(room.ban.matches(query))
                     Button { online(playlists:true) } label: { Label("Playlists du catalogue Apple Music",systemImage:"music.note.list") }.disabled(loading)
                 }.font(.subheadline.bold()).padding(.horizontal,20)
@@ -180,7 +180,8 @@ struct ExploreHub: View {
     }
     private func genreCard(_ genre:String,index:Int) -> some View {
         let colors = Paint.colors(index)
-        let cover = StudioIndex.core.first { $0.genre == genre.genreKey }?.track.cover
+        let genreKey = genre.genreKey
+        let cover = StudioIndex.core.first { $0.genre == genreKey && studio.index.available($0) }?.track.cover
         return ZStack(alignment:.topLeading) {
             LinearGradient(colors:[colors[0],colors[1].opacity(0.75)],startPoint:.leading,endPoint:.bottomTrailing)
             Jacket(url:cover,radius:7).frame(width:78,height:78).rotationEffect(.degrees(18))
@@ -203,6 +204,9 @@ struct ExploreHub: View {
             }
             if loading { ProgressView().padding(.horizontal) }
             let songs = query.isEmpty ? Array((studio.feature.first?.tracks ?? []).prefix(14)) : offlineSongs
+            if songs.isEmpty && !loading {
+                Text("Aucun résultat dans les titres chargés. Lance une recherche dans le catalogue Apple pour aller plus loin.").font(.footnote).foregroundStyle(.secondary).padding(.horizontal,20)
+            }
             ForEach(songs) { song in
                 HStack {
                     Button { studio.addTrack = song } label: { SongLine(track:song) }.buttonStyle(.plain)

@@ -26,6 +26,9 @@ struct SillagePreview: App {
                 let quiet = studio.draft(name:"Dimanche en douceur",rule:MixRule(moods:["Calme"],count:15,cap:1),color:3)
                 studio.save(quiet.copyAsManual())
             }
+            precondition(!studio.find("Radiohead").isEmpty)
+            let reloaded = PlaylistStudio(folder: URL.applicationSupportDirectory.appendingPathComponent("PreviewStudio"))
+            precondition(reloaded.lists.count >= 3 && reloaded.lists.contains { $0.smart && $0.name == "Nuits de Bristol" })
             if flags.contains("--explorer") || flags.contains("--melange") || flags.contains("--titres") { model.tab = 1 }
             if flags.contains("--playlists") || flags.contains("--intelligente") || flags.contains("--ecoute") { model.tab = 2 }
             if flags.contains("--intelligente") { studio.editing = studio.lists.first { $0.name == "Nuits de Bristol" } }

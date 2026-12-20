@@ -198,6 +198,18 @@ struct StudioIndex {
         }
     }
 
+    func find(_ text: String, maximum: Int = 50) -> [MixTrack] {
+        let terms = text.key.split(separator: " ").map(String.init)
+        guard maximum > 0 else { return [] }
+        var used = Set<String>(), found = [MixTrack]()
+        for song in baseline + extra {
+            guard terms.allSatisfy({ song.query.contains($0) }), used.insert(song.track.id).inserted else { continue }
+            found.append(song.track)
+            if found.count == maximum { break }
+        }
+        return found
+    }
+
     func available(_ song: IndexedSong) -> Bool {
         !ignored.contains(song.album) && !blockedNames.contains(song.track.artist) && !blockedNames.contains(song.track.albumArtist)
     }

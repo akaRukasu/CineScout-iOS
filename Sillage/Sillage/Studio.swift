@@ -84,12 +84,12 @@ final class PlaylistStudio: ObservableObject {
                 featured.append(StudioList(name: "Autour de " + artist, rule: rule, tracks: tracks, color: 2))
             }
         }
-        let fresh = MixRule(source: .fresh, count: 24, cap: 1, variation: cycle)
+        let fresh = MixRule(source: .fresh, sort: .random, count: 24, cap: 1, variation: cycle)
         let rotation = index.mix(fresh, at: now)
         if !rotation.isEmpty { featured.append(StudioList(name: "Belles inconnues", rule: fresh, tracks: rotation, color: 0)) }
         for i in guides.indices where featured.count < 6 {
-            let scene = guides[(i + cycle) % guides.count]
-            let rule = MixRule(scene: scene.id, count: 18, cap: 3, variation: cycle)
+            let scene = guides[(i + cycle + 2) % guides.count]
+            let rule = MixRule(scene: scene.id, sort: .random, count: 18, cap: 3, variation: cycle)
             let records = index.mix(rule, at: now)
             if !records.isEmpty {
                 featured.append(StudioList(name: scene.title, rule: rule, tracks: records, color: (i+1) % 6))
@@ -120,11 +120,7 @@ final class PlaylistStudio: ObservableObject {
     }
     func remove(_ id: UUID) -> Bool { persist(lists.filter { $0.id != id }) }
     func find(_ text: String, maximum: Int = 50) -> [MixTrack] {
-        let terms = text.key.split(separator: " ").map(String.init)
-        var used = Set<String>()
-        return Array((StudioIndex.core + index.extra).lazy.filter { song in
-            terms.allSatisfy { song.query.contains($0) } && used.insert(song.track.id).inserted
-        }.prefix(maximum).map(\.track))
+        index.find(text, maximum: maximum)
     }
     func remember(_ tracks: [MixTrack]) {
         let bundled = Set(StudioIndex.core.map(\.track.id))

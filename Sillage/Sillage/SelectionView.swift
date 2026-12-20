@@ -88,11 +88,11 @@ struct SelectionView: View {
                     for i in 0..<18 {
                         let top = size.height * (0.28 + 0.0105 * CGFloat(i))
                         var path = Path()
-                        path.move(to:CGPoint(x:0,y:top))
-                        path.addCurve(to: CGPoint(x:size.width,y:top + size.height * 0.22),
+                        path.move(to:CGPoint(x:4,y:top))
+                        path.addCurve(to: CGPoint(x:size.width - 4,y:top + size.height * 0.22),
                                       control1:CGPoint(x:size.width * 0.36,y:size.height * 1.18),
                                       control2:CGPoint(x:size.width * 0.68,y:-size.height * 0.2))
-                        context.stroke(path,with:.color(Color.honey.opacity(0.26)),lineWidth:1)
+                        context.stroke(path,with:.color(Color.honey.opacity(0.15)),lineWidth:0.6)
                     }
                 }
                 GeometryReader { proxy in
