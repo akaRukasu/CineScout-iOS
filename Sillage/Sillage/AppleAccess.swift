@@ -82,7 +82,7 @@ enum AppleAccess {
         if let response = try? await MusicPersonalRecommendationsRequest().response() {
             result.state = .account
             for recommendation in response.recommendations {
-                for album in recommendation.albums where !album.isSingle {
+                for album in recommendation.albums where album.isSingle != true {
                     var item = record(album)
                     item.personal = true
                     result.albums.append(item)
@@ -111,7 +111,7 @@ enum AppleAccess {
         for neighbor in neighbors.prefix(maxArtists) where neighbor.name.key != name.key {
             try Task.checkCancellation()
             guard let detailed = try? await neighbor.with([.albums]), let albums = detailed.albums else { continue }
-            for album in albums.filter({ !$0.isSingle }).prefix(3) {
+            for album in albums.filter({ $0.isSingle != true }).prefix(3) {
                 var choice = record(album)
                 choice.relatedTo = artist.name
                 items.append(choice)
