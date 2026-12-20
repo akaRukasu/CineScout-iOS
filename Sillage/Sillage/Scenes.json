@@ -1,0 +1,2274 @@
+[
+  {
+    "id": "bristol",
+    "title": "Après minuit",
+    "copy": "Trip-hop, dub et voix en clair-obscur",
+    "moods": [
+      "Nocturne",
+      "Calme"
+    ],
+    "links": [
+      "electron",
+      "soul",
+      "alt"
+    ],
+    "albums": [
+      {
+        "id": "724466069",
+        "artist": "Massive Attack",
+        "title": "Mezzanine",
+        "art": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/0a/98/55/0a98555b-8d9d-3b46-660a-b91261557d17/00724384559953.rgb.jpg/600x600bb.jpg",
+        "year": 1998,
+        "genre": "Électronique",
+        "url": "https://music.apple.com/fr/album/mezzanine/724466069",
+        "review": {
+          "link": "https://pitchfork.com/reviews/albums/22703-mezzanine/",
+          "kind": "archive",
+          "score": 9.3,
+          "readers": 11,
+          "readerScore": 9.3
+        }
+      },
+      {
+        "id": "1440653096",
+        "title": "Dummy",
+        "artist": "Portishead",
+        "genre": "Électronique",
+        "year": 1994,
+        "art": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/c1/71/93/c1719342-df7d-e9c5-c87c-53dae5afb289/00042282855329.rgb.jpg/600x600bb.jpg",
+        "url": "https://music.apple.com/fr/album/dummy/1440653096",
+        "note": "La voix de Beth Gibbons flotte au-dessus de rythmes trip-hop et de craquements de vinyle. Essaie « Roads » au casque.",
+        "review": {
+          "link": "https://pitchfork.com/reviews/albums/23079-dummy/",
+          "kind": "archive",
+          "score": 9.5,
+          "readers": 15,
+          "readerScore": 9.5
+        }
+      },
+      {
+        "id": "1440918276",
+        "artist": "Tricky",
+        "title": "Maxinquaye",
+        "art": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/da/46/8a/da468ae4-2956-89d5-de70-0fce8dcfd572/00731452408921.rgb.jpg/600x600bb.jpg",
+        "year": 1995,
+        "genre": "Électronique",
+        "url": "https://music.apple.com/fr/album/maxinquaye/1440918276"
+      },
+      {
+        "id": "79671448",
+        "artist": "Morcheeba",
+        "title": "Charango",
+        "art": "https://is1-ssl.mzstatic.com/image/thumb/Music/y2005/m08/d31/h03/mzi.dpcgtfkw.jpg/600x600bb.jpg",
+        "year": 2002,
+        "genre": "Pop",
+        "url": "https://music.apple.com/fr/album/charango/79671448"
+      },
+      {
+        "id": "193767415",
+        "artist": "Hooverphonic",
+        "title": "A New Stereophonic Sound Spectacular",
+        "art": "https://is1-ssl.mzstatic.com/image/thumb/Features/b4/bd/73/dj.toyjcymy.jpg/600x600bb.jpg",
+        "year": 1997,
+        "genre": "Pop",
+        "url": "https://music.apple.com/fr/album/a-new-stereophonic-sound-spectacular/193767415"
+      },
+      {
+        "id": "1443728186",
+        "artist": "Archive",
+        "title": "Londinium",
+        "art": "https://is1-ssl.mzstatic.com/image/thumb/Music118/v4/ec/90/fc/ec90fc90-73f6-834f-c50c-3205d0c52df6/00731452428523.rgb.jpg/600x600bb.jpg",
+        "year": 1996,
+        "genre": "Électronique",
+        "url": "https://music.apple.com/fr/album/londinium/1443728186"
+      },
+      {
+        "id": "1667639546",
+        "artist": "UNKLE",
+        "title": "Psyence Fiction",
+        "art": "https://is1-ssl.mzstatic.com/image/thumb/Music113/v4/08/a2/b0/08a2b03f-5ebd-714c-a48a-02867aa1849d/5400863128807_cover.jpg/600x600bb.jpg",
+        "year": 1998,
+        "genre": "Pop",
+        "url": "https://music.apple.com/fr/album/psyence-fiction/1667639546"
+      },
+      {
+        "id": "1726639434",
+        "artist": "Sneaker Pimps",
+        "title": "Becoming X",
+        "art": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/73/6f/10/736f1074-17b1-4c90-a317-e6ee85f2f774/5016958091101.png/600x600bb.jpg",
+        "year": 1996,
+        "genre": "Alternative",
+        "url": "https://music.apple.com/fr/album/becoming-x/1726639434"
+      },
+      {
+        "id": "1660790473",
+        "artist": "DJ Shadow",
+        "title": "The Private Press",
+        "art": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/96/f9/26/96f9267e-9563-3785-045c-31451d80c917/5400863103743_cover.jpg/600x600bb.jpg",
+        "year": 2002,
+        "genre": "Pop",
+        "url": "https://music.apple.com/fr/album/the-private-press/1660790473"
+      }
+    ],
+    "artists": [
+      "Massive Attack",
+      "Portishead",
+      "Tricky",
+      "Morcheeba",
+      "Hooverphonic",
+      "Archive",
+      "UNKLE",
+      "Sneaker Pimps",
+      "DJ Shadow"
+    ]
+  },
+  {
+    "id": "dream",
+    "title": "Guitares en apesanteur",
+    "copy": "Dream pop et shoegaze, du murmure au mur de son",
+    "moods": [
+      "Rêveur",
+      "Calme"
+    ],
+    "links": [
+      "psych",
+      "folk",
+      "ambient"
+    ],
+    "albums": [
+      {
+        "id": "671860588",
+        "title": "Bloom",
+        "artist": "Beach House",
+        "genre": "Alternative",
+        "year": 2012,
+        "art": "https://is1-ssl.mzstatic.com/image/thumb/Music4/v4/ce/2c/15/ce2c15e8-b1b9-722d-2675-566bb632ff2b/cover.jpg/600x600bb.jpg",
+        "url": "https://music.apple.com/fr/album/bloom/671860588",
+        "note": "Sur « Myth », la guitare arrive par vagues autour de la voix grave de Victoria Legrand.",
+        "review": {
+          "link": "https://pitchfork.com/reviews/albums/16604-beach-house-bloom/",
+          "kind": "archive",
+          "score": 9.1,
+          "readers": 21,
+          "readerScore": 9.2
+        }
+      },
+      {
+        "id": "399211729",
+        "artist": "Slowdive",
+        "title": "Souvlaki",
+        "art": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/c2/a0/a4/c2a0a495-ec33-27f1-c6db-0dff1c3ba15d/dj.pzrqoswp.jpg/600x600bb.jpg",
+        "year": 1993,
+        "genre": "Alternative",
+        "url": "https://music.apple.com/fr/album/souvlaki/399211729"
+      },
+      {
+        "id": "258198881",
+        "artist": "Cocteau Twins",
+        "title": "Heaven Or Las Vegas (Remastered)",
+        "art": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/76/cd/61/76cd61e7-0714-dce5-c48e-0f05f8fcb84b/652637001280.png/600x600bb.jpg",
+        "year": 1990,
+        "genre": "Rock",
+        "url": "https://music.apple.com/fr/album/heaven-or-las-vegas-remastered/258198881"
+      },
+      {
+        "id": "1440848808",
+        "artist": "Mazzy Star",
+        "title": "So Tonight That I Might See",
+        "art": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/0f/03/ea/0f03ead1-d1eb-27fd-0734-b257b515692f/13UABIM59278.rgb.jpg/600x600bb.jpg",
+        "year": 1993,
+        "genre": "Rock",
+        "url": "https://music.apple.com/fr/album/so-tonight-that-i-might-see/1440848808"
+      },
+      {
+        "id": "1473993015",
+        "artist": "Men I Trust",
+        "title": "Oncle Jazz",
+        "art": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/50/c6/94/50c694d6-36cd-8808-5da3-d677b7726b6c/artwork.jpg/600x600bb.jpg",
+        "year": 2019,
+        "genre": "Pop",
+        "url": "https://music.apple.com/fr/album/oncle-jazz/1473993015"
+      },
+      {
+        "id": "1556921230",
+        "artist": "my bloody valentine",
+        "title": "loveless",
+        "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/4c/e1/51/4ce15131-7ac5-daf5-bf62-0202f27d691d/887830015998.png/600x600bb.jpg",
+        "year": 1991,
+        "genre": "Alternative",
+        "url": "https://music.apple.com/fr/album/loveless/1556921230"
+      },
+      {
+        "id": "6789830069",
+        "artist": "DIIV",
+        "title": "Deceiver",
+        "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/56/d1/fc/56d1fc61-5ba3-6c4e-61e7-388932db3c5a/cover.jpg/600x600bb.jpg",
+        "year": 2019,
+        "genre": "Rock",
+        "url": "https://music.apple.com/fr/album/deceiver/6789830069"
+      },
+      {
+        "id": "1630172029",
+        "artist": "Alvvays",
+        "title": "Blue Rev",
+        "art": "https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/47/98/9e/47989e87-2033-6cfc-6d2a-9341338906d1/5400863086077_cover.jpg/600x600bb.jpg",
+        "year": 2022,
+        "genre": "Alternative",
+        "url": "https://music.apple.com/fr/album/blue-rev/1630172029"
+      }
+    ],
+    "artists": [
+      "Beach House",
+      "Slowdive",
+      "Cocteau Twins",
+      "Mazzy Star",
+      "Men I Trust",
+      "Cigarettes After Sex",
+      "my bloody valentine",
+      "DIIV",
+      "Alvvays"
+    ]
+  },
+  {
+    "id": "psych",
+    "title": "Psyché solaire",
+    "copy": "Des synthés analogiques et des guitares qui ondulent",
+    "moods": [
+      "Solaire",
+      "Rêveur"
+    ],
+    "links": [
+      "dream",
+      "french",
+      "classic"
+    ],
+    "albums": [
+      {
+        "id": "1440838039",
+        "title": "Currents",
+        "artist": "Tame Impala",
+        "genre": "Alternative",
+        "year": 2015,
+        "art": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/a8/2e/b4/a82eb490-f30a-a321-461a-0383c88fec95/15UMGIM23316.rgb.jpg/600x600bb.jpg",
+        "url": "https://music.apple.com/fr/album/currents/1440838039",
+        "note": "Des lignes de basse élastiques et des synthés psychédéliques. Commence par « Let It Happen » et laisse la boucle se dérégler.",
+        "review": {
+          "link": "https://pitchfork.com/reviews/albums/20578-currents/",
+          "kind": "archive",
+          "score": 9.3,
+          "readers": 26,
+          "readerScore": 8.5
+        }
+      },
+      {
+        "id": "558000748",
+        "artist": "Melody's Echo Chamber",
+        "title": "Melody's Echo Chamber",
+        "art": "https://is1-ssl.mzstatic.com/image/thumb/Music/v4/f3/9c/83/f39c8301-9b78-502f-b4ed-b60a741466c4/3289.jpg/600x600bb.jpg",
+        "year": 2012,
+        "genre": "Alternative",
+        "url": "https://music.apple.com/fr/album/melodys-echo-chamber/558000748"
+      },
+      {
+        "id": "6800856551",
+        "artist": "Pond",
+        "title": "Man It Feels Like Space Again",
+        "art": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/5d/8b/9e/5d8b9e17-7a5b-5093-858c-678a1f8b8193/68218.jpg/600x600bb.jpg",
+        "year": 2015,
+        "genre": "Alternative",
+        "url": "https://music.apple.com/fr/album/man-it-feels-like-space-again/6800856551"
+      },
+      {
+        "id": "273519664",
+        "artist": "MGMT",
+        "title": "Oracular Spectacular",
+        "art": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/e5/06/cc/e506ccd5-56ec-3d4c-69f7-14900bea74f0/mzi.bbgsikee.jpg/600x600bb.jpg",
+        "year": 2007,
+        "genre": "Alternative",
+        "url": "https://music.apple.com/fr/album/oracular-spectacular/273519664"
+      },
+      {
+        "id": "962057741",
+        "artist": "Unknown Mortal Orchestra",
+        "title": "Multi-Love",
+        "art": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/93/61/5d/93615d50-5623-7703-28fc-e4298e191cba/656605226262.jpg/600x600bb.jpg",
+        "year": 2015,
+        "genre": "Alternative",
+        "url": "https://music.apple.com/fr/album/multi-love/962057741"
+      },
+      {
+        "id": "6789834398",
+        "artist": "Mac DeMarco",
+        "title": "Salad Days",
+        "art": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/e0/04/eb/e004eb2b-754f-4a76-9ecc-87d4eea2a327/cover.jpg/600x600bb.jpg",
+        "year": 2014,
+        "genre": "Alternative",
+        "url": "https://music.apple.com/fr/album/salad-days/6789834398"
+      },
+      {
+        "id": "1767463815",
+        "artist": "Khruangbin",
+        "title": "Con Todo El Mundo",
+        "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/31/43/fb/3143fb40-ef2f-559a-6c13-720b4cd63dde/5060391091372.jpg/600x600bb.jpg",
+        "year": 2018,
+        "genre": "Rock",
+        "url": "https://music.apple.com/fr/album/con-todo-el-mundo/1767463815"
+      },
+      {
+        "id": "1087182669",
+        "artist": "King Gizzard & The Lizard Wizard",
+        "title": "Nonagon Infinity",
+        "art": "https://is1-ssl.mzstatic.com/image/thumb/Music69/v4/e5/fe/63/e5fe6377-11c1-bea2-0bc6-b4127d1ef4b5/cover.jpg/600x600bb.jpg",
+        "year": 2016,
+        "genre": "Alternative",
+        "url": "https://music.apple.com/fr/album/nonagon-infinity/1087182669"
+      },
+      {
+        "id": "1456789832",
+        "artist": "Crumb",
+        "title": "Jinx",
+        "art": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/83/13/f1/8313f143-ba0e-ee4c-eb85-5c259b1ec5e3/656605343648.jpg/600x600bb.jpg",
+        "year": 2019,
+        "genre": "Rock indépendant",
+        "url": "https://music.apple.com/fr/album/jinx/1456789832"
+      }
+    ],
+    "artists": [
+      "Tame Impala",
+      "Melody's Echo Chamber",
+      "Pond",
+      "MGMT",
+      "Unknown Mortal Orchestra",
+      "Mac DeMarco",
+      "Khruangbin",
+      "King Gizzard & The Lizard Wizard",
+      "Crumb"
+    ]
+  },
+  {
+    "id": "french",
+    "title": "French touch",
+    "copy": "Des boucles disco aux synthés saturés",
+    "moods": [
+      "Dansant",
+      "Solaire"
+    ],
+    "links": [
+      "club",
+      "psych",
+      "france"
+    ],
+    "albums": [
+      {
+        "id": "697194953",
+        "artist": "Daft Punk",
+        "title": "Discovery",
+        "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/fd/4a/77/fd4a77db-0ebc-d043-41a2-f32fa1bb0fb4/dj.qrikkdwj.jpg/600x600bb.jpg",
+        "year": 2001,
+        "genre": "Dance",
+        "url": "https://music.apple.com/fr/album/discovery/697194953",
+        "review": {
+          "link": "https://pitchfork.com/reviews/albums/2134-discovery/",
+          "kind": "archive",
+          "score": 6.4,
+          "readers": 35,
+          "readerScore": 9.2
+        }
+      },
+      {
+        "id": "1331418560",
+        "artist": "Justice",
+        "title": "A Cross the Universe (Live)",
+        "art": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/db/be/2b/dbbe2bc0-a0e6-b546-7fac-ffc2ca064486/5060107724297_cover.jpg/600x600bb.jpg",
+        "year": 2008,
+        "genre": "Électronique",
+        "url": "https://music.apple.com/fr/album/a-cross-the-universe-live/1331418560"
+      },
+      {
+        "id": "697240234",
+        "artist": "Air",
+        "title": "Moon Safari",
+        "art": "https://is1-ssl.mzstatic.com/image/thumb/Features114/v4/ed/cf/a2/edcfa2bc-4a9a-75f6-80b5-6576d826742c/dj.romspvqk.jpg/600x600bb.jpg",
+        "year": 1998,
+        "genre": "Électronique",
+        "url": "https://music.apple.com/fr/album/moon-safari/697240234"
+      },
+      {
+        "id": "551401709",
+        "artist": "Breakbot",
+        "title": "By Your Side",
+        "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/c5/c2/17/c5c2176f-ef7b-ff72-7ff9-a565b9e88f85/5060281612588_cover.jpg/600x600bb.jpg",
+        "year": 2012,
+        "genre": "Électronique",
+        "url": "https://music.apple.com/fr/album/by-your-side/551401709"
+      },
+      {
+        "id": "1090980191",
+        "artist": "Cassius",
+        "title": "1999 (Deluxe Edition)",
+        "art": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/fe/c7/29/fec7296d-dab3-6869-f912-4e85fe0f7f76/5060421564876_cover.jpg/600x600bb.jpg",
+        "year": 1999,
+        "genre": "Électronique",
+        "url": "https://music.apple.com/fr/album/1999-deluxe-edition/1090980191"
+      },
+      {
+        "id": "1442447952",
+        "artist": "Kavinsky",
+        "title": "Nightcall",
+        "art": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/c1/2d/fe/c12dfe8f-cdf6-e179-d69a-8ec35f760266/00602537248681.rgb.jpg/600x600bb.jpg",
+        "year": 2012,
+        "genre": "Électronique",
+        "url": "https://music.apple.com/fr/album/nightcall/1442447952"
+      },
+      {
+        "id": "1545197529",
+        "artist": "L'Impératrice",
+        "title": "Tako Tsubo",
+        "art": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/0a/3e/16/0a3e1678-1579-f661-0941-267e04eb2f0b/3663729117120_cover.jpg/600x600bb.jpg",
+        "year": 2021,
+        "genre": "Alternative",
+        "url": "https://music.apple.com/fr/album/tako-tsubo/1545197529"
+      },
+      {
+        "id": "1771710012",
+        "artist": "Phoenix",
+        "title": "Wolfgang Amadeus Phoenix",
+        "art": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/28/8d/ab/288dabdd-f8de-80f6-1aab-40a24cb1b33f/00892038002190_Cover.jpg/600x600bb.jpg",
+        "year": 2009,
+        "genre": "Rock",
+        "url": "https://music.apple.com/fr/album/wolfgang-amadeus-phoenix/1771710012"
+      },
+      {
+        "id": "1420157166",
+        "artist": "Parcels",
+        "title": "Parcels",
+        "art": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/83/80/45/83804592-d6b6-2289-8cbf-57ba91496613/5060525437427_cover.jpg/600x600bb.jpg",
+        "year": 2018,
+        "genre": "Alternative",
+        "url": "https://music.apple.com/fr/album/parcels/1420157166"
+      }
+    ],
+    "artists": [
+      "Daft Punk",
+      "Justice",
+      "Air",
+      "Breakbot",
+      "Cassius",
+      "Kavinsky",
+      "L'Impératrice",
+      "Phoenix",
+      "Parcels"
+    ]
+  },
+  {
+    "id": "paris",
+    "title": "Rap francophone",
+    "copy": "Rimes intimes, basses profondes et récits de ville",
+    "moods": [
+      "Intense",
+      "Nocturne"
+    ],
+    "links": [
+      "word",
+      "france",
+      "soul"
+    ],
+    "albums": [
+      {
+        "id": "1048964879",
+        "artist": "PNL",
+        "title": "Le monde Chico",
+        "art": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/ce/6d/5e/ce6d5e4e-2854-29dc-64c5-5debe409f00f/3700187661182.png/600x600bb.jpg",
+        "year": 2015,
+        "genre": "Hip-hop/Rap",
+        "url": "https://music.apple.com/fr/album/le-monde-chico/1048964879"
+      },
+      {
+        "id": "1788305428",
+        "artist": "Orelsan",
+        "title": "La fête est finie",
+        "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/b4/3a/b3/b43ab341-83c5-0cd8-9493-d2149122b763/3596973519320.jpg/600x600bb.jpg",
+        "year": 2017,
+        "genre": "Hip-hop/Rap",
+        "url": "https://music.apple.com/fr/album/la-f%C3%AAte-est-finie/1788305428"
+      },
+      {
+        "id": "1689378888",
+        "artist": "Luidji",
+        "title": "Saison 00",
+        "art": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/d6/e8/39/d6e839dd-8546-b44f-b6bd-306dd02073c4/23UMGIM51317.rgb.jpg/600x600bb.jpg",
+        "year": 2023,
+        "genre": "Hip-hop/Rap",
+        "url": "https://music.apple.com/fr/album/saison-00/1689378888"
+      }
+    ],
+    "artists": [
+      "Népal",
+      "Alpha Wann",
+      "Laylow",
+      "Damso",
+      "Lomepal",
+      "SCH",
+      "PNL",
+      "Orelsan",
+      "Nekfeu",
+      "Luidji"
+    ]
+  },
+  {
+    "id": "word",
+    "title": "Plumes et samples",
+    "copy": "Rap américain, jazz et constructions narratives",
+    "moods": [
+      "Intense",
+      "Concentré"
+    ],
+    "links": [
+      "jazz",
+      "paris",
+      "soul"
+    ],
+    "albums": [
+      {
+        "id": "1440860389",
+        "artist": "Kendrick Lamar",
+        "title": "good kid, m.A.A.d city (Deluxe Version)",
+        "art": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/36/86/ec/3686ec99-dec4-0a01-8b74-2d8a9a0263a7/12UMGIM52988.rgb.jpg/600x600bb.jpg",
+        "year": 2012,
+        "genre": "Hip-hop/Rap",
+        "url": "https://music.apple.com/fr/album/good-kid-m-a-a-d-city-deluxe-version/1440860389"
+      },
+      {
+        "id": "1828766736",
+        "artist": "Tyler, The Creator",
+        "title": "DON'T TAP THE GLASS",
+        "art": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/9e/2b/93/9e2b93b7-43a9-e814-e0ae-c55a1b7e17d6/196873463513.jpg/600x600bb.jpg",
+        "year": 2025,
+        "genre": "Hip-hop/Rap",
+        "url": "https://music.apple.com/fr/album/dont-tap-the-glass/1828766736"
+      },
+      {
+        "id": "1486210645",
+        "artist": "Earl Sweatshirt",
+        "title": "Feet of Clay",
+        "art": "https://is1-ssl.mzstatic.com/image/thumb/Music123/v4/45/ff/ec/45ffec77-8b08-3c48-6e99-682b70b72c16/093624894896.jpg/600x600bb.jpg",
+        "year": 2019,
+        "genre": "Hip-hop/Rap",
+        "url": "https://music.apple.com/fr/album/feet-of-clay/1486210645"
+      },
+      {
+        "id": "1442245025",
+        "artist": "Vince Staples",
+        "title": "Big Fish Theory",
+        "art": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/cc/18/a1/cc18a183-be4f-9f5d-786f-af293d2edaf2/17UM1IM00779.rgb.jpg/600x600bb.jpg",
+        "year": 2017,
+        "genre": "Hip-hop/Rap",
+        "url": "https://music.apple.com/fr/album/big-fish-theory/1442245025"
+      },
+      {
+        "id": "1600772499",
+        "artist": "J. Cole",
+        "title": "2014 Forest Hills Drive",
+        "art": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/ee/28/67/ee286794-6c33-a8c2-5c37-c04f1cb5e8a6/21UM1IM54415.rgb.jpg/600x600bb.jpg",
+        "year": 2014,
+        "genre": "Hip-hop/Rap",
+        "url": "https://music.apple.com/fr/album/2014-forest-hills-drive/1600772499"
+      },
+      {
+        "id": "856131729",
+        "artist": "Nas",
+        "title": "Illmatic",
+        "art": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/b9/eb/cc/b9ebccbc-5ba4-2cdb-5332-b065739abd9a/886444567619.jpg/600x600bb.jpg",
+        "year": 1994,
+        "genre": "Hip-hop/Rap",
+        "url": "https://music.apple.com/fr/album/illmatic/856131729"
+      },
+      {
+        "id": "1806751228",
+        "artist": "A Tribe Called Quest",
+        "title": "People's Instinctive Travels and the Paths of Rhythm (25th Anniversary Edition)",
+        "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/b6/05/21/b605217c-42ee-8c1e-238b-0fc18570b10d/196873025063.jpg/600x600bb.jpg",
+        "year": 2015,
+        "genre": "Hip-hop/Rap",
+        "url": "https://music.apple.com/fr/album/peoples-instinctive-travels-and-the-paths-of/1806751228"
+      },
+      {
+        "id": "290330536",
+        "artist": "Madvillain",
+        "title": "Madvillainy 2: The Madlib Remix",
+        "art": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/c7/64/4f/c7644f59-5d3c-459b-e716-02256550a333/mzi.viarkgrc.jpg/600x600bb.jpg",
+        "year": 2008,
+        "genre": "Hip-hop/Rap",
+        "url": "https://music.apple.com/fr/album/madvillainy-2-the-madlib-remix/290330536"
+      }
+    ],
+    "artists": [
+      "Kendrick Lamar",
+      "Tyler, The Creator",
+      "Earl Sweatshirt",
+      "Vince Staples",
+      "J. Cole",
+      "Nas",
+      "A Tribe Called Quest",
+      "Madvillain",
+      "Denzel Curry"
+    ]
+  },
+  {
+    "id": "soul",
+    "title": "R&B de chambre",
+    "copy": "Voix au premier plan et arrangements minimalistes",
+    "moods": [
+      "Nocturne",
+      "Calme"
+    ],
+    "links": [
+      "afro",
+      "pop",
+      "bristol"
+    ],
+    "albums": [
+      {
+        "id": "1146195596",
+        "title": "Blonde",
+        "artist": "Frank Ocean",
+        "genre": "Pop",
+        "year": 2016,
+        "art": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/bb/45/68/bb4568f3-68cd-619d-fbcb-4e179916545d/BlondCover-Final.jpg/600x600bb.jpg",
+        "url": "https://music.apple.com/fr/album/blonde/1146195596",
+        "note": "À mi-parcours, « Nights » change de rythme et fait basculer le disque.",
+        "review": {
+          "link": "https://pitchfork.com/reviews/albums/22295-blonde-endless/",
+          "kind": "archive",
+          "score": 9,
+          "readers": 51,
+          "readerScore": 9.6
+        }
+      },
+      {
+        "id": "1239976329",
+        "title": "Ctrl",
+        "artist": "SZA",
+        "genre": "R&B/Soul",
+        "year": 2017,
+        "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/20/28/8f/20288f6f-fbf2-fb0f-6732-e7d334e1ff50/886446548432.jpg/600x600bb.jpg",
+        "url": "https://music.apple.com/fr/album/ctrl/1239976329",
+        "note": "La voix passe du chant à la conversation, avec des guitares très présentes dès « Supermodel ».",
+        "review": {
+          "link": "https://pitchfork.com/reviews/albums/sza-ctrl/",
+          "kind": "archive",
+          "score": 8.4,
+          "readers": 31,
+          "readerScore": 9.4
+        }
+      },
+      {
+        "id": "1562908061",
+        "artist": "Solange",
+        "title": "Solo Star",
+        "art": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/81/4e/b0/814eb042-f104-b1df-22fc-4fb5e38e6ef4/192650650138_cover.jpg/600x600bb.jpg",
+        "year": 2002,
+        "genre": "Pop",
+        "url": "https://music.apple.com/fr/album/solo-star/1562908061"
+      },
+      {
+        "id": "1861540133",
+        "artist": "Daniel Caesar",
+        "title": "Son Of Spergy",
+        "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/83/ca/bb/83cabb97-8289-4a91-4d3b-4760b64d2971/25UMGIM90844.rgb.jpg/600x600bb.jpg",
+        "year": 2025,
+        "genre": "R&B/Soul",
+        "url": "https://music.apple.com/fr/album/son-of-spergy/1861540133"
+      },
+      {
+        "id": "1447180735",
+        "artist": "Jorja Smith",
+        "title": "Lost & Found",
+        "art": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/47/89/81/47898146-6386-fae3-f7fe-73217dc1a52b/5060525435867_cover.jpg/600x600bb.jpg",
+        "year": 2018,
+        "genre": "Soul",
+        "url": "https://music.apple.com/fr/album/lost-found/1447180735"
+      },
+      {
+        "id": "1440858094",
+        "artist": "The Weeknd",
+        "title": "Beauty Behind the Madness",
+        "art": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/30/05/1e/30051e57-a63a-3acc-4b30-42568293f5f7/15UMGIM36514.rgb.jpg/600x600bb.jpg",
+        "year": 2015,
+        "genre": "R&B/Soul",
+        "url": "https://music.apple.com/fr/album/beauty-behind-the-madness/1440858094"
+      },
+      {
+        "id": "1768276962",
+        "artist": "Sampha",
+        "title": "Lahai (Deluxe)",
+        "art": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/56/d9/24/56d92470-873e-6b7d-1afc-76ebab4842eb/889030039378.png/600x600bb.jpg",
+        "year": 2024,
+        "genre": "Électronique",
+        "url": "https://music.apple.com/fr/album/lahai-deluxe/1768276962"
+      },
+      {
+        "id": "1825903903",
+        "artist": "Blood Orange",
+        "title": "Essex Honey",
+        "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/15/b5/61/15b56142-10d6-f9d3-f29d-e0e0d123061d/196873161457.jpg/600x600bb.jpg",
+        "year": 2025,
+        "genre": "Alternative",
+        "url": "https://music.apple.com/fr/album/essex-honey/1825903903"
+      }
+    ],
+    "artists": [
+      "Frank Ocean",
+      "SZA",
+      "Solange",
+      "Kali Uchis",
+      "Daniel Caesar",
+      "Jorja Smith",
+      "The Weeknd",
+      "Sampha",
+      "Blood Orange"
+    ]
+  },
+  {
+    "id": "heavy",
+    "title": "Métal en fusion",
+    "copy": "Riffs lourds, ruptures et grands refrains",
+    "moods": [
+      "Intense",
+      "Énergique"
+    ],
+    "links": [
+      "core",
+      "alt",
+      "classic"
+    ],
+    "albums": [
+      {
+        "id": "202277935",
+        "artist": "Deftones",
+        "title": "Saturday Night Wrist",
+        "art": "https://is1-ssl.mzstatic.com/image/thumb/Music/14/fb/a8/mzi.fyjrjjzn.jpg/600x600bb.jpg",
+        "year": 2006,
+        "genre": "Hard rock",
+        "url": "https://music.apple.com/fr/album/saturday-night-wrist/202277935"
+      },
+      {
+        "id": "213374112",
+        "artist": "GOJIRA",
+        "title": "From Mars to Sirius",
+        "art": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/09/5d/88/095d8807-90bf-1668-f164-aad880c9fb0d/cover.jpg/600x600bb.jpg",
+        "year": 2005,
+        "genre": "Metal",
+        "url": "https://music.apple.com/fr/album/from-mars-to-sirius/213374112"
+      },
+      {
+        "id": "1474185412",
+        "artist": "TOOL",
+        "title": "Lateralus",
+        "art": "https://is1-ssl.mzstatic.com/image/thumb/Music113/v4/fb/99/8c/fb998c1e-1a11-2434-0fa7-0d90beba5d2b/886447824764.jpg/600x600bb.jpg",
+        "year": 2001,
+        "genre": "Metal",
+        "url": "https://music.apple.com/fr/album/lateralus/1474185412"
+      },
+      {
+        "id": "159505870",
+        "artist": "System Of A Down",
+        "title": "Hypnotize",
+        "art": "https://is1-ssl.mzstatic.com/image/thumb/Features/62/0e/13/dj.ztkxgynh.jpg/600x600bb.jpg",
+        "year": 2005,
+        "genre": "Hard rock",
+        "url": "https://music.apple.com/fr/album/hypnotize/159505870"
+      },
+      {
+        "id": "528436018",
+        "artist": "LINKIN PARK",
+        "title": "Hybrid Theory",
+        "art": "https://is1-ssl.mzstatic.com/image/thumb/Features115/v4/f0/31/b2/f031b2b2-bcf0-6102-426f-e0b2c7437415/dj.vrgpwamf.jpg/600x600bb.jpg",
+        "year": 2000,
+        "genre": "Hard rock",
+        "url": "https://music.apple.com/fr/album/hybrid-theory/528436018"
+      },
+      {
+        "id": "1022197503",
+        "artist": "Bring Me The Horizon",
+        "title": "That's the Spirit",
+        "art": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/e1/c0/f7/e1c0f7ac-aca2-cb38-9c9e-e5b8e7576842/886445388244.jpg/600x600bb.jpg",
+        "year": 2015,
+        "genre": "Hard rock",
+        "url": "https://music.apple.com/fr/album/thats-the-spirit/1022197503"
+      },
+      {
+        "id": "1669567703",
+        "artist": "Sleep Token",
+        "title": "Take Me Back To Eden",
+        "art": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/e2/c6/0f/e2c60f68-7cec-fa08-6dd3-891aa72c247e/5401148000849_cover.jpg/600x600bb.jpg",
+        "year": 2023,
+        "genre": "Hard rock",
+        "url": "https://music.apple.com/fr/album/take-me-back-to-eden/1669567703"
+      }
+    ],
+    "artists": [
+      "Deftones",
+      "Gojira",
+      "Tool",
+      "System Of A Down",
+      "Linkin Park",
+      "Korn",
+      "Slipknot",
+      "Bring Me The Horizon",
+      "Sleep Token"
+    ]
+  },
+  {
+    "id": "electron",
+    "title": "Électronique de traverse",
+    "copy": "Textures numériques et pulsations irrégulières",
+    "moods": [
+      "Concentré",
+      "Rêveur"
+    ],
+    "links": [
+      "club",
+      "ambient",
+      "bristol"
+    ],
+    "albums": [
+      {
+        "id": "1668862636",
+        "artist": "Aphex Twin",
+        "title": "Selected Ambient Works 85-92",
+        "art": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/5f/b3/e0/5fb3e08d-c2cd-3da4-6ad7-c5dc61803683/cover.jpg/600x600bb.jpg",
+        "year": 1992,
+        "genre": "Électronique",
+        "url": "https://music.apple.com/fr/album/selected-ambient-works-85-92/1668862636"
+      },
+      {
+        "id": "281116024",
+        "artist": "Boards of Canada",
+        "title": "Music Has the Right to Children",
+        "art": "https://is1-ssl.mzstatic.com/image/thumb/Features125/v4/b5/4c/c2/b54cc20d-03f5-f2c4-4a0d-9b51ad65af89/dj.txuslqgv.jpg/600x600bb.jpg",
+        "year": 1998,
+        "genre": "Électronique",
+        "url": "https://music.apple.com/fr/album/music-has-the-right-to-children/281116024"
+      },
+      {
+        "id": "1688995695",
+        "artist": "Jon Hopkins",
+        "title": "Immunity",
+        "art": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/78/c7/d5/78c7d516-d9a7-0cb9-1fee-0b53dfc74d96/887830017664.png/600x600bb.jpg",
+        "year": 2013,
+        "genre": "Électronique",
+        "url": "https://music.apple.com/fr/album/immunity/1688995695"
+      },
+      {
+        "id": "308893811",
+        "artist": "Four Tet",
+        "title": "Rounds",
+        "art": "https://is1-ssl.mzstatic.com/image/thumb/Music/4a/82/02/mzi.wggtbdbs.jpg/600x600bb.jpg",
+        "year": 2003,
+        "genre": "Électronique",
+        "url": "https://music.apple.com/fr/album/rounds/308893811"
+      },
+      {
+        "id": "1475361065",
+        "artist": "Floating Points",
+        "title": "Crush",
+        "art": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/a6/17/99/a61799d7-ac93-031d-e58c-44d4674576cb/5054429138481.png/600x600bb.jpg",
+        "year": 2019,
+        "genre": "Électronique",
+        "url": "https://music.apple.com/fr/album/crush/1475361065"
+      },
+      {
+        "id": "1056902908",
+        "artist": "Burial",
+        "title": "Untrue",
+        "art": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/d3/05/10/d3051051-937f-e7c4-636e-7e1950d60a7b/5024545486520.png/600x600bb.jpg",
+        "year": 2007,
+        "genre": "Électronique",
+        "url": "https://music.apple.com/fr/album/untrue/1056902908",
+        "review": {
+          "link": "https://pitchfork.com/reviews/albums/10877-untrue/",
+          "kind": "archive",
+          "score": 8.4,
+          "readers": 27,
+          "readerScore": 9.5
+        }
+      },
+      {
+        "id": "281109010",
+        "artist": "Autechre",
+        "title": "Tri Repetae",
+        "art": "https://is1-ssl.mzstatic.com/image/thumb/Music/a9/36/b6/mzi.vtdskskv.jpg/600x600bb.jpg",
+        "year": 1995,
+        "genre": "Électronique",
+        "url": "https://music.apple.com/fr/album/tri-repetae/281109010"
+      },
+      {
+        "id": "1745717923",
+        "artist": "Nicolas Jaar",
+        "title": "Space Is Only Noise",
+        "art": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/83/f0/15/83f01563-ae6b-2193-36f4-1e0a68aeeda7/827170120822_CCCDArtwork.jpg/600x600bb.jpg",
+        "year": 2011,
+        "genre": "Alternative",
+        "url": "https://music.apple.com/fr/album/space-is-only-noise/1745717923"
+      },
+      {
+        "id": "416292276",
+        "artist": "Bonobo",
+        "title": "Black Sands",
+        "art": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/c1/bf/c2/c1bfc295-9310-5e5d-0322-7deee6dd4128/5021392584195.png/600x600bb.jpg",
+        "year": 2010,
+        "genre": "Électronique",
+        "url": "https://music.apple.com/fr/album/black-sands/416292276"
+      }
+    ],
+    "artists": [
+      "Aphex Twin",
+      "Boards of Canada",
+      "Jon Hopkins",
+      "Four Tet",
+      "Floating Points",
+      "Burial",
+      "Autechre",
+      "Nicolas Jaar",
+      "Bonobo"
+    ]
+  },
+  {
+    "id": "club",
+    "title": "Nuit de club",
+    "copy": "House mélodique, breakbeats et UK garage",
+    "moods": [
+      "Dansant",
+      "Nocturne"
+    ],
+    "links": [
+      "french",
+      "electron",
+      "afro"
+    ],
+    "albums": [
+      {
+        "id": "1031728579",
+        "artist": "Jamie xx",
+        "title": "Loud Places (feat. Romy) [Remixes]",
+        "art": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/40/81/05/4081051a-f59e-f10c-7401-2b87f14c24bf/889030014191.png/600x600bb.jpg",
+        "year": 2015,
+        "genre": "Électronique",
+        "url": "https://music.apple.com/fr/album/loud-places-feat-romy-remixes/1031728579"
+      },
+      {
+        "id": "1240586047",
+        "artist": "Bicep",
+        "title": "Bicep",
+        "art": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/79/cf/44/79cf445f-4b04-7a27-54a4-cdf57cf1d6ac/5054429119084.png/600x600bb.jpg",
+        "year": 2017,
+        "genre": "Électronique",
+        "url": "https://music.apple.com/fr/album/bicep/1240586047"
+      },
+      {
+        "id": "1721064598",
+        "artist": "Caribou",
+        "title": "Swim",
+        "art": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/5e/8f/32/5e8f32df-c19f-262a-0d78-382b6c4334d0/4250506824938_cover.jpg/600x600bb.jpg",
+        "year": 2010,
+        "genre": "Électronique",
+        "url": "https://music.apple.com/fr/album/swim/1721064598"
+      },
+      {
+        "id": "1443276388",
+        "artist": "Disclosure",
+        "title": "Settle (Special Edition)",
+        "art": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/ff/93/d6/ff93d6cb-e6f0-6afa-02a8-0db30c3dcb84/13UAEIM36153.rgb.jpg/600x600bb.jpg",
+        "year": 2013,
+        "genre": "Électronique",
+        "url": "https://music.apple.com/fr/album/settle-special-edition/1443276388"
+      },
+      {
+        "id": "1660291042",
+        "artist": "Fred again..",
+        "title": "Actual Life 3 Piano (January 1 - September 9 2022) - EP",
+        "art": "https://is1-ssl.mzstatic.com/image/thumb/Music123/v4/bb/bb/c9/bbbbc93e-3e44-7ba3-4044-2c88d3529726/5054197487613.jpg/600x600bb.jpg",
+        "year": 2023,
+        "genre": "Électronique",
+        "url": "https://music.apple.com/fr/album/actual-life-3-piano-january-1-september-9-2022-ep/1660291042"
+      },
+      {
+        "id": "1659656223",
+        "artist": "Overmono",
+        "title": "Good Lies",
+        "art": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/e9/6d/1a/e96d1ab0-0176-685c-1f4d-01e73e91a925/191404901076.png/600x600bb.jpg",
+        "year": 2023,
+        "genre": "Électronique",
+        "url": "https://music.apple.com/fr/album/good-lies/1659656223"
+      },
+      {
+        "id": "714366008",
+        "artist": "The Chemical Brothers",
+        "title": "Dig Your Own Hole",
+        "art": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/54/c6/e4/54c6e459-524b-790c-80d6-5dee6cde1633/00724384295059.jpg/600x600bb.jpg",
+        "year": 1997,
+        "genre": "Dance",
+        "url": "https://music.apple.com/fr/album/dig-your-own-hole/714366008"
+      },
+      {
+        "id": "1850810462",
+        "title": "xx",
+        "artist": "The xx",
+        "genre": "Alternative",
+        "year": 2009,
+        "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/28/44/8e/28448e14-19be-438b-bc9b-8c1d3f68f578/609008295069.png/600x600bb.jpg",
+        "url": "https://music.apple.com/fr/album/xx/1850810462",
+        "note": "Deux voix se répondent sur une basse et une boîte à rythmes. Commence par « Crystalised ».",
+        "review": {
+          "link": "https://pitchfork.com/reviews/albums/13400-xx/",
+          "kind": "archive",
+          "score": 8.7,
+          "readers": 15,
+          "readerScore": 9.2
+        }
+      },
+      {
+        "id": "1832510565",
+        "artist": "KAYTRANADA",
+        "title": "AIN'T NO DAMN WAY!",
+        "art": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/ab/55/49/ab5549a4-68aa-6367-68fa-a752bb364df8/196873346359.jpg/600x600bb.jpg",
+        "year": 2025,
+        "genre": "Électronique",
+        "url": "https://music.apple.com/fr/album/aint-no-damn-way/1832510565"
+      }
+    ],
+    "artists": [
+      "Jamie xx",
+      "Bicep",
+      "Caribou",
+      "Disclosure",
+      "Fred again..",
+      "Overmono",
+      "The Chemical Brothers",
+      "The xx",
+      "Kaytranada"
+    ]
+  },
+  {
+    "id": "alt",
+    "title": "Rock en mouvement",
+    "copy": "Guitares obliques et structures imprévisibles",
+    "moods": [
+      "Intense",
+      "Rêveur"
+    ],
+    "links": [
+      "classic",
+      "core",
+      "dream"
+    ],
+    "albums": [
+      {
+        "id": "1097861387",
+        "artist": "Radiohead",
+        "title": "OK Computer",
+        "art": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/07/60/ba/0760ba0f-148c-b18f-d0ff-169ee96f3af5/634904078164.png/600x600bb.jpg",
+        "year": 1997,
+        "genre": "Alternative",
+        "url": "https://music.apple.com/fr/album/ok-computer/1097861387"
+      },
+      {
+        "id": "1711359135",
+        "artist": "The Smile",
+        "title": "Wall of Eyes",
+        "art": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/df/28/09/df2809ad-cedd-d09d-6360-bcfbff610828/191404139479.png/600x600bb.jpg",
+        "year": 2024,
+        "genre": "Alternative",
+        "url": "https://music.apple.com/fr/album/wall-of-eyes/1711359135"
+      },
+      {
+        "id": "1467347588",
+        "artist": "Thom Yorke",
+        "title": "ANIMA",
+        "art": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/03/62/d2/0362d288-6915-14fb-d617-3ae8bc778e30/191404098776.png/600x600bb.jpg",
+        "year": 2019,
+        "genre": "Électronique",
+        "url": "https://music.apple.com/fr/album/anima/1467347588"
+      },
+      {
+        "id": "1447442814",
+        "artist": "Sigur Rós",
+        "title": "Ágætis Byrjun",
+        "art": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/f7/34/fd/f734fd6c-aeca-8052-825c-706d1c665a8b/190296941856.jpg/600x600bb.jpg",
+        "year": 1999,
+        "genre": "Alternative",
+        "url": "https://music.apple.com/fr/album/%C3%A1g%C3%A6tis-byrjun/1447442814"
+      },
+      {
+        "id": "992088658",
+        "artist": "Muse",
+        "title": "Origin of Symmetry",
+        "art": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/0c/c8/0b/0cc80b73-aa09-492d-4fcc-984cab29acfa/825646096909.jpg/600x600bb.jpg",
+        "year": 2001,
+        "genre": "Alternative",
+        "url": "https://music.apple.com/fr/album/origin-of-symmetry/992088658"
+      },
+      {
+        "id": "1589184015",
+        "artist": "Interpol",
+        "title": "Turn On the Bright Lights",
+        "art": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/de/67/b8/de67b815-cda2-2ac9-db1b-ece4e4df5e64/191401165457.png/600x600bb.jpg",
+        "year": 2002,
+        "genre": "Alternative",
+        "url": "https://music.apple.com/fr/album/turn-on-the-bright-lights/1589184015"
+      },
+      {
+        "id": "366714402",
+        "artist": "Foals",
+        "title": "Total Life Forever",
+        "art": "https://is1-ssl.mzstatic.com/image/thumb/Music/47/7d/55/mzi.lxshrhnf.jpg/600x600bb.jpg",
+        "year": 2010,
+        "genre": "Alternative",
+        "url": "https://music.apple.com/fr/album/total-life-forever/366714402"
+      },
+      {
+        "id": "1589229082",
+        "artist": "Queens of the Stone Age",
+        "title": "Queens of the Stone Age",
+        "art": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/85/72/ed/8572ed39-4646-98de-4657-a49526a07590/191401176859.png/600x600bb.jpg",
+        "year": 1998,
+        "genre": "Rock",
+        "url": "https://music.apple.com/fr/album/queens-of-the-stone-age/1589229082"
+      },
+      {
+        "id": "368054407",
+        "artist": "The National",
+        "title": "High Violet (Bonus Track Version)",
+        "art": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/75/1e/5e/751e5e63-f9f4-de93-b6b0-75578f47aced/652637300369.png/600x600bb.jpg",
+        "year": 2010,
+        "genre": "Alternative",
+        "url": "https://music.apple.com/fr/album/high-violet-bonus-track-version/368054407"
+      }
+    ],
+    "artists": [
+      "Radiohead",
+      "The Smile",
+      "Thom Yorke",
+      "Sigur Rós",
+      "Muse",
+      "Interpol",
+      "Foals",
+      "Queens of the Stone Age",
+      "The National"
+    ]
+  },
+  {
+    "id": "pop",
+    "title": "Pop mutante",
+    "copy": "Les refrains pop rencontrent la production expérimentale",
+    "moods": [
+      "Dansant",
+      "Intense"
+    ],
+    "links": [
+      "club",
+      "soul",
+      "seoul"
+    ],
+    "albums": [
+      {
+        "id": "1726654492",
+        "title": "Vespertine",
+        "artist": "Björk",
+        "genre": "Alternative",
+        "year": 2001,
+        "art": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/34/f3/e2/34f3e209-81a0-1f2e-03dd-62f26a24e455/5016958995102.png/600x600bb.jpg",
+        "url": "https://music.apple.com/fr/album/vespertine/1726654492",
+        "note": "Une voix au premier plan, des micro-rythmes et des chœurs. « Hidden Place » donne le ton.",
+        "review": {
+          "link": "https://pitchfork.com/reviews/albums/727-vespertine/",
+          "kind": "archive",
+          "score": 7.2,
+          "readers": 38,
+          "readerScore": 9.5
+        }
+      },
+      {
+        "id": "1585538713",
+        "artist": "Arca",
+        "title": "KICK ii",
+        "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/3c/9e/3d/3c9e3d3a-23a9-7d8a-8f75-3cdde42945b1/191404121252.png/600x600bb.jpg",
+        "year": 2021,
+        "genre": "Électronique",
+        "url": "https://music.apple.com/fr/album/kick-ii/1585538713"
+      },
+      {
+        "id": "1395045797",
+        "artist": "SOPHIE",
+        "title": "Oil of Every Pearl's Un-Insides",
+        "art": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/b5/d3/b7/b5d3b7c4-2be0-d0a8-5695-ba3af5ea3351/cover.jpg/600x600bb.jpg",
+        "year": 2018,
+        "genre": "Électronique",
+        "url": "https://music.apple.com/fr/album/oil-of-every-pearls-un-insides/1395045797"
+      },
+      {
+        "id": "1669095245",
+        "artist": "Caroline Polachek",
+        "title": "Desire, I Want to Turn Into You",
+        "art": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/10/51/f2/1051f2cc-195f-ddb6-2d9e-26c74f0387fd/197187988518.jpg/600x600bb.jpg",
+        "year": 2023,
+        "genre": "Pop indé",
+        "url": "https://music.apple.com/fr/album/desire-i-want-to-turn-into-you/1669095245"
+      },
+      {
+        "id": "1852566184",
+        "artist": "Charli xcx",
+        "title": "Wuthering Heights",
+        "art": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/a8/e6/66/a8e6669b-9028-900c-adb9-05d4ddee4625/075679591906.jpg/600x600bb.jpg",
+        "year": 2026,
+        "genre": "Pop",
+        "url": "https://music.apple.com/fr/album/wuthering-heights/1852566184"
+      },
+      {
+        "id": "1263130527",
+        "artist": "Kelela",
+        "title": "Take Me Apart",
+        "art": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/29/6d/37/296d37c9-0df3-985f-ff15-eadb68e42eaa/0801061028732.png/600x600bb.jpg",
+        "year": 2017,
+        "genre": "R&B/Soul",
+        "url": "https://music.apple.com/fr/album/take-me-apart/1263130527"
+      },
+      {
+        "id": "1436309944",
+        "artist": "ROSALÍA",
+        "title": "EL MAL QUERER",
+        "art": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/2c/55/e1/2c55e13f-15d8-1c7c-1826-c5fa55deaa8f/886447217139.jpg/600x600bb.jpg",
+        "year": 2018,
+        "genre": "Pop",
+        "url": "https://music.apple.com/fr/album/el-mal-querer/1436309944"
+      }
+    ],
+    "artists": [
+      "Björk",
+      "FKA twigs",
+      "Arca",
+      "SOPHIE",
+      "Caroline Polachek",
+      "Charli xcx",
+      "Kelela",
+      "Sevdaliza",
+      "ROSALÍA"
+    ]
+  },
+  {
+    "id": "jazz",
+    "title": "Jazz sans frontières",
+    "copy": "Piano, cuivres et rythmes libres",
+    "moods": [
+      "Concentré",
+      "Nocturne"
+    ],
+    "links": [
+      "ambient",
+      "word",
+      "afro"
+    ],
+    "albums": [
+      {
+        "id": "754383858",
+        "artist": "Miles Davis",
+        "title": "Kind of Blue",
+        "art": "https://is1-ssl.mzstatic.com/image/thumb/Music/v4/1a/02/77/1a02770a-a45e-ebed-6eff-5b87ce390dc4/886444350761.jpg/600x600bb.jpg",
+        "year": 1959,
+        "genre": "Jazz",
+        "url": "https://music.apple.com/fr/album/kind-of-blue/754383858"
+      },
+      {
+        "id": "1443311652",
+        "artist": "John Coltrane",
+        "title": "A Love Supreme: The Complete Masters",
+        "art": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/e7/29/e9/e729e9fa-a504-3bee-13cc-2acd1a00c43a/15UMGIM53491.rgb.jpg/600x600bb.jpg",
+        "year": 1964,
+        "genre": "Jazz",
+        "url": "https://music.apple.com/fr/album/a-love-supreme-the-complete-masters/1443311652"
+      },
+      {
+        "id": "762188901",
+        "artist": "Herbie Hancock",
+        "title": "Secrets",
+        "art": "https://is1-ssl.mzstatic.com/image/thumb/Music6/v4/07/ca/e9/07cae91c-891e-a9d4-65df-0f473448024f/886444334105.jpg/600x600bb.jpg",
+        "year": 1976,
+        "genre": "Jazz",
+        "url": "https://music.apple.com/fr/album/secrets/762188901"
+      },
+      {
+        "id": "975610456",
+        "artist": "Kamasi Washington",
+        "title": "The Epic",
+        "art": "https://is1-ssl.mzstatic.com/image/thumb/Music3/v4/ee/f3/42/eef342b0-6024-1bb3-15db-426aa5ee1eb8/kw_1400.jpg/600x600bb.jpg",
+        "year": 2015,
+        "genre": "Jazz",
+        "url": "https://music.apple.com/fr/album/the-epic/975610456"
+      },
+      {
+        "id": "1683587217",
+        "artist": "Yussef Dayes",
+        "title": "Black Classical Music",
+        "art": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/8d/09/c0/8d09c054-0bcb-c172-92fa-268a89aac299/197338790748.jpg/600x600bb.jpg",
+        "year": 2023,
+        "genre": "Jazz",
+        "url": "https://music.apple.com/fr/album/black-classical-music/1683587217"
+      },
+      {
+        "id": "1783202971",
+        "artist": "Ezra Collective",
+        "title": "Where I'm Meant To Be",
+        "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/e6/5e/dd/e65eddba-91d7-8755-13e3-dbe12f6803c1/0720841302001_Cover.jpg/600x600bb.jpg",
+        "year": 2022,
+        "genre": "Jazz",
+        "url": "https://music.apple.com/fr/album/where-im-meant-to-be/1783202971"
+      },
+      {
+        "id": "1608122086",
+        "artist": "BADBADNOTGOOD",
+        "title": "IV",
+        "art": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/cf/7a/c1/cf7ac163-867a-3d6a-6613-abb7d594aad0/196626360007.jpg/600x600bb.jpg",
+        "year": 2016,
+        "genre": "Jazz",
+        "url": "https://music.apple.com/fr/album/iv/1608122086"
+      },
+      {
+        "id": "1523554803",
+        "artist": "Nubya Garcia",
+        "title": "SOURCE",
+        "art": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/01/0b/96/010b9654-4059-150f-8650-38f94faa62cf/20CRGIM21278.rgb.jpg/600x600bb.jpg",
+        "year": 2020,
+        "genre": "Jazz",
+        "url": "https://music.apple.com/fr/album/source/1523554803"
+      },
+      {
+        "id": "1451211664",
+        "artist": "Alfa Mist",
+        "title": "Antiphon",
+        "art": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/dc/a2/69/dca269e7-e81b-f54a-d6a6-e8e2f0cf80f6/cover.jpg/600x600bb.jpg",
+        "year": 2017,
+        "genre": "Jazz",
+        "url": "https://music.apple.com/fr/album/antiphon/1451211664"
+      }
+    ],
+    "artists": [
+      "Miles Davis",
+      "John Coltrane",
+      "Herbie Hancock",
+      "Kamasi Washington",
+      "Yussef Dayes",
+      "Ezra Collective",
+      "BADBADNOTGOOD",
+      "Nubya Garcia",
+      "Alfa Mist"
+    ]
+  },
+  {
+    "id": "ambient",
+    "title": "Au ralenti",
+    "copy": "Piano, cordes et nappes électroniques",
+    "moods": [
+      "Calme",
+      "Concentré"
+    ],
+    "links": [
+      "electron",
+      "folk",
+      "jazz"
+    ],
+    "albums": [
+      {
+        "id": "1451166665",
+        "artist": "Nils Frahm",
+        "title": "Spaces",
+        "art": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/25/3c/3e/253c3e06-cd31-0952-1b90-4de69a77def5/4050486102855_cover.jpg/600x600bb.jpg",
+        "year": 2013,
+        "genre": "Ambient",
+        "url": "https://music.apple.com/fr/album/spaces/1451166665"
+      },
+      {
+        "id": "1390704147",
+        "artist": "Ólafur Arnalds",
+        "title": "re:member",
+        "art": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/9b/20/71/9b20711d-7ffe-2b59-4bae-6d6f614a1451/18UMGIM24750.rgb.jpg/600x600bb.jpg",
+        "year": 2018,
+        "genre": "Inspiration classique",
+        "url": "https://music.apple.com/fr/album/re-member/1390704147"
+      },
+      {
+        "id": "1368089903",
+        "artist": "Max Richter",
+        "title": "The Blue Notebooks (15 Years)",
+        "art": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/58/ec/d7/58ecd75d-8df8-c05f-5e1a-b144292c6493/17UM1IM64259.rgb.jpg/600x600bb.jpg",
+        "year": 2004,
+        "genre": "Musique classique",
+        "url": "https://music.apple.com/fr/album/the-blue-notebooks-15-years/1368089903"
+      },
+      {
+        "id": "1530795236",
+        "artist": "Brian Eno",
+        "title": "Brian Eno - Film Music 1976 ~ 2020",
+        "art": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/f4/6a/14/f46a14a4-903a-ed91-dd2d-3a3e3ece24c9/20UMGIM60155.rgb.jpg/600x600bb.jpg",
+        "year": 2020,
+        "genre": "Alternative",
+        "url": "https://music.apple.com/fr/album/brian-eno-film-music-1976-2020/1530795236"
+      },
+      {
+        "id": "1578451491",
+        "artist": "Hania Rani",
+        "title": "Esja",
+        "art": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/7e/99/6a/7e996a6a-353e-2262-1df9-add09c8f889c/5050580701854_cover.jpg/600x600bb.jpg",
+        "year": 2019,
+        "genre": "Inspiration classique",
+        "url": "https://music.apple.com/fr/album/esja/1578451491"
+      },
+      {
+        "id": "1507014129",
+        "artist": "Ryuichi Sakamoto",
+        "title": "async",
+        "art": "https://is1-ssl.mzstatic.com/image/thumb/Music123/v4/82/e0/7b/82e07b9a-1d98-bbf4-d1e2-fb94312bbea2/731383683060.jpg/600x600bb.jpg",
+        "year": 2017,
+        "genre": "Inspiration classique",
+        "url": "https://music.apple.com/fr/album/async/1507014129"
+      },
+      {
+        "id": "1790521507",
+        "artist": "Hiroshi Yoshimura",
+        "title": "Green",
+        "art": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/71/91/e0/7191e05b-151b-2755-3b07-559d84949328/10867.jpg/600x600bb.jpg",
+        "year": 1987,
+        "genre": "Musiques du monde",
+        "url": "https://music.apple.com/fr/album/green/1790521507"
+      },
+      {
+        "id": "1577256636",
+        "artist": "Hammock",
+        "title": "Departure Songs",
+        "art": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/19/a8/31/19a83145-64f7-885a-9fdb-2a8becf54391/24193.jpg/600x600bb.jpg",
+        "year": 2012,
+        "genre": "Alternative",
+        "url": "https://music.apple.com/fr/album/departure-songs/1577256636"
+      },
+      {
+        "id": "1741557194",
+        "artist": "Ludovico Einaudi",
+        "title": "Divenire",
+        "art": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/b1/b7/23/b1b7231b-1a22-bfc0-9dd4-fd06169c8cd7/06UMGIM37884.rgb.jpg/600x600bb.jpg",
+        "year": 2006,
+        "genre": "Musique classique",
+        "url": "https://music.apple.com/fr/album/divenire/1741557194"
+      }
+    ],
+    "artists": [
+      "Nils Frahm",
+      "Ólafur Arnalds",
+      "Max Richter",
+      "Brian Eno",
+      "Hania Rani",
+      "Ryuichi Sakamoto",
+      "Hiroshi Yoshimura",
+      "Hammock",
+      "Ludovico Einaudi"
+    ]
+  },
+  {
+    "id": "folk",
+    "title": "Au coin du feu",
+    "copy": "Chansons dépouillées, cordes et récits à voix basse",
+    "moods": [
+      "Calme",
+      "Rêveur"
+    ],
+    "links": [
+      "dream",
+      "classic",
+      "france"
+    ],
+    "albums": [
+      {
+        "id": "1470962625",
+        "artist": "Bon Iver",
+        "title": "i,i",
+        "art": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/de/f0/bf/def0bfe3-6b57-34fa-3a40-bb67aa6284b2/656605235066.jpg/600x600bb.jpg",
+        "year": 2019,
+        "genre": "Alternative",
+        "url": "https://music.apple.com/fr/album/i-i/1470962625"
+      },
+      {
+        "id": "1227779973",
+        "artist": "Sufjan Stevens",
+        "title": "Carrie & Lowell Live",
+        "art": "https://is1-ssl.mzstatic.com/image/thumb/Music91/v4/6b/20/6a/6b206ac1-e1b5-316d-334d-59df7b727fb6/656605613666.jpg/600x600bb.jpg",
+        "year": 2017,
+        "genre": "Alternative",
+        "url": "https://music.apple.com/fr/album/carrie-lowell-live/1227779973"
+      },
+      {
+        "id": "6830331313",
+        "artist": "Fleet Foxes",
+        "title": "Helplessness Blues",
+        "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/d6/b9/53/d6b95308-6d65-9aff-d472-a77ff7af7314/70032.jpg/600x600bb.jpg",
+        "year": 2011,
+        "genre": "Alternative",
+        "url": "https://music.apple.com/fr/album/helplessness-blues/6830331313"
+      },
+      {
+        "id": "1591284600",
+        "artist": "Big Thief",
+        "title": "Dragon New Warm Mountain I Believe In You",
+        "art": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/14/c8/ea/14c8ea65-2155-8d44-f0c5-6faa8f51f95d/191400040878.png/600x600bb.jpg",
+        "year": 2022,
+        "genre": "Alternative",
+        "url": "https://music.apple.com/fr/album/dragon-new-warm-mountain-i-believe-in-you/1591284600",
+        "review": {
+          "link": "https://pitchfork.com/reviews/albums/big-thief-dragon-new-warm-mountain-i-believe-in-you/",
+          "kind": "archive",
+          "score": 9.0,
+          "readers": 29,
+          "readerScore": 9.3
+        }
+      },
+      {
+        "id": "1440758653",
+        "artist": "Nick Drake",
+        "title": "Pink Moon ((Remastered))",
+        "art": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/2f/9a/a0/2f9aa0ed-18c9-5e42-4630-2637efbc876a/00042284292320.rgb.jpg/600x600bb.jpg",
+        "year": 1972,
+        "genre": "Paroles/Interprétation",
+        "url": "https://music.apple.com/fr/album/pink-moon-remastered/1440758653"
+      },
+      {
+        "id": "1442255096",
+        "artist": "Elliott Smith",
+        "title": "Elliott Smith",
+        "art": "https://is1-ssl.mzstatic.com/image/thumb/Music128/v4/e7/a2/2b/e7a22ba3-ce68-e6ab-3a2f-21bc26d62c0e/00602547529381.rgb.jpg/600x600bb.jpg",
+        "year": 1995,
+        "genre": "Pop",
+        "url": "https://music.apple.com/fr/album/elliott-smith/1442255096"
+      },
+      {
+        "id": "1526437437",
+        "artist": "Adrianne Lenker",
+        "title": "songs",
+        "art": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/70/f0/a6/70f0a6a5-cd71-9da2-174b-41927d331cdd/cover.jpg/600x600bb.jpg",
+        "year": 2020,
+        "genre": "Alternative",
+        "url": "https://music.apple.com/fr/album/songs/1526437437"
+      },
+      {
+        "id": "720114752",
+        "artist": "Laura Marling",
+        "title": "I Speak Because I Can",
+        "art": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/d5/e9/01/d5e90103-ae6c-2807-7d02-c20229737fb2/05099963185959.rgb.jpg/600x600bb.jpg",
+        "year": 2010,
+        "genre": "Alternative adulte",
+        "url": "https://music.apple.com/fr/album/i-speak-because-i-can/720114752"
+      }
+    ],
+    "artists": [
+      "Bon Iver",
+      "Sufjan Stevens",
+      "Phoebe Bridgers",
+      "Fleet Foxes",
+      "Big Thief",
+      "Nick Drake",
+      "Elliott Smith",
+      "Adrianne Lenker",
+      "Laura Marling"
+    ]
+  },
+  {
+    "id": "afro",
+    "title": "Soleil sur la piste",
+    "copy": "Afrobeats, amapiano et grooves ouest-africains",
+    "moods": [
+      "Solaire",
+      "Dansant"
+    ],
+    "links": [
+      "latino",
+      "soul",
+      "jazz"
+    ],
+    "albums": [
+      {
+        "id": "1704311790",
+        "artist": "Burna Boy",
+        "title": "I Told Them...",
+        "art": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/01/ee/63/01ee6370-1805-15e4-de8c-293a889a439c/075679676351.jpg/600x600bb.jpg",
+        "year": 2023,
+        "genre": "Afro-fusion",
+        "url": "https://music.apple.com/fr/album/i-told-them/1704311790"
+      },
+      {
+        "id": "1780459822",
+        "artist": "Wizkid",
+        "title": "Morayo",
+        "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/ad/12/b9/ad12b9d8-e896-5e36-6ef9-cec448a586e0/196872578911.jpg/600x600bb.jpg",
+        "year": 2024,
+        "genre": "Afrobeats",
+        "url": "https://music.apple.com/fr/album/morayo/1780459822"
+      },
+      {
+        "id": "1853635930",
+        "artist": "Tems",
+        "title": "Love Is A Kingdom",
+        "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/c3/59/9a/c3599a96-fb7c-d4f3-c9ce-664128e4e94c/196873703305.jpg/600x600bb.jpg",
+        "year": 2025,
+        "genre": "Afrobeats",
+        "url": "https://music.apple.com/fr/album/love-is-a-kingdom/1853635930"
+      },
+      {
+        "id": "1636748658",
+        "artist": "Asake",
+        "title": "Mr. Money With The Vibe",
+        "art": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/5e/4f/66/5e4f6644-a234-d037-609d-7ed53fd6c7f9/194690909856_cover.jpg/600x600bb.jpg",
+        "year": 2022,
+        "genre": "Afrobeats",
+        "url": "https://music.apple.com/fr/album/mr-money-with-the-vibe/1636748658"
+      },
+      {
+        "id": "1756305992",
+        "artist": "Rema",
+        "title": "HEIS",
+        "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/88/5c/bf/885cbfe3-751b-718f-4cc5-83b05e583086/24UMGIM73107.rgb.jpg/600x600bb.jpg",
+        "year": 2024,
+        "genre": "Afrobeats",
+        "url": "https://music.apple.com/fr/album/heis/1756305992"
+      },
+      {
+        "id": "1772394609",
+        "artist": "Tyla",
+        "title": "TYLA +",
+        "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/2a/cc/48/2acc48c7-e092-6b83-ce65-ff80ac6eb51c/196872520118.jpg/600x600bb.jpg",
+        "year": 2024,
+        "genre": "Pop",
+        "url": "https://music.apple.com/fr/album/tyla/1772394609"
+      },
+      {
+        "id": "1687179861",
+        "artist": "Amaarae",
+        "title": "Fountain Baby",
+        "art": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/bc/14/52/bc1452ea-0c1c-6359-fd7d-ff5e380a4bad/23UMGIM43783.rgb.jpg/600x600bb.jpg",
+        "year": 2023,
+        "genre": "Pop",
+        "url": "https://music.apple.com/fr/album/fountain-baby/1687179861"
+      },
+      {
+        "id": "1634892735",
+        "artist": "OMAH LAY",
+        "title": "Boy Alone",
+        "art": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/e2/b2/11/e2b211b8-f0f1-eb5f-e1b9-96add18831c7/093624865452.jpg/600x600bb.jpg",
+        "year": 2022,
+        "genre": "Musiques du monde",
+        "url": "https://music.apple.com/fr/album/boy-alone/1634892735"
+      },
+      {
+        "id": "1783198800",
+        "artist": "Fela Kuti",
+        "title": "The '69 Los Angeles Sessions",
+        "art": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/a7/50/c3/a750c306-6c28-bf8d-dcf6-a91627919608/720841206293_Cover.jpg/600x600bb.jpg",
+        "year": 1994,
+        "genre": "Afro pop",
+        "url": "https://music.apple.com/fr/album/the-69-los-angeles-sessions/1783198800"
+      }
+    ],
+    "artists": [
+      "Burna Boy",
+      "Wizkid",
+      "Tems",
+      "Asake",
+      "Rema",
+      "Tyla",
+      "Amaarae",
+      "Omah Lay",
+      "Fela Kuti"
+    ]
+  },
+  {
+    "id": "latino",
+    "title": "Horizons latins",
+    "copy": "Reggaetón, pop alternative et rythmes caribéens",
+    "moods": [
+      "Solaire",
+      "Dansant"
+    ],
+    "links": [
+      "afro",
+      "pop",
+      "club"
+    ],
+    "albums": [
+      {
+        "id": "1368816332",
+        "artist": "J Balvin",
+        "title": "Vibras",
+        "art": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/43/23/44/43234493-859a-53f6-e31c-805370dc33d7/18UMGIM19841.rgb.jpg/600x600bb.jpg",
+        "year": 2018,
+        "genre": "Urban latin",
+        "url": "https://music.apple.com/fr/album/vibras/1368816332"
+      },
+      {
+        "id": "1460193253",
+        "artist": "KAROL G",
+        "title": "OCEAN",
+        "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/42/3c/36/423c3606-2ea7-fe23-9d74-b29e8ddbef7f/19UMGIM28164.rgb.jpg/600x600bb.jpg",
+        "year": 2019,
+        "genre": "Urban latin",
+        "url": "https://music.apple.com/fr/album/ocean/1460193253"
+      },
+      {
+        "id": "993274533",
+        "artist": "Bomba Estéreo",
+        "title": "Amanecer",
+        "art": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/fc/a0/54/fca05437-5d39-ad90-f8f9-92443db6b2c7/886445149005.jpg/600x600bb.jpg",
+        "year": 2015,
+        "genre": "Pop en espagnol",
+        "url": "https://music.apple.com/fr/album/amanecer/993274533"
+      },
+      {
+        "id": "1535856403",
+        "artist": "C. Tangana",
+        "title": "Bien:( - EP",
+        "art": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/b1/d1/31/b1d1319d-3e7f-8c96-f040-2245b94e233f/886448814696.jpg/600x600bb.jpg",
+        "year": 2020,
+        "genre": "Urban latin",
+        "url": "https://music.apple.com/fr/album/bien-ep/1535856403"
+      },
+      {
+        "id": "1798846067",
+        "artist": "Natalia Lafourcade",
+        "title": "Hasta la Raíz",
+        "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/b6/4d/93/b64d9383-74b7-9b5f-1706-7d51437da544/196872891805.jpg/600x600bb.jpg",
+        "year": 2015,
+        "genre": "Pop en espagnol",
+        "url": "https://music.apple.com/fr/album/hasta-la-ra%C3%ADz/1798846067"
+      },
+      {
+        "id": "251197275",
+        "artist": "Julieta Venegas",
+        "title": "Sí",
+        "art": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/41/ec/dd/41ecddff-a8e2-6ce2-5c4a-60ee909e65ea/mzi.ajqhjytq.jpg/600x600bb.jpg",
+        "year": 2003,
+        "genre": "Pop en espagnol",
+        "url": "https://music.apple.com/fr/album/s%C3%AD/251197275"
+      }
+    ],
+    "artists": [
+      "Bad Bunny",
+      "J Balvin",
+      "Rauw Alejandro",
+      "KAROL G",
+      "Arca",
+      "Bomba Estéreo",
+      "C. Tangana",
+      "Natalia Lafourcade",
+      "Julieta Venegas"
+    ]
+  },
+  {
+    "id": "core",
+    "title": "Punk et déflagrations",
+    "copy": "Du post-punk aux guitares abrasives",
+    "moods": [
+      "Intense",
+      "Énergique"
+    ],
+    "links": [
+      "heavy",
+      "alt",
+      "classic"
+    ],
+    "albums": [
+      {
+        "id": "1451381939",
+        "artist": "Fontaines D.C.",
+        "title": "Dogrel",
+        "art": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/d4/eb/cc/d4ebcc22-7fa0-1394-1eee-5120724b6d4a/720841216605_Cover.jpg/600x600bb.jpg",
+        "year": 2019,
+        "genre": "Alternative",
+        "url": "https://music.apple.com/fr/album/dogrel/1451381939"
+      },
+      {
+        "id": "1576430192",
+        "artist": "Turnstile",
+        "title": "GLOW ON",
+        "art": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/bd/ed/05/bded05c9-3355-c885-3840-b9a4b427b118/075679792839.jpg/600x600bb.jpg",
+        "year": 2021,
+        "genre": "Hard rock",
+        "url": "https://music.apple.com/fr/album/glow-on/1576430192"
+      },
+      {
+        "id": "1476702180",
+        "artist": "Joy Division",
+        "title": "Unknown Pleasures (2019 Digital Master)",
+        "art": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/13/90/c0/1390c072-4249-3739-7b3d-fd73ee4a5698/825646562831.jpg/600x600bb.jpg",
+        "year": 1979,
+        "genre": "Rock gothique",
+        "url": "https://music.apple.com/fr/album/unknown-pleasures-2019-digital-master/1476702180"
+      },
+      {
+        "id": "1440984569",
+        "artist": "The Cure",
+        "title": "Disintegration (Deluxe Edition)",
+        "art": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/99/99/ae/9999aecb-cd36-dcc4-dc2a-63848a6f568d/09UMGIM40197.rgb.jpg/600x600bb.jpg",
+        "year": 1989,
+        "genre": "Alternative",
+        "url": "https://music.apple.com/fr/album/disintegration-deluxe-edition/1440984569"
+      },
+      {
+        "id": "267986379",
+        "artist": "The Clash",
+        "title": "London Calling (Expanded Edition)",
+        "art": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/93/cb/20/93cb201b-154b-7b74-a10b-48fbef9b3281/888880348937.jpg/600x600bb.jpg",
+        "year": 1979,
+        "genre": "Punk",
+        "url": "https://music.apple.com/fr/album/london-calling-expanded-edition/267986379"
+      },
+      {
+        "id": "1463962813",
+        "artist": "black midi",
+        "title": "Schlagenheim",
+        "art": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/74/14/eb/7414eb0c-80d0-d30e-4f4f-4a7462ccafda/191402007350.png/600x600bb.jpg",
+        "year": 2019,
+        "genre": "Alternative",
+        "url": "https://music.apple.com/fr/album/schlagenheim/1463962813"
+      }
+    ],
+    "artists": [
+      "IDLES",
+      "Fontaines D.C.",
+      "Turnstile",
+      "Joy Division",
+      "The Cure",
+      "The Clash",
+      "Amyl and The Sniffers",
+      "Viagra Boys",
+      "black midi"
+    ]
+  },
+  {
+    "id": "france",
+    "title": "Chanson en liberté",
+    "copy": "La pop française entre textes et machines",
+    "moods": [
+      "Solaire",
+      "Calme"
+    ],
+    "links": [
+      "french",
+      "folk",
+      "paris"
+    ],
+    "albums": [
+      {
+        "id": "1440520562",
+        "artist": "Stromae",
+        "title": "Cheese",
+        "art": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/1a/12/f1/1a12f17e-7a49-339a-6cc7-285551a35b08/10UMGIM14302.rgb.jpg/600x600bb.jpg",
+        "year": 2010,
+        "genre": "Dance",
+        "url": "https://music.apple.com/fr/album/cheese/1440520562"
+      },
+      {
+        "id": "1671606871",
+        "artist": "Angèle",
+        "title": "Nonante-Cinq La Suite (Deluxe)",
+        "art": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/93/42/61/93426106-35e9-3033-f41a-35da08bcba05/22UM1IM25306.rgb.jpg/600x600bb.jpg",
+        "year": 2022,
+        "genre": "Variété française",
+        "url": "https://music.apple.com/fr/album/nonante-cinq-la-suite-deluxe/1671606871"
+      },
+      {
+        "id": "1358422128",
+        "artist": "Clara Luciani",
+        "title": "Sainte-Victoire",
+        "art": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/42/ac/d7/42acd7e0-3811-45f0-4c18-12f4bfb6ab5d/18UMGIM13762.rgb.jpg/600x600bb.jpg",
+        "year": 2018,
+        "genre": "Variété française",
+        "url": "https://music.apple.com/fr/album/sainte-victoire/1358422128"
+      },
+      {
+        "id": "1534009552",
+        "artist": "Pomme",
+        "title": "les failles cachées (halloween version)",
+        "art": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/e2/7b/62/e27b6248-e338-3a40-7510-6db70d46ec94/20UMGIM82690.rgb.jpg/600x600bb.jpg",
+        "year": 2020,
+        "genre": "Variété française",
+        "url": "https://music.apple.com/fr/album/les-failles-cach%C3%A9es-halloween-version/1534009552"
+      },
+      {
+        "id": "1325689459",
+        "artist": "Christine and the Queens",
+        "title": "Chaleur Humaine",
+        "art": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/62/2c/d5/622cd55d-5c3b-56fb-fae6-664ffca3009f/5060281618511_cover.jpg/600x600bb.jpg",
+        "year": 2014,
+        "genre": "Alternative",
+        "url": "https://music.apple.com/fr/album/chaleur-humaine/1325689459"
+      },
+      {
+        "id": "1748680728",
+        "artist": "Flavien Berger",
+        "title": "Contre-Temps",
+        "art": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/71/e3/0d/71e30d2f-17da-5713-a932-5fd4a958386c/886447146224_cover.jpg/600x600bb.jpg",
+        "year": 2018,
+        "genre": "Alternative",
+        "url": "https://music.apple.com/fr/album/contre-temps/1748680728"
+      },
+      {
+        "id": "1549194641",
+        "artist": "Feu! Chatterton",
+        "title": "Palais d'argile",
+        "art": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/67/72/63/67726374-9be5-f7f7-50bc-9f204b8c5728/20UMGIM95517.rgb.jpg/600x600bb.jpg",
+        "year": 2021,
+        "genre": "Alternative",
+        "url": "https://music.apple.com/fr/album/palais-dargile/1549194641"
+      },
+      {
+        "id": "635317424",
+        "artist": "La Femme",
+        "title": "Psycho Tropical Berlin",
+        "art": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/c9/ec/a9/c9eca926-0cb6-7d61-90d6-7c00a170f80f/3700551748198_cover.jpg/600x600bb.jpg",
+        "year": 2013,
+        "genre": "Alternative",
+        "url": "https://music.apple.com/fr/album/psycho-tropical-berlin/635317424"
+      }
+    ],
+    "artists": [
+      "Stromae",
+      "Angèle",
+      "Clara Luciani",
+      "Pomme",
+      "Christine and the Queens",
+      "Fishbach",
+      "Flavien Berger",
+      "Feu! Chatterton",
+      "La Femme"
+    ]
+  },
+  {
+    "id": "tokyo",
+    "title": "Tokyo électrique",
+    "copy": "City pop, rock japonais et mélodies d’anime",
+    "moods": [
+      "Énergique",
+      "Solaire"
+    ],
+    "links": [
+      "seoul",
+      "pop",
+      "ambient"
+    ],
+    "albums": [
+      {
+        "id": "1440758960",
+        "artist": "Hikaru Utada",
+        "title": "Utada Hikaru Single Collection Vol.1 (2014 Remastered)",
+        "art": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/1f/86/e6/1f86e623-66fb-f17a-0d64-9ae0528972a4/00600406550644.rgb.jpg/600x600bb.jpg",
+        "year": 2004,
+        "genre": "J-pop",
+        "url": "https://music.apple.com/fr/album/utada-hikaru-single-collection-vol-1-2014-remastered/1440758960"
+      },
+      {
+        "id": "1542182291",
+        "artist": "YOASOBI",
+        "title": "THE BOOK",
+        "art": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/7f/8c/90/7f8c90dd-e11f-30d5-271d-4b72eee970bd/195497666737.jpg/600x600bb.jpg",
+        "year": 2021,
+        "genre": "J-pop",
+        "url": "https://music.apple.com/fr/album/the-book/1542182291"
+      },
+      {
+        "id": "1603820296",
+        "artist": "Ado",
+        "title": "Kyougen",
+        "art": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/24/e9/c2/24e9c269-bee0-62e0-6de6-257db163ee5a/21UM1IM54074.rgb.jpg/600x600bb.jpg",
+        "year": 2022,
+        "genre": "J-pop",
+        "url": "https://music.apple.com/fr/album/kyougen/1603820296"
+      },
+      {
+        "id": "1538265733",
+        "artist": "Kenshi Yonezu",
+        "title": "STRAY SHEEP",
+        "art": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/6b/0f/0b/6b0f0b3d-e842-5ee1-83a8-1b12142a9dfd/dj.bpfbtyiy.jpg/600x600bb.jpg",
+        "year": 2020,
+        "genre": "J-pop",
+        "url": "https://music.apple.com/fr/album/stray-sheep/1538265733"
+      },
+      {
+        "id": "1538116458",
+        "artist": "King Gnu",
+        "title": "CEREMONY",
+        "art": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/c6/09/71/c609710d-85fc-8ed3-8457-ac2377a5eab0/jacket_BVCL01048B00Y_550.jpg/600x600bb.jpg",
+        "year": 2020,
+        "genre": "Alternative",
+        "url": "https://music.apple.com/fr/album/ceremony/1538116458"
+      },
+      {
+        "id": "1361503700",
+        "artist": "Nujabes",
+        "title": "Luv(sic) Hexalogy",
+        "art": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/cf/cb/2b/cfcb2b72-c7a5-b4af-e227-46d341a3e3f2/Luv_sic_Hexjaket.jpg/600x600bb.jpg",
+        "year": 2015,
+        "genre": "Hip-hop/Rap",
+        "url": "https://music.apple.com/fr/album/luv-sic-hexalogy/1361503700"
+      },
+      {
+        "id": "1591437245",
+        "artist": "Mariya Takeuchi",
+        "title": "VARIETY - 30th Anniversary Edition",
+        "art": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/c9/8c/a6/c98ca691-2006-6116-81f6-52ec22f5e25c/825646183807.jpg/600x600bb.jpg",
+        "year": 2014,
+        "genre": "J-pop",
+        "url": "https://music.apple.com/fr/album/variety-30th-anniversary-edition/1591437245"
+      },
+      {
+        "id": "1714304663",
+        "artist": "Ichiko Aoba",
+        "title": "Windswept Adan",
+        "art": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/fa/fa/0d/fafa0dd1-dda3-0b1d-077e-8ed879031092/143997.jpg/600x600bb.jpg",
+        "year": 2020,
+        "genre": "Alternative",
+        "url": "https://music.apple.com/fr/album/windswept-adan/1714304663"
+      },
+      {
+        "id": "1434005560",
+        "artist": "RADWIMPS",
+        "title": "Your Name.",
+        "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/56/b3/8c/56b38c05-1728-402c-016c-c1e4b0635be8/4988031167618_cover.jpg/600x600bb.jpg",
+        "year": 2016,
+        "genre": "Rock",
+        "url": "https://music.apple.com/fr/album/your-name/1434005560"
+      }
+    ],
+    "artists": [
+      "Hikaru Utada",
+      "YOASOBI",
+      "Ado",
+      "Kenshi Yonezu",
+      "King Gnu",
+      "Nujabes",
+      "Mariya Takeuchi",
+      "Ichiko Aoba",
+      "RADWIMPS"
+    ]
+  },
+  {
+    "id": "seoul",
+    "title": "Séoul en stéréo",
+    "copy": "K-pop, chorégraphies rythmiques et R&B coréen",
+    "moods": [
+      "Énergique",
+      "Dansant"
+    ],
+    "links": [
+      "tokyo",
+      "pop",
+      "club"
+    ],
+    "albums": [
+      {
+        "id": "1599362484",
+        "artist": "BTS",
+        "title": "MAP OF THE SOUL : 7",
+        "art": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/bd/68/9b/bd689bf2-ef25-4973-7ecd-7eb4965019c5/195081034713_Cover.jpg/600x600bb.jpg",
+        "year": 2020,
+        "genre": "K-pop",
+        "url": "https://music.apple.com/fr/album/map-of-the-soul-7/1599362484"
+      },
+      {
+        "id": "1533894050",
+        "artist": "BLACKPINK",
+        "title": "THE ALBUM",
+        "art": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/c3/64/46/c364465f-6271-8aae-93a8-b9979d2befe5/20UMGIM82075.rgb.jpg/600x600bb.jpg",
+        "year": 2020,
+        "genre": "K-pop",
+        "url": "https://music.apple.com/fr/album/the-album/1533894050"
+      },
+      {
+        "id": "1686489462",
+        "artist": "Stray Kids",
+        "title": "5-STAR",
+        "art": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/5a/3b/1e/5a3b1e2f-1b70-a4b0-6d4d-a33a770f361f/738676860696_Cover.jpg/600x600bb.jpg",
+        "year": 2023,
+        "genre": "K-pop",
+        "url": "https://music.apple.com/fr/album/5-star/1686489462"
+      },
+      {
+        "id": "1591509653",
+        "artist": "TWICE",
+        "title": "Formula of Love: O+T=<3",
+        "art": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/87/f5/e0/87f5e0de-c909-f4e6-9621-123565dfbc80/738676858440_Cover.jpg/600x600bb.jpg",
+        "year": 2021,
+        "genre": "K-pop",
+        "url": "https://music.apple.com/fr/album/formula-of-love-o-t-3/1591509653"
+      },
+      {
+        "id": "1766620383",
+        "artist": "Red Velvet",
+        "title": "Chill Kill - The 3rd Album",
+        "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/52/a6/db/52a6dbad-8427-9b5c-e90f-34974cc5e3d0/00888735945847_Cover.jpg/600x600bb.jpg",
+        "year": 2023,
+        "genre": "K-pop",
+        "url": "https://music.apple.com/fr/album/chill-kill-the-3rd-album/1766620383"
+      },
+      {
+        "id": "1773694541",
+        "artist": "aespa",
+        "title": "Armageddon - The 1st Album",
+        "art": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/50/7e/e0/507ee09f-ccfd-1e3c-af90-ca5e92b1221b/00888735949869_Cover.jpg/600x600bb.jpg",
+        "year": 2024,
+        "genre": "K-pop",
+        "url": "https://music.apple.com/fr/album/armageddon-the-1st-album/1773694541"
+      },
+      {
+        "id": "1229073300",
+        "artist": "IU",
+        "title": "Palette",
+        "art": "https://is1-ssl.mzstatic.com/image/thumb/Music123/v4/94/ec/24/94ec2442-5add-d1ca-5eba-37f1298abfbc/cover_KM0005225_1.jpg/600x600bb.jpg",
+        "year": 2017,
+        "genre": "K-pop",
+        "url": "https://music.apple.com/fr/album/palette/1229073300"
+      },
+      {
+        "id": "979878364",
+        "artist": "EXO",
+        "title": "The 2nd Album ‘EXODUS’",
+        "art": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/5b/b4/90/5bb490f9-4db6-44be-7183-b6e844ec75db/EXO_2_EXODUS_KORver.jpg/600x600bb.jpg",
+        "year": 2015,
+        "genre": "K-pop",
+        "url": "https://music.apple.com/fr/album/the-2nd-album-exodus/979878364"
+      },
+      {
+        "id": "1695951888",
+        "artist": "NewJeans",
+        "title": "NewJeans 2nd EP 'Get Up'",
+        "art": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/d3/4b/7e/d34b7e1e-af3b-43b6-2949-7a8c652a1bc9/196922462726_Cover.jpg/600x600bb.jpg",
+        "year": 2023,
+        "genre": "K-pop",
+        "url": "https://music.apple.com/fr/album/newjeans-2nd-ep-get-up/1695951888"
+      }
+    ],
+    "artists": [
+      "BTS",
+      "BLACKPINK",
+      "Stray Kids",
+      "TWICE",
+      "Red Velvet",
+      "aespa",
+      "IU",
+      "EXO",
+      "NewJeans"
+    ]
+  },
+  {
+    "id": "classic",
+    "title": "L’âge des amplis",
+    "copy": "Des harmonies sixties aux grands albums de rock",
+    "moods": [
+      "Énergique",
+      "Rêveur"
+    ],
+    "links": [
+      "psych",
+      "alt",
+      "heavy"
+    ],
+    "albums": [
+      {
+        "id": "1065975633",
+        "artist": "Pink Floyd",
+        "title": "The Wall",
+        "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/3e/17/ec/3e17ec6d-f980-c64f-19e0-a6fd8bbf0c10/886445635850.jpg/600x600bb.jpg",
+        "year": 1979,
+        "genre": "Rock",
+        "url": "https://music.apple.com/fr/album/the-wall/1065975633"
+      },
+      {
+        "id": "580708175",
+        "artist": "Led Zeppelin",
+        "title": "Led Zeppelin IV (Remastered)",
+        "art": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/5c/15/9b/5c159b27-95ca-b9a7-84e3-28e795fffd39/dj.kvkrpptq.jpg/600x600bb.jpg",
+        "year": 1971,
+        "genre": "Rock",
+        "url": "https://music.apple.com/fr/album/led-zeppelin-iv-remastered/580708175"
+      },
+      {
+        "id": "594061854",
+        "artist": "Fleetwood Mac",
+        "title": "Rumours",
+        "art": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/4d/13/ba/4d13bac3-d3d5-7581-2c74-034219eadf2b/081227970949.jpg/600x600bb.jpg",
+        "year": 1977,
+        "genre": "Rock",
+        "url": "https://music.apple.com/fr/album/rumours/594061854"
+      },
+      {
+        "id": "1347895593",
+        "artist": "David Bowie",
+        "title": "Low (2017 Remaster)",
+        "art": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/f7/49/2d/f7492da6-164e-b023-4b17-937329c35458/190295842895.jpg/600x600bb.jpg",
+        "year": 1977,
+        "genre": "Rock",
+        "url": "https://music.apple.com/fr/album/low-2017-remaster/1347895593"
+      },
+      {
+        "id": "1474815798",
+        "artist": "The Beatles",
+        "title": "Abbey Road (2019 Mix)",
+        "art": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/48/53/43/485343e3-dd6a-0034-faec-f4b6403f8108/13UMGIM63890.rgb.jpg/600x600bb.jpg",
+        "year": 1969,
+        "genre": "Rock",
+        "url": "https://music.apple.com/fr/album/abbey-road-2019-mix/1474815798"
+      },
+      {
+        "id": "1500642838",
+        "artist": "The Rolling Stones",
+        "title": "Let It Bleed (Remastered 2019)",
+        "art": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/69/64/67/696467fe-9ed1-b65e-1016-a10d07e6464d/20UMGIM14087.rgb.jpg/600x600bb.jpg",
+        "year": 1969,
+        "genre": "Rock",
+        "url": "https://music.apple.com/fr/album/let-it-bleed-remastered-2019/1500642838"
+      },
+      {
+        "id": "6781023399",
+        "artist": "Queen",
+        "title": "A Night At The Opera",
+        "art": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/dd/86/92/dd86925d-484d-8ee7-3985-ef3264214269/602527644264.jpg/600x600bb.jpg",
+        "year": 1975,
+        "genre": "Rock",
+        "url": "https://music.apple.com/fr/album/a-night-at-the-opera/6781023399"
+      },
+      {
+        "id": "344594129",
+        "artist": "Jimi Hendrix",
+        "title": "Blues",
+        "art": "https://is1-ssl.mzstatic.com/image/thumb/Music/42/46/64/mzi.iizkzlsy.jpg/600x600bb.jpg",
+        "year": 1994,
+        "genre": "Blues",
+        "url": "https://music.apple.com/fr/album/blues/344594129"
+      },
+      {
+        "id": "1533659667",
+        "artist": "Black Sabbath",
+        "title": "Paranoid",
+        "art": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/93/74/16/93741672-cedb-1850-dcd9-113a374336d6/4050538642872.jpg/600x600bb.jpg",
+        "year": 1970,
+        "genre": "Rock",
+        "url": "https://music.apple.com/fr/album/paranoid/1533659667"
+      }
+    ],
+    "artists": [
+      "Pink Floyd",
+      "Led Zeppelin",
+      "Fleetwood Mac",
+      "David Bowie",
+      "The Beatles",
+      "The Rolling Stones",
+      "Queen",
+      "Jimi Hendrix",
+      "Black Sabbath"
+    ]
+  }
+]

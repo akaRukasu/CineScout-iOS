@@ -7,7 +7,7 @@ struct ArtistsView: View {
     var body: some View {
         ScrollView {
             LazyVStack(alignment: .leading, spacing: 20) {
-                PageTitle(tag: "Les affinités", title: "Artistes")
+                PageTitle(tag: "Chaque piste compte", title: "Explorer")
                 HStack {
                     Image(systemName: "magnifyingglass").foregroundStyle(.secondary)
                     TextField("Artiste, groupe ou album", text: $room.searchTerm)
@@ -25,6 +25,19 @@ struct ArtistsView: View {
                 }
                 .disabled(room.searchTerm.key.isEmpty || room.finding)
                 .opacity(room.searchTerm.key.isEmpty ? 0.6 : 1)
+                if !room.searchTerm.key.isEmpty {
+                    HStack {
+                        Button {
+                            room.pin(room.searchTerm)
+                        } label: { Label(room.pinned(room.searchTerm) ? "Retirer des repères" : "Artiste repère", systemImage: room.pinned(room.searchTerm) ? "star.fill" : "star") }
+                        .disabled(room.ban.matches(room.searchTerm))
+                        Spacer()
+                        Button {
+                            if room.muted.contains(where: { $0.key == room.searchTerm.key }) { room.unmute(room.searchTerm) }
+                            else { room.mute(room.searchTerm) }
+                        } label: { Label(room.muted.contains(where: { $0.key == room.searchTerm.key }) ? "Réafficher" : "Masquer l’artiste", systemImage: "eye.slash") }
+                    }.font(.footnote.weight(.semibold))
+                }
                 if !room.artists.isEmpty {
                     Text("À partir de tes goûts").font(.headline)
                     ScrollView(.horizontal) {
@@ -48,7 +61,7 @@ struct ArtistsView: View {
                         .font(.subheadline).foregroundStyle(.secondary)
                     if room.artists.isEmpty {
                         Text("Points de départ").font(.headline)
-                        ForEach(room.base.prefix(4)) { album in
+                        ForEach(room.picks.prefix(6).map(\.album)) { album in
                             Button {
                                 room.searchTerm = album.artist
                                 search(true)
@@ -145,10 +158,10 @@ struct PressView: View {
                 if category != 2 {
                     Divider()
                     Text("Dans le fil de Pitchfork").font(.title3.bold())
-                    if room.headlines.isEmpty {
+                    if room.feed.isEmpty {
                         Text(room.updating ? "Chargement en cours…" : "Fil temporairement indisponible.").foregroundStyle(.secondary)
                     }
-                    ForEach(room.headlines.filter { category == 0 || $0.review.kind != .review }.prefix(15)) { entry in
+                    ForEach(room.feed.filter { category == 0 || $0.review.kind != .review }.prefix(15)) { entry in
                         Link(destination: entry.review.link) {
                             HStack {
                                 VStack(alignment: .leading, spacing: 5) {
@@ -166,27 +179,5 @@ struct PressView: View {
                     .font(.footnote).foregroundStyle(.secondary)
             }.padding(.horizontal, 22).padding(.vertical, 16)
         }.roomSurface().refreshable { room.reload() }
-    }
-}
-
-struct ShelfView: View {
-    @EnvironmentObject private var room: ListeningRoom
-    var body: some View {
-        ScrollView {
-            LazyVStack(alignment: .leading, spacing: 20) {
-                PageTitle(tag: "Mes disques", title: "À écouter")
-                if room.favoriteAlbums.isEmpty {
-                    ContentUnavailableView("Aucun disque de côté", systemImage: "bookmark", description: Text("Le marque-page garde un album sur cet iPhone. Tu pourras l’ajouter à Apple Music depuis sa fiche."))
-                    GoldenButton(title: "Explorer la sélection", icon: "opticaldisc") { room.tab = 0 }
-                } else {
-                    Text("Tes favoris orientent les prochaines sélections.").font(.subheadline).foregroundStyle(.secondary)
-                    ForEach(room.favoriteAlbums) { album in
-                        RecordLine(album: album).contextMenu {
-                            Button("Retirer de la liste", systemImage: "bookmark.slash") { room.save(album) }
-                        }
-                    }
-                }
-            }.padding(.horizontal, 22).padding(.vertical, 16)
-        }.roomSurface()
     }
 }

@@ -42,9 +42,9 @@ capture() {
 }
 
 xcrun simctl ui "$device" appearance dark
-for screen in selection artistes presse detail compte lancement; do
+for screen in selection univers journal avis masques detail mixtape filtres lancement; do
   xcrun simctl terminate "$device" com.akarukasu.sillage || true
   xcrun simctl launch "$device" com.akarukasu.sillage "--$screen"
-  sleep 7
+  sleep 5
   capture "$screen.png"
 done

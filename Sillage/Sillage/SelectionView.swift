@@ -5,116 +5,122 @@ struct SelectionView: View {
     @Environment(\.accessibilityReduceMotion) var reduceMotion
     @State private var offset = 0
     var items: [Suggestion] { Array(room.picks.prefix(10)) }
-    var selected: Suggestion? { items.isEmpty ? nil : items[offset % max(1, items.count)] }
+    var selected: Suggestion? { items.isEmpty ? nil : items[offset % items.count] }
 
     var body: some View {
         ZStack {
             Color.ink.ignoresSafeArea()
             if let album = selected?.album {
-                GeometryReader { proxy in
-                    Cover(album: album).frame(width: proxy.size.width * 1.15)
-                        .blur(radius: 66).opacity(0.65)
-                        .offset(x: -proxy.size.width * 0.075, y: -70)
+                GeometryReader { geo in
+                    Cover(album: album).frame(width: geo.size.width * 1.24)
+                        .blur(radius: 64).opacity(0.58).offset(x: -geo.size.width * 0.1, y: -94)
                         .mask(LinearGradient(colors: [.white, .white, .clear], startPoint: .top, endPoint: .bottom))
                 }.ignoresSafeArea().allowsHitTesting(false)
             }
             ScrollView {
-                VStack(spacing: 24) {
+                VStack(alignment: .leading, spacing: 22) {
                     HStack(spacing: 10) {
                         Image(systemName: "waveform").font(.title2.bold()).foregroundStyle(Color.honey)
                         Text("Sillage").font(.system(size: 30, weight: .black, design: .rounded)).italic().tracking(-1.3)
                         Spacer()
-                        RoundButton(title: "Filtrer", icon: "slider.horizontal.3", active: room.activeFilter) { room.filters = true }
-                        RoundButton(title: "Mon compte Apple Music", icon: "person.crop.circle", active: room.snapshot.state == .account) { room.account = true }
-                    }.padding(.horizontal, 22)
+                        RoundButton(title: "Filtres", icon: "slider.horizontal.3", active: room.activeFilter) { room.filters = true }
+                        RoundButton(title: "Apple Music", icon: "person.crop.circle", active: room.snapshot.state == .account) { room.account = true }
+                    }.padding(.horizontal, 20)
+                    HStack {
+                        Text("Ta rotation").font(.system(.title, design: .serif, weight: .bold))
+                        Spacer()
+                        Button { offset = 0; room.shuffle() } label: {
+                            Label("Renouveler", systemImage: "shuffle").font(.footnote.weight(.semibold))
+                        }.frame(minHeight: 40)
+                    }.padding(.horizontal, 21)
                     if let item = selected {
                         hero(item)
+                        HStack(spacing: 12) {
+                            Button { room.buildTape() } label: {
+                                VStack(alignment: .leading, spacing: 6) {
+                                    Image(systemName: "music.note.list").font(.title2).foregroundStyle(Color.honey)
+                                    Text("Ma mixtape").font(.headline)
+                                    Text("Jusqu’à 10 titres").font(.caption).foregroundStyle(.secondary)
+                                }.frame(maxWidth: .infinity, alignment: .leading).padding(15)
+                                    .background(Color.honey.opacity(0.115), in: RoundedRectangle(cornerRadius: 19))
+                            }
+                            Button { room.tab = 2 } label: {
+                                VStack(alignment: .leading, spacing: 6) {
+                                    Image(systemName: "circle.hexagongrid.fill").font(.title2).foregroundStyle(.mint)
+                                    Text("Les univers").font(.headline)
+                                    Text("\(room.guides.count) scènes musicales").font(.caption).foregroundStyle(.secondary)
+                                }.frame(maxWidth: .infinity, alignment: .leading).padding(15)
+                                    .background(Color.mint.opacity(0.1), in: RoundedRectangle(cornerRadius: 19))
+                            }
+                        }.buttonStyle(.plain).padding(.horizontal, 20)
+                        let other = room.picks.filter { $0.id != item.id }
+                        let close = other.filter { $0.album.relatedTo != nil || $0.album.personal == true || $0.reason.contains("comme ") }
+                        Rail(title: "À partir de tes goûts", albums: Array(close.prefix(10).map(\.album)))
+                        let unused = other.filter { choice in !close.prefix(10).contains { $0.id == choice.id } }
+                        Rail(title: "Hors de tes habitudes", albums: Array(unused.filter { $0.album.review == nil && !room.artists.contains($0.album.artist) }.prefix(12).map(\.album)))
+                        Rail(title: "Le choix de la presse", albums: Array(unused.filter { $0.album.review != nil }.prefix(10).map(\.album)))
                     } else {
                         ContentUnavailableView {
-                            Label("Le bac est vide", systemImage: "opticaldisc")
-                        } description: {
-                            Text("Change de genres ou réaffiche les albums masqués dans ton profil.")
-                        } actions: {
+                            Label("Aucun disque pour ces choix", systemImage: "opticaldisc")
+                        } description: { Text("Modifie les filtres ou tes artistes masqués.") } actions: {
                             Button("Modifier les filtres") { room.filters = true }
                         }
                     }
                     if room.snapshot.state == .guest || room.snapshot.state == .blocked {
                         Button { room.account = true } label: {
-                            HStack(spacing: 12) {
-                                Image(systemName: "music.note").font(.title3.bold())
-                                    .frame(width: 38, height: 38)
-                                    .background(LinearGradient(colors: [.pink, .red], startPoint: .top, endPoint: .bottom), in: RoundedRectangle(cornerRadius: 10))
-                                VStack(alignment: .leading, spacing: 3) {
-                                    Text("Relier Apple Music").font(.subheadline.bold())
-                                    Text("Des idées à partir de tes écoutes").font(.caption).foregroundStyle(.secondary)
-                                }
-                                Spacer()
-                                Image(systemName: "chevron.right").font(.caption.bold()).foregroundStyle(.secondary)
-                            }.padding(15)
-                            .background(.white.opacity(0.075), in: RoundedRectangle(cornerRadius: 20))
-                        }.buttonStyle(.plain).padding(.horizontal, 22)
+                            Label("Personnaliser avec Apple Music", systemImage: "music.note")
+                                .font(.subheadline.bold()).frame(maxWidth: .infinity, minHeight: 48).frosted()
+                        }.padding(.horizontal, 21)
                     }
-                    if let note = room.catalogNote {
-                        Text(note).font(.footnote).foregroundStyle(.secondary).padding(.horizontal)
-                    }
-                    let remaining = room.picks.filter { $0.id != selected?.id }
-                    Rail(title: "Pour aller plus loin", albums: Array(remaining.filter { $0.album.review == nil }.prefix(12).map(\.album)))
-                    Rail(title: "Repérés par la presse", albums: Array(remaining.map(\.album).filter { $0.review != nil }.prefix(10)))
-                    if room.updating { ProgressView("Mise à jour des sélections…").font(.caption) }
+                    if let note = room.catalogNote { Text(note).font(.footnote).foregroundStyle(.secondary).padding(.horizontal) }
+                    if room.updating { ProgressView("D’autres découvertes arrivent…").font(.caption).padding(.horizontal) }
                 }.padding(.top, 12).padding(.bottom, 30)
-            }
-            .frame(maxWidth: 650)
-            .refreshable { room.reload(); room.shuffle(); offset = 0 }
-        }
-        .onChange(of: room.genres) { _,_ in offset = 0 }
+            }.frame(maxWidth: 650).refreshable { room.reload(); room.shuffle(); offset = 0 }
+        }.onChange(of: room.filter) { _,_ in offset = 0 }
     }
 
     private func hero(_ item: Suggestion) -> some View {
         let album = item.album
-        return VStack(spacing: 0) {
-            HStack {
-                Text("DISQUE À DÉCOUVRIR").kicker()
-                Spacer()
-                Text(String(format: "%02d  /  %02d", offset % max(1, items.count) + 1, items.count))
-                    .font(.caption.monospacedDigit().weight(.medium)).foregroundStyle(.secondary)
-            }.padding(.bottom, 14)
-            Button { room.detail = album } label: { Turntable(album: album).id(album.id) }
-                .buttonStyle(.plain).accessibilityLabel("Découvrir " + album.title)
-                .accessibilityHint("Balaye vers la gauche ou la droite pour changer d’album.")
-                .accessibilityAdjustableAction { direction in move(direction == .increment ? 1 : -1) }
-                .simultaneousGesture(DragGesture(minimumDistance: 24).onEnded { value in
-                    if abs(value.translation.width) > max(45, abs(value.translation.height)) {
-                        move(value.translation.width < 0 ? 1 : -1)
+        return VStack(alignment: .leading, spacing: 0) {
+            ZStack(alignment: .bottomLeading) {
+                Cover(album: album, radius: 0).id(album.id)
+                LinearGradient(stops: [.init(color: .clear, location: 0.31), .init(color: .black.opacity(0.18), location: 0.52), .init(color: .black.opacity(0.97), location: 1)], startPoint: .top, endPoint: .bottom)
+                VStack(alignment: .leading, spacing: 5) {
+                    HStack {
+                        Text(String(format: "%02d / %02d", offset % max(1,items.count) + 1, items.count))
+                            .font(.caption.monospacedDigit().bold()).padding(.horizontal, 13).frame(height: 34)
+                            .background(.black.opacity(0.54), in: Capsule())
+                        Spacer()
+                        RoundButton(title: "Suivant", icon: "arrow.right") { move(1) }
                     }
-                })
-            HStack(alignment: .center, spacing: 8) {
-                VStack(alignment: .leading, spacing: 4) {
-                    Text(album.title).font(.system(size: 34, weight: .bold, design: .rounded)).tracking(-1.1)
-                        .lineLimit(2).minimumScaleFactor(0.68)
-                    Text(album.artist).font(.title3.weight(.medium)).foregroundStyle(.white.opacity(0.78)).lineLimit(2)
-                }
-                Spacer(minLength: 0)
-                RoundButton(title: "Album suivant", icon: "forward.end.fill") { move(1) }
-            }.padding(.top, 21)
-            HStack(spacing: 6) {
-                Image(systemName: "sparkles")
-                Text(item.reason).lineLimit(2)
-                Spacer(minLength: 0)
-            }.font(.subheadline.weight(.medium)).foregroundStyle(Color.honey).padding(.top, 10)
-            HStack(spacing: 13) {
-                RoundButton(title: "Nouvelle sélection", icon: "shuffle") {
-                    withAnimation(reduceMotion ? nil : .easeInOut(duration: 0.35)) { offset = 0; room.shuffle() }
-                }
-                GoldenButton(title: "Découvrir l’album", icon: "opticaldisc") { room.detail = album }
-                RoundButton(title: "Garder pour plus tard", icon: "bookmark") { room.save(album) }
-            }.padding(.top, 22)
-        }.padding(.horizontal, 22)
+                    Spacer()
+                    Text(album.title).font(.system(size: 34, weight: .bold, design: .rounded)).tracking(-1)
+                        .lineLimit(2).minimumScaleFactor(0.63)
+                    Text(album.artist + (album.year.map { "  ·  " + String($0) } ?? "")).font(.headline).lineLimit(1)
+                    Label(item.reason, systemImage: "sparkles").font(.footnote.weight(.medium)).foregroundStyle(Color.honey).lineLimit(2)
+                }.padding(18)
+            }.aspectRatio(1, contentMode: .fit).clipShape(RoundedRectangle(cornerRadius: 26, style: .continuous))
+                .overlay(RoundedRectangle(cornerRadius: 26).strokeBorder(.white.opacity(0.17)))
+                .contentShape(Rectangle()).onTapGesture { room.detail = album }
+                .accessibilityAction(named: "Ouvrir l’album") { room.detail = album }
+                .simultaneousGesture(DragGesture(minimumDistance: 24).onEnded { v in
+                    if abs(v.translation.width) > max(45, abs(v.translation.height)) { move(v.translation.width < 0 ? 1 : -1) }
+                }).albumMenu(album)
+            HStack(spacing: 12) {
+                RoundButton(title: "Donner mon avis", icon: "star") { room.pendingOpinion = album }
+                GoldenButton(title: "Découvrir", icon: "headphones") { room.detail = album }
+                RoundButton(title: "À écouter", icon: "bookmark") { room.save(album) }
+                Menu {
+                    Button("Déjà écouté", systemImage: "checkmark.circle") { room.review(album, stars: nil, note: "", date: .now) }
+                    Button("Plus comme ça", systemImage: "waveform") { room.tab = 1; room.find(album.artist, similar: true) }
+                    Button("Masquer ce disque", systemImage: "eye.slash") { room.hide(album) }
+                    Button("Masquer " + album.artist, systemImage: "person.crop.circle.badge.minus", role: .destructive) { room.mute(album.artist) }
+                } label: { Image(systemName: "ellipsis").frame(width: 44, height: 46).frosted() }.accessibilityLabel("Autres actions")
+            }.padding(.top, 15)
+        }.padding(.horizontal, 20)
     }
-
-    func move(_ step: Int) {
+    private func move(_ step: Int) {
         guard !items.isEmpty else { return }
-        withAnimation(reduceMotion ? nil : .easeInOut(duration: 0.3)) {
-            offset = (offset + step + items.count) % items.count
-        }
+        withAnimation(reduceMotion ? nil : .easeInOut(duration: 0.32)) { offset = (offset + step + items.count) % items.count }
     }
 }

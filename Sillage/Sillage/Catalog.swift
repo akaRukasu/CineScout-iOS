@@ -97,12 +97,45 @@ private struct Artists: Decodable {
 }
 
 enum CatalogIssue: LocalizedError {
-    case offline, rate, empty
+    case offline, rate, empty, noTracks
     var errorDescription: String? {
         switch self {
+        case .noTracks: return "Les pistes ne sont pas disponibles dans ce pays. Tu peux ouvrir directement cet album dans Musique."
         case .offline: return "Le catalogue est indisponible. Réessaie dans un instant."
         case .rate: return "Trop de recherches rapprochées. Réessaie dans une minute."
         case .empty: return "Aucun artiste correspondant. Vérifie le nom du groupe ou de l’artiste."
+        }
+    }
+}
+
+struct Cut: Decodable, Identifiable, Hashable {
+    let trackId: Int64
+    let trackName: String
+    let artistName: String
+    let collectionId: Int64
+    let trackNumber: Int?
+    let discNumber: Int?
+    let trackTimeMillis: Int?
+    let trackViewUrl: String?
+    var id: String { String(trackId) }
+    var duration: String {
+        guard let ms = trackTimeMillis else { return "—" }
+        return String(format: "%d:%02d", ms / 60000, ms / 1000 % 60)
+    }
+    var destination: URL {
+        if let text = trackViewUrl, let url = URL(string: text), url.host == "music.apple.com" { return url }
+        return URL(string: "https://music.apple.com/song/" + id)!
+    }
+}
+struct TrackReply: Decodable {
+    let results: [Row]
+    struct Row: Decodable {
+        let song: Cut?
+        init(from decoder: Decoder) throws { song = try? Cut(from: decoder) }
+    }
+    func tracks(_ id: String) -> [Cut] {
+        results.compactMap(\.song).filter { String($0.collectionId) == id }.sorted {
+            (($0.discNumber ?? 1), ($0.trackNumber ?? 0)) < (($1.discNumber ?? 1), ($1.trackNumber ?? 0))
         }
     }
 }
@@ -111,6 +144,23 @@ actor Catalog {
     static let shared = Catalog()
     private var cache = [String:[Record]]()
     private var calls = [Date]()
+    private var tracksCache = [String: [Cut]]()
+    private func reserve() throws {
+        calls.removeAll { Date().timeIntervalSince($0) > 60 }
+        guard calls.count < 19 else { throw CatalogIssue.rate }
+        calls.append(Date())
+    }
+    func tracks(_ album: Record, country: String) async throws -> [Cut] {
+        let key = country + "|" + album.id
+        if let saved = tracksCache[key] { return saved }
+        try reserve()
+        let body = try await data("https://itunes.apple.com/lookup",
+                                  ["id": album.id, "entity":"song", "country":country, "limit":"200"])
+        let tracks = try JSONDecoder().decode(TrackReply.self, from: body).tracks(album.id)
+        guard !tracks.isEmpty else { throw CatalogIssue.noTracks }
+        tracksCache[key] = tracks
+        return tracks
+    }
     nonisolated static func cover(_ input: String?) -> URL? {
         guard let input else { return nil }
         return URL(string: input.replacingOccurrences(of: "100x100bb", with: "600x600bb"))
@@ -135,9 +185,7 @@ actor Catalog {
     func search(_ term: String, country: String) async throws -> [Record] {
         let key = country + "|" + term.key
         if let result = cache[key] { return result }
-        calls.removeAll { Date().timeIntervalSince($0) > 60 }
-        guard calls.count < 19 else { throw CatalogIssue.rate }
-        calls.append(Date())
+        try reserve()
         let body = try await data("https://itunes.apple.com/search",
                                   ["term":term, "entity":"album", "media":"music", "country":country, "limit":"30"])
         let albums = try JSONDecoder().decode(ITunes.self, from: body).results.compactMap(\.record)

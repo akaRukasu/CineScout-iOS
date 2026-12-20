@@ -14,11 +14,14 @@ struct MusicRoot: View {
     @EnvironmentObject private var room: ListeningRoom
     var body: some View {
         TabView(selection: $room.tab) {
-            SelectionView().tag(0).tabItem { Label("Sélection", systemImage: "opticaldisc.fill") }
-            ArtistsView().tag(1).tabItem { Label("Artistes", systemImage: "person.2.fill") }
-            PressView().tag(2).tabItem { Label("Presse", systemImage: "newspaper.fill") }
-            ShelfView().tag(3).tabItem { Label("À écouter", systemImage: "bookmark.fill") }
+            SelectionView().tag(0).tabItem { Label("Pour toi", systemImage: "waveform") }
+            ArtistsView().tag(1).tabItem { Label("Explorer", systemImage: "magnifyingglass") }
+            WorldsView().tag(2).tabItem { Label("Univers", systemImage: "circle.hexagongrid.fill") }
+            PressView().tag(3).tabItem { Label("Presse", systemImage: "newspaper.fill") }
+            JournalView().tag(4).tabItem { Label("Journal", systemImage: "books.vertical.fill") }
         }
+        .sheet(item: $room.pendingOpinion) { album in OpinionForm(album: album) }
+        .sheet(isPresented: $room.tape, onDismiss: { room.focusedGuide = nil }) { TapeView() }
         .sheet(item: $room.detail) { album in AlbumView(album: album) }
         .sheet(isPresented: $room.account) { AccountView() }
         .sheet(isPresented: $room.filters) { TasteView() }
@@ -105,47 +108,6 @@ struct Cover: View {
     }
 }
 
-struct Turntable: View {
-    let album: Record
-    @Environment(\.accessibilityReduceMotion) var reduceMotion
-    @State private var entered = false
-    var body: some View {
-        GeometryReader { proxy in
-            let side = min(proxy.size.width * 0.746, proxy.size.height)
-            let slip = (proxy.size.width - side) / 2
-            ZStack {
-                ZStack {
-                    Circle().fill(AngularGradient(colors: [.black, .white.opacity(0.30), .black, .black,
-                                                            .white.opacity(0.28), .black, .black], center: .center))
-                        .background(.black, in: Circle())
-                    Canvas { ctx, size in
-                        for i in 1...58 {
-                            let inset = size.width * (0.008 + CGFloat(i) * 0.0058)
-                            let path = Path(ellipseIn: CGRect(origin: .zero, size: size).insetBy(dx: inset, dy: inset))
-                            ctx.stroke(path, with: .color(.white.opacity(i % 9 == 0 ? 0.26 : 0.085)), lineWidth: 0.6)
-                        }
-                    }
-                    Circle().strokeBorder(.white.opacity(0.3), lineWidth: 1)
-                    Circle().fill(Color.honey.gradient).frame(width: side * 0.30)
-                    Image(systemName: "waveform").foregroundStyle(Color.ink).offset(y: -side * 0.075)
-                    Circle().fill(.black).frame(width: side * 0.029)
-                }
-                .frame(width: side * 0.97, height: side * 0.97)
-                .rotationEffect(.degrees(entered || reduceMotion ? 0 : -62))
-                .offset(x: entered || reduceMotion ? slip : -slip)
-                Cover(album: album, radius: 11)
-                    .frame(width: side, height: side)
-                    .shadow(color: .black.opacity(0.5), radius: 18, y: 12)
-                    .offset(x: -slip)
-            }
-            .frame(width: proxy.size.width, height: proxy.size.height)
-        }
-        .aspectRatio(1.34, contentMode: .fit)
-        .onAppear { withAnimation(.spring(duration: 0.82, bounce: 0.12)) { entered = true } }
-        .accessibilityHidden(true)
-    }
-}
-
 struct SmallRecord: View {
     let album: Record
     @EnvironmentObject private var room: ListeningRoom
@@ -156,7 +118,7 @@ struct SmallRecord: View {
                 Text(album.title).font(.subheadline.bold()).lineLimit(1)
                 Text(album.artist).font(.caption).foregroundStyle(.secondary).lineLimit(1)
             }.frame(width: 141, alignment: .leading).contentShape(Rectangle())
-        }.buttonStyle(.plain)
+        }.buttonStyle(.plain).albumMenu(album)
     }
 }
 
@@ -191,6 +153,10 @@ struct RecordLine: View {
                     if showPress, let review = album.review {
                         Text("Pitchfork  ·  " + review.label).font(.caption.bold()).foregroundStyle(Color.honey)
                         if let rating = review.readerLabel { Text(rating).font(.caption2).foregroundStyle(.secondary) }
+                    } else if room.ban.matches(album.artist) {
+                        Label("Artiste masqué", systemImage: "eye.slash").font(.caption).foregroundStyle(.secondary)
+                    } else if let opinion = room.entry(album), let stars = opinion.stars {
+                        Text(String(repeating: "★", count: stars)).font(.caption).foregroundStyle(Color.honey)
                     } else if room.known(album) {
                         Label("Déjà connu", systemImage: "checkmark.circle").font(.caption).foregroundStyle(Color.honey)
                     } else {
@@ -200,7 +166,7 @@ struct RecordLine: View {
                 Spacer(minLength: 0)
                 Image(systemName: "chevron.right").font(.caption.bold()).foregroundStyle(.tertiary)
             }.contentShape(Rectangle())
-        }.buttonStyle(.plain)
+        }.buttonStyle(.plain).albumMenu(album)
     }
 }
 

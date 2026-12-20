@@ -1,5 +1,11 @@
 import Foundation
 
+private let normalizedAlbums: NSCache<NSString, NSString> = {
+    let cache = NSCache<NSString, NSString>()
+    cache.countLimit = 4096
+    return cache
+}()
+
 extension String {
     var key: String {
         folding(options: [.diacriticInsensitive, .caseInsensitive, .widthInsensitive],
@@ -8,10 +14,13 @@ extension String {
             .filter { !$0.isEmpty }.joined(separator: " ")
     }
     var albumKey: String {
+        if let hit = normalizedAlbums.object(forKey: self as NSString) { return hit as String }
         let base = replacingOccurrences(of: #"(?i)\s*[\[(](?:[^\])]*\b(?:deluxe|expanded|remaster(?:ed)?|anniversary|bonus|legacy|edition|édition|explicit|special|super deluxe)\b[^\])]*)[\])]\s*$"#,
                                       with: "", options: .regularExpression)
         let reduced = base.replacingOccurrences(of: #"(?i)\s+-\s+(?:deluxe|expanded|remaster(?:ed)?|bonus tracks|anniversary).*"#, with: "", options: .regularExpression).key
-        return reduced.isEmpty ? key : reduced
+        let value = reduced.isEmpty ? key : reduced
+        normalizedAlbums.setObject(value as NSString, forKey: self as NSString)
+        return value
     }
     var genreKey: String {
         switch key {
@@ -119,6 +128,7 @@ struct Suggestion: Identifiable {
     var album: Record
     let reason: String
     let rank: Double
+    var reasons: [String] = []
     var id: String { album.id }
 }
 
@@ -173,47 +183,4 @@ enum Discovery {
         return unique
     }
 
-    static func rank(_ items: [Record], taste: Taste, excluded: Set<String>,
-                     recent: Set<String>, freshArtists: Bool, genres: Set<String>,
-                     seed: Int, limit: Int = 40) -> [Suggestion] {
-        let maxGenre = max(1, taste.genres.values.max() ?? 1)
-        var pool = [Suggestion]()
-        for a in merge(items) {
-            let artist = a.artist.key
-            guard !excluded.contains(a.key), !taste.contains(a),
-                  !freshArtists || taste.artists[artist] == nil,
-                  genres.isEmpty || genres.contains(a.genre.genreKey) else { continue }
-            let affinity = (taste.genres[a.genre.genreKey] ?? 0) / maxGenre
-            let familiar = taste.artists[artist] != nil
-            let hash = (a.key + String(seed)).utf8.reduce(UInt64(5381)) { ($0 &* 33) ^ UInt64($1) }
-            let mix = (hash ^ (hash >> 23)) &* 11400714819323198485
-            var value = Double(mix % 1600) / 100 + sqrt(affinity) * 21
-            value += a.review?.weight ?? 0
-            value += a.personal == true ? 33 : 0
-            value += a.relatedTo != nil ? 37 : 0
-            value += familiar ? 3 : 7
-            if recent.contains(a.key) { value -= 95 }
-            let reason: String
-            if let source = a.relatedTo { reason = "Dans le sillage de " + source }
-            else if a.personal == true { reason = "Suggéré par ton compte Apple Music" }
-            else if affinity > 0 { reason = a.genre + " dans tes écoutes" }
-            else if let review = a.review { reason = "Pitchfork  ·  " + review.label }
-            else if familiar { reason = "Un autre disque de " + a.artist }
-            else { reason = "Dans les classements Apple Music" }
-            pool.append(Suggestion(album: a, reason: reason, rank: value))
-        }
-        var result = [Suggestion]()
-        var artists = Set<String>()
-        var genreCounts = [String:Int]()
-        func adjusted(_ item: Suggestion) -> Double {
-            item.rank - Double(genreCounts[item.album.genre.genreKey, default: 0]) * 5
-        }
-        while result.count < limit, let i = pool.indices.max(by: { adjusted(pool[$0]) < adjusted(pool[$1]) }) {
-            let choice = pool.remove(at: i)
-            guard artists.insert(choice.album.artist.key).inserted else { continue }
-            result.append(choice)
-            genreCounts[choice.album.genre.genreKey, default: 0] += 1
-        }
-        return result
-    }
 }

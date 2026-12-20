@@ -6,6 +6,7 @@ struct AlbumView: View {
     @EnvironmentObject private var room: ListeningRoom
     @Environment(\.dismiss) var dismiss
     @State private var failure: String?
+    @State private var opinion = false
     var body: some View {
         NavigationStack {
             ScrollView {
@@ -18,6 +19,7 @@ struct AlbumView: View {
                         Text([album.genre, album.year.map { String($0) }].compactMap { $0 }.joined(separator: "  ·  "))
                             .font(.subheadline).foregroundStyle(Color.honey)
                     }.multilineTextAlignment(.center).frame(maxWidth: .infinity)
+                    OpinionBar(album: album) { opinion = true }
                     if room.added.contains(album.key) {
                         Label("Ajout confirmé par Apple Music", systemImage: "checkmark.circle.fill")
                             .foregroundStyle(.green).font(.headline).frame(maxWidth: .infinity)
@@ -37,11 +39,17 @@ struct AlbumView: View {
                     Link(destination: album.destination) {
                         Label("Ouvrir dans Apple Music", systemImage: "arrow.up.right.square").font(.subheadline.bold()).frame(maxWidth: .infinity, minHeight: 44)
                     }
-                    if let related = album.relatedTo {
+                    if !room.why(album).isEmpty {
+                        Text("POURQUOI CE DISQUE ?").kicker()
+                        ForEach(room.why(album), id: \.self) { reason in
+                            Label(reason, systemImage: "sparkle").font(.subheadline)
+                        }
+                    } else if let related = album.relatedTo, !room.ban.matches(related) {
                         Label("Proposé à partir de " + related, systemImage: "waveform").font(.headline)
                     } else if album.personal == true {
                         Label("Sélectionné par Apple Music pour ton compte", systemImage: "sparkles").font(.headline)
                     }
+                    TrackList(album: album)
                     if let note = album.note {
                         Text("À L’OREILLE").kicker()
                         Text(note).lineSpacing(4).foregroundStyle(.white.opacity(0.86))
@@ -70,6 +78,17 @@ struct AlbumView: View {
                     } label: {
                         Label("Artistes proches de " + album.artist, systemImage: "person.2").frame(minHeight: 44)
                     }
+                    if !room.ban.matches(album.artist) {
+                        Button { room.pin(album.artist) } label: {
+                            Label(room.pinned(album.artist) ? "Retirer de mes repères" : "Faire de cet artiste un repère", systemImage: "star").frame(minHeight: 44)
+                        }
+                        Button(role: .destructive) {
+                            room.mute(album.artist)
+                            dismiss()
+                        } label: { Label("Masquer " + album.artist, systemImage: "person.crop.circle.badge.minus").frame(minHeight: 44) }
+                    } else if room.muted.contains(where: { $0.key == album.artist.key }) {
+                        Button("Réafficher cet artiste") { room.unmute(album.artist) }
+                    }
                     if !room.hidden.contains(album.key) {
                         Button {
                             room.hide(album)
@@ -81,6 +100,7 @@ struct AlbumView: View {
                 }.padding(.horizontal, 22).padding(.bottom, 30)
             }
             .roomSurface()
+            .sheet(isPresented: $opinion) { OpinionForm(album: album) }
             .navigationTitle("L’album").navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) { Button("Fermer") { dismiss() } }
@@ -135,6 +155,7 @@ struct AccountView: View {
                     Link("Flux de critiques Pitchfork", destination: URL(string: "https://pitchfork.com/info/rss/")!)
                 }
                 Section("Tes choix") {
+                    NavigationLink("Artistes masqués et repères") { ManageArtists() }
                     LabeledContent("Albums masqués", value: String(room.hidden.count))
                     if !room.hidden.isEmpty { Button("Réafficher ces albums") { room.resetHidden() } }
                     if state == .device || state == .account {
@@ -142,7 +163,7 @@ struct AccountView: View {
                     }
                 }
                 Section("Comment sont choisis les disques ?") {
-                    Text("Sillage croise les genres les plus présents, les fréquences d’écoute, tes favoris et les artistes similaires disponibles. Il privilégie les albums distingués et varie les artistes. Les albums déjà repérés, gardés ou masqués sont écartés de la sélection.")
+                    Text("Sillage croise les genres les plus présents, les fréquences d’écoute, tes notes personnelles, tes repères et les scènes musicales voisines. Il privilégie les albums distingués et varie les artistes. Les albums déjà repérés, gardés ou masqués sont écartés de la sélection.")
                     Text("L’historique fourni par Apple peut être partiel. Les données de ta bibliothèque sont analysées sur cet appareil. Tes favoris et tes choix d’affichage restent enregistrés localement.")
                 }.font(.footnote).foregroundStyle(.secondary)
             }
@@ -156,43 +177,6 @@ struct AccountView: View {
         case .blocked: return "Apple Music est désactivé pour Sillage. Tu peux continuer avec les favoris et la recherche."
         case .device: return "Seule la bibliothèque accessible sur cet appareil est utilisée. Les services du compte nécessitent une connexion, un accès Apple Music et une signature compatible avec MusicKit."
         case .account: return "Les albums identifiés dans la bibliothèque et les écoutes transmises par Apple sont exclus de la sélection."
-        }
-    }
-}
-
-struct TasteView: View {
-    @EnvironmentObject private var room: ListeningRoom
-    @Environment(\.dismiss) var dismiss
-    @State private var values = Set<String>()
-    @State private var newOnly = false
-    var body: some View {
-        NavigationStack {
-            List {
-                Section {
-                    Toggle("Artistes inconnus uniquement", isOn: $newOnly)
-                } footer: {
-                    Text("Écarte les artistes déjà présents dans les écoutes accessibles et tes favoris.")
-                }
-                Section("Genres · au moins un") {
-                    ForEach(room.availableGenres, id: \.self) { genre in
-                        Button {
-                            if !values.insert(genre.genreKey).inserted { values.remove(genre.genreKey) }
-                        } label: {
-                            HStack {
-                                Text(genre).foregroundStyle(.white)
-                                Spacer()
-                                Image(systemName: values.contains(genre.genreKey) ? "checkmark.circle.fill" : "circle")
-                            }
-                        }
-                    }
-                }
-            }
-            .navigationTitle("Affiner la sélection").navigationBarTitleDisplayMode(.inline)
-            .toolbar {
-                ToolbarItem(placement: .cancellationAction) { Button("Effacer") { values = []; newOnly = false } }
-                ToolbarItem(placement: .confirmationAction) { Button("Valider") { room.filter(values, fresh: newOnly); dismiss() } }
-            }
-            .onAppear { values = room.genres; newOnly = room.onlyNew }
         }
     }
 }
