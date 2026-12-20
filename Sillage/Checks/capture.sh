@@ -35,14 +35,14 @@ capture() {
   for attempt in 1 2 3 4; do
     xcrun simctl io "$device" screenshot "$path"
     if "$preview_root/check-screenshot" "$path"; then return 0; fi
-    sleep 5
+    sleep 7
   done
   echo "The simulator did not render $1."
   return 1
 }
 
 xcrun simctl ui "$device" appearance dark
-for screen in selection univers journal avis masques detail mixtape filtres lancement; do
+for screen in selection explorer melange playlists intelligente ecoute titres journal lancement; do
   xcrun simctl terminate "$device" com.akarukasu.sillage || true
   xcrun simctl launch "$device" com.akarukasu.sillage "--$screen"
   sleep 5

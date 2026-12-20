@@ -154,6 +154,9 @@ final class PlaylistStudio: ObservableObject {
             if result.isEmpty { cloudNote = "Aucune playlist accessible dans Musique." }
         } catch { if token == cloudToken { cloudNote = error.localizedDescription } }
     }
+    func resumeLibrary() {
+        if MusicAuthorization.currentStatus == .authorized, UserDefaults.standard.bool(forKey:"studioLibraryAccess") { Task { await useLibrary() } }
+    }
     func useLibrary() async {
         guard !loadBusy else { return }
         let token = cloudToken
@@ -162,6 +165,7 @@ final class PlaylistStudio: ObservableObject {
         do {
             let tracks = try await AppleLists.libraryTracks()
             guard token == cloudToken else { return }
+            UserDefaults.standard.set(true, forKey:"studioLibraryAccess")
             local = tracks
             libraryCount = tracks.count
             if tracks.isEmpty { cloudNote = "Aucun morceau accessible sur cet appareil." }
@@ -170,6 +174,7 @@ final class PlaylistStudio: ObservableObject {
     }
     func disconnect() {
         cloudToken = UUID()
+        UserDefaults.standard.removeObject(forKey:"studioLibraryAccess")
         apple = []; local = []; libraryCount = 0
         cloudBusy = false; loadBusy = false; cloudNote = nil
         reindex()

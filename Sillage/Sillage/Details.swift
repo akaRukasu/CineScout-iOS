@@ -72,6 +72,7 @@ struct AlbumView: View {
                         }
                     }
                     Button {
+                        room.openNeighbors = true
                         room.tab = 1
                         room.find(album.artist, similar: true)
                         dismiss()

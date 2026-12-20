@@ -12,14 +12,30 @@ struct SillageApp: App {
 
 struct MusicRoot: View {
     @EnvironmentObject private var room: ListeningRoom
+    @Environment(\.scenePhase) private var scenePhase
+    var body: some View {
+        StudioShell(studio: room.studio)
+            .onChange(of: scenePhase) { _, phase in if phase == .active { room.studio.refresh() } }
+            .onReceive(NotificationCenter.default.publisher(for: .NSCalendarDayChanged)) { _ in room.studio.refresh() }
+            .environmentObject(room.studio)
+            .environment(\.locale, Locale(identifier: "fr_FR"))
+    }
+}
+
+struct StudioShell: View {
+    @EnvironmentObject private var room: ListeningRoom
+    @ObservedObject var studio: PlaylistStudio
     var body: some View {
         TabView(selection: $room.tab) {
             SelectionView().tag(0).tabItem { Label("Pour toi", systemImage: "waveform") }
-            ArtistsView().tag(1).tabItem { Label("Explorer", systemImage: "magnifyingglass") }
-            WorldsView().tag(2).tabItem { Label("Univers", systemImage: "circle.hexagongrid.fill") }
-            PressView().tag(3).tabItem { Label("Presse", systemImage: "newspaper.fill") }
+            ExploreHub().tag(1).tabItem { Label("Explorer", systemImage: "magnifyingglass") }
+            PlaylistHome().tag(2).tabItem { Label("Playlists", systemImage: "music.note.list") }
+            WorldsView().tag(3).tabItem { Label("Univers", systemImage: "circle.hexagongrid.fill") }
             JournalView().tag(4).tabItem { Label("Journal", systemImage: "books.vertical.fill") }
         }
+        .sheet(item: $studio.showing) { item in ListDetail(initial: item) }
+        .sheet(item: $studio.editing) { item in RuleEditor(original: item) }
+        .sheet(item: $studio.addTrack) { track in AddSong(track: track) }
         .sheet(item: $room.pendingOpinion) { album in OpinionForm(album: album) }
         .sheet(isPresented: $room.tape, onDismiss: { room.focusedGuide = nil }) { TapeView() }
         .sheet(item: $room.detail) { album in AlbumView(album: album) }
@@ -31,7 +47,7 @@ struct MusicRoot: View {
 }
 
 extension Color {
-    static let honey = Color(red: 1, green: 0.74, blue: 0.43)
+    static let honey = Color(red: 0.86, green: 1, blue: 0.50)
     static let ink = Color(red: 0.044, green: 0.039, blue: 0.067)
 }
 
@@ -49,7 +65,7 @@ extension View {
     }
     func roomSurface() -> some View {
         self.frame(maxWidth: 700).frame(maxWidth: .infinity)
-            .background(LinearGradient(colors: [Color(red: 0.19, green: 0.117, blue: 0.17), .ink, .ink],
+            .background(LinearGradient(colors: [Color(red: 0.145, green: 0.13, blue: 0.235), .ink, .ink],
                                        startPoint: .topLeading, endPoint: .bottomTrailing).ignoresSafeArea())
     }
 }

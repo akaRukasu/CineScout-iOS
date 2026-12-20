@@ -38,6 +38,7 @@ enum Playback {
 struct TrackList: View {
     let album: Record
     @EnvironmentObject private var room: ListeningRoom
+    @State private var addingTrack: MixTrack?
     @State private var songs = [Cut]()
     @State private var loading = false
     @State private var errorText: String?
@@ -85,11 +86,14 @@ struct TrackList: View {
                         Text(cut.trackName).font(.subheadline.weight(.medium))
                         Spacer()
                         Text(cut.duration).font(.caption.monospacedDigit()).foregroundStyle(.secondary)
+                        Button { addingTrack = MixTrack.make(cut, on: album) } label: {
+                            Image(systemName: "plus.circle").frame(width: 31, height: 44)
+                        }.accessibilityLabel("Ajouter à une playlist")
                         Link(destination: cut.destination) { Image(systemName: "arrow.up.right").frame(width: 34, height: 44) }.accessibilityLabel("Ouvrir dans Musique")
                     }
                 }
             }
-        }
+        }.sheet(item: $addingTrack) { song in AddSong(track: song) }
     }
 }
 
@@ -149,6 +153,7 @@ struct TapeView: View {
                 }.padding(21)
             }.roomSurface().navigationTitle("Ma mixtape").navigationBarTitleDisplayMode(.inline)
             .toolbar { ToolbarItem(placement: .confirmationAction) { Button("OK") { dismiss() } } }
+            .onAppear { if [3,5,7,10].contains(room.sequence.count) && room.focusedGuide == nil { length = room.sequence.count } }
             .task(id: room.sequence.map(\.id).joined(separator: ",") + "|\(retry)") { await prepare() }
             .alert("Ajouter \(selected.count) titres à une nouvelle playlist ?", isPresented: $confirm) {
                 TextField("Nom de la playlist", text: $name)

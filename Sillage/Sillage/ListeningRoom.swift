@@ -3,6 +3,9 @@ import SwiftUI
 
 @MainActor
 final class ListeningRoom: ObservableObject {
+    let studio: PlaylistStudio
+    @Published var pressVisible = false
+    @Published var openNeighbors = false
     @Published var snapshot = Snapshot()
     @Published var base = Record.anthology
     @Published var chart = [Record]()
@@ -52,6 +55,7 @@ final class ListeningRoom: ObservableObject {
     private var pinResults = [Record]()
 
     init(defaults: UserDefaults = .standard) {
+        studio = PlaylistStudio(folder: defaults === UserDefaults.standard ? nil : URL.applicationSupportDirectory.appendingPathComponent("PreviewStudio"))
         prefs = defaults
         func decode<T:Decodable>(_ key: String, _ fallback: T) -> T {
             guard let data = defaults.data(forKey: key) else { return fallback }
@@ -114,6 +118,7 @@ final class ListeningRoom: ObservableObject {
             searchResults = MixtapeEngine.rank(relatedResults, profile: local, map: map, limit: 18).map(\.album)
         }
         sequence = sequence.filter { p.canRecommend($0) }
+        studio.update(profile: p, picks: picks, hidden: hidden, known: added, related: neighbors + snapshot.albums + pinResults)
     }
     func apply(_ value: ListeningFilter) {
         filter = value
@@ -210,6 +215,7 @@ final class ListeningRoom: ObservableObject {
         started = true
         reload()
         if prefs.bool(forKey: "sync") { connect() }
+        if studio.lists.contains(where: { $0.rule?.source == .device }) { studio.resumeLibrary() }
     }
     func reload() {
         loadTask?.cancel()
@@ -257,6 +263,7 @@ final class ListeningRoom: ObservableObject {
         syncing = false
         let changed = snapshot.country != "FR"
         snapshot = Snapshot()
+        studio.disconnect()
         expandPins()
         added.removeAll()
         prefs.removeObject(forKey: "sync")

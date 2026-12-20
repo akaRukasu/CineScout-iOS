@@ -17,7 +17,20 @@ struct SillagePreview: App {
                 let demo = Suggestion(album: album, reason: "Après minuit · comme Portishead", rank: 100, reasons: ["Après minuit · comme Portishead", "Pitchfork · 9,3/10"])
                 model.picks = [demo] + model.picks.filter { $0.album.id != album.id }
             }
-            if flags.contains("--univers") { model.tab = 2 }
+            let studio = model.studio
+            if studio.lists.isEmpty {
+                let after = studio.draft(name:"Nuits de Bristol",rule:MixRule(artists:["Massive Attack","Tricky"],moods:["Nocturne"],count:20,cap:3),color:2)
+                studio.save(after)
+                let pop = studio.draft(name:"Synthés & lumières",rule:MixRule(moods:["Dansant","Solaire"],count:30,cap:2),color:4)
+                studio.save(pop)
+                let quiet = studio.draft(name:"Dimanche en douceur",rule:MixRule(moods:["Calme"],count:15,cap:1),color:3)
+                studio.save(quiet.copyAsManual())
+            }
+            if flags.contains("--explorer") || flags.contains("--melange") || flags.contains("--titres") { model.tab = 1 }
+            if flags.contains("--playlists") || flags.contains("--intelligente") || flags.contains("--ecoute") { model.tab = 2 }
+            if flags.contains("--intelligente") { studio.editing = studio.lists.first { $0.name == "Nuits de Bristol" } }
+            if flags.contains("--ecoute") { studio.showing = studio.lists.first { $0.name == "Nuits de Bristol" } }
+            if flags.contains("--univers") { model.tab = 3 }
             if flags.contains("--journal") { model.tab = 4 }
             if flags.contains("--avis") { model.pendingOpinion = sample[1] }
             if flags.contains("--detail") { model.detail = model.picks.first?.album }
